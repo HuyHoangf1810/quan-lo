@@ -316,7 +316,8 @@ footer .links{display:flex;gap:20px}
 .eve{font:italic 18px/1.5 var(--doc);color:var(--gold-soft)} .paper .eve{color:var(--ink-soft)}
 .diary em{font:italic 17px/1.45 var(--doc);white-space:pre-wrap;overflow-wrap:anywhere} dialog .log.diary{margin-top:18px}
 .memoir{max-width:780px;margin-bottom:48px} .memoir .paper{padding:44px 56px 40px} .memoir .by{text-align:center;font-style:italic;margin:0 0 20px} .memoir .paper p:not(.by){text-indent:1.6em;margin-top:10px;overflow-wrap:anywhere}
-.ngan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px} .ngan>div{border:1px solid var(--navy-600);border-top:4px solid var(--navy-600);border-radius:3px;padding:10px 12px} .ngan h4{margin:0 0 6px;font:600 13.5px/1.35 var(--ui);color:var(--mist)} .ngan ul{margin:0;padding-left:16px} .ngan li{font:15px/1.4 var(--doc);color:var(--white);margin-bottom:4px} .ngan p{margin:0;font-size:14px} .ngan small{display:block;font:13px/1.35 var(--ui);color:var(--mist)} .ngan small.g{color:var(--up)} .ngan small.b{color:var(--down)} @media (max-width:480px){.ngan{grid-template-columns:1fr}}
+.ngan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px} .ngan>div{border:1px solid var(--navy-600);border-top:4px solid var(--navy-600);border-radius:3px;padding:10px 12px} .ngan h4{margin:0 0 6px;font:600 13.5px/1.35 var(--ui);color:var(--mist)} .ngan ul{margin:0;padding-left:16px} .ngan li{font:15px/1.4 var(--doc);color:var(--white);margin-bottom:4px} .hoc{margin:10px 0 14px} .hoc h4{margin:0 0 8px;font:600 13.5px/1.35 var(--ui);color:var(--mist)} .hoc>div{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;margin-bottom:7px;font-size:14px;color:var(--mist)} .hoc .pips{margin:0} .hoc .nhat{color:var(--gold-soft);font-weight:600}
+.ngan p{margin:0;font-size:14px} .ngan small{display:block;font:13px/1.35 var(--ui);color:var(--mist)} .ngan small.g{color:var(--up)} .ngan small.b{color:var(--down)} @media (max-width:480px){.ngan{grid-template-columns:1fr}}
 .paths.four{grid-template-columns:repeat(4,minmax(0,1fr))} .log.ong{max-height:none} .moi{border-left:2px solid var(--gold);padding-left:10px;color:var(--white);font-size:14px;line-height:1.45;margin-bottom:10px} .moi b{color:var(--gold-soft)} .ket .hua{border-top:1px solid rgba(0,0,0,.18);margin-top:20px;padding-top:14px} .ket .hua b.g{color:#2f6b4a} .ket .hua b.b{color:var(--maroon)} .ket .by{font-style:italic;text-align:center} .ket .hua small{font-size:15px} .ket .hua b.k,.ket p.k{color:#4b5563} .ket p.k{font-size:15px} .intro label.tick{display:flex;gap:10px;align-items:center;margin:0 0 18px;cursor:pointer} .intro label.tick input{width:18px;height:18px;padding:0;accent-color:var(--gold);flex:none} .intro #ten{margin-bottom:24px} .intro .btns.resume{margin:0 0 26px}
 .vow{border-left:2px solid var(--gold);padding:2px 0 2px 18px;margin-bottom:22px} .vow p{font:20px/1.8 var(--doc)} .vow select{background:var(--navy-800);border:0;border-bottom:1px solid var(--gold);color:var(--gold-soft);font:italic 20px/1.4 var(--doc);padding:3px 4px;max-width:100%}
 @media (max-width:900px){.pane{height:104px;margin-bottom:18px} .pane figcaption{font-size:15px;padding:18px 12px 7px} .home{grid-template-columns:1fr} .paths.four{grid-template-columns:1fr 1fr} .memoir .paper{padding:26px 22px} .ask button{padding:8px 11px}}
@@ -4465,6 +4466,96 @@ const EVENTS = [
       result: "“Hôm khác là hôm nào?” ông Hòa hỏi, không trách. Đồng chí giở lịch, ba tuần liền kín chỗ. Ông chờ máy một lúc, rồi bảo: “Thôi, đồng chí cứ để trống đấy.”" },
   ] },
 
+/* ---------- ÔNG HIỂN: người học trò cùng tuổi, bảy hồi, từ bộ hồ sơ thứ hai đến quả cam cuối (luật ở PHẦN 3G4) ----------
+   Mỗi lần xử việc trước mặt ông Hiển, phong cách (style) của lựa chọn ấy thành một bài ông học được.
+   hien: { hs: true, kq: "noi"|"cong"|"giau" }  kin: việc làm kín, ông không biết nên không học được · hs: đồng chí đã xem bộ hồ sơ trượt năm xưa · kq: đã làm gì với nửa điểm ấy
+   {hiHoc} {hiDiem} {hiTra} {hiCuoi} những câu đổi theo chuyện đã xảy ra */
+{ id: "hi_hoso", ranks: [4], lv: [15, 17], if: "hiGap", trigger: { moc: 0.75 }, tags: ["personnel", "casual"],
+  from: { name: "Bành Thế Hiển", role: "Mang cam đến chào", face: "nam" },
+  title: "Bộ hồ sơ thứ hai",
+  text: "Ông Hiển đến chào, ngồi gọt cam rất khéo. Ông bảo hai người bằng tuổi. Năm hai mươi hai tuổi, xã Phú Sa tuyển một người mà có hai bộ hồ sơ nộp vào. “Bộ kia là của tôi. Tôi kém đồng chí nửa điểm.” Trượt rồi, ông lên thành phố bán sim ba năm, mới vào được một phường. “Từ hồi ấy tôi vẫn theo dõi xem đồng chí làm thế nào.” {hiHoc}",
+  choices: [
+    { text: "“Nửa điểm thì là may thôi, có gì đâu.”", style: "thanhliem", exp: { giaoTe: 1 }, rel: { "Bành Thế Hiển": 2 }, fx: { quyen: -2, dan: 2 },
+      result: "Vỏ cam đang liền một dải thì đứt. “Chưa có ai ở trên nói với tôi chữ may,” ông Hiển bảo. Ông gọt nốt quả cam, chậm hơn lúc đầu." },
+    { text: "Hỏi ông ba năm bán sim học được những gì.", style: "kytri", exp: { tamNhin: 1 }, rel: { "Bành Thế Hiển": 1 }, fx: { kte: 4 },
+      result: "“Khách hỏi một câu thì đừng trả lời hai câu,” ông nói. Rồi ông kể về thành phố của ông suốt một tiếng, con số nào cũng thuộc, và con số nào cũng tròn." },
+    { text: "Tiễn ông về, rồi cho tìm lại bộ hồ sơ trượt ấy.", style: "quyenmuu", hien: { hs: true, kin: true }, fx: { quyen: 5, toan: -2 },
+      result: "Hồ sơ còn nguyên trong kho xã. Ông Hiển không kém nửa điểm. Ông hơn nửa điểm. Bên lề có dòng bút chì: “Đã có người.” Đồng chí khóa nó vào ngăn kéo." },
+  ] },
+{ id: "hi_bai", ranks: [4], lv: [15, 17], if: "hiQuen", trigger: { moc: 0.4 }, tags: ["media", "personnel"],
+  from: { name: "Bành Thế Hiển", role: "Đang đứng trên bục", face: "nam" },
+  title: "Bài phát biểu nghe quen",
+  text: "Ông Hiển đọc diễn văn ở hội nghị toàn quốc. Đến đoạn thứ hai thì đồng chí thấy quen. Đó là bài đồng chí từng đọc hồi còn ở xã, đúng từng câu, đúng cả một chỗ đặt sai dấu phẩy. Hồi ấy có bốn mươi người nghe, mười một người ngủ. Hôm nay cả hội trường vỗ tay.",
+  choices: [
+    { text: "Hết giờ, sang chỉ cho ông cái dấu phẩy sai.", style: "kytri", exp: { butLuc: 1 }, rel: { "Bành Thế Hiển": 1 }, fx: { kte: 2, toan: 2 },
+      result: "“Chỗ ấy tôi cố ý giữ,” ông Hiển nói. “Tôi thử bỏ đi rồi, đọc lên nghe không thật bằng.” Ông cảm ơn, và lần sau vẫn đọc sai đúng chỗ ấy." },
+    { text: "Đứng lên khen, tiện thể nói luôn bài ấy của ai.", style: "cohoi", rel: { "Bành Thế Hiển": -1 }, fx: { quyen: 7, toan: -2 },
+      result: "Cả hội trường cười. Ông Hiển cười theo, và ghi một dòng vào sổ. Tháng sau ông khen đồng chí trước đám đông, đúng cách ấy, và hội trường cũng cười." },
+    { text: "Ngồi nghe đến hết, không nói với ai.", style: "thanhliem", exp: { dinhLuc: 1 }, fx: { dan: 5, quyen: -3 },
+      result: "Bài ấy thành nghị quyết của thành phố. Mười bốn phường làm theo, chín phường làm được. Ngày trước ở Phú Sa chỉ làm được một nửa." },
+  ] },
+{ id: "hi_so", ranks: [4], lv: [15, 17], if: "hiQuen", trigger: { moc: 0.35 }, tags: ["budget", "inspect"],
+  from: { name: "Bành Thế Hiển", role: "Báo cáo tăng trưởng, bìa cứng", face: "nam" },
+  title: "Con số tròn",
+  text: "Thành phố ông Hiển báo cáo tăng trưởng mười hai phần trăm, tròn không lẻ. Tổng cục Thống kê tính ra con số khác. Đồng chí hỏi, ông Hiển không chối. “Làm tròn thì ai cũng từng làm tròn,” ông nói, rồi mở cuốn sổ. “Tôi xem lại báo cáo của đồng chí hồi ở tỉnh rồi. Đồng chí cũng có một chỗ.”",
+  choices: [
+    { text: "Công bố số thật của cả hai, số của mình trước.", style: "thanhliem", exp: { dinhLuc: 1 }, fx: { toan: 6, dan: 6, quyen: -7, kte: -2 },
+      result: "Số của đồng chí lệch ba phần trăm, số của ông lệch bốn. Báo in hai cột cạnh nhau. Ông Hiển cắt trang báo ấy, đem về ép dưới kính bàn." },
+    { text: "Cử người xuống cùng ông tính lại, không báo chí.", style: "kytri", exp: { tamNhin: 1 }, rel: { "Bành Thế Hiển": 1 }, fx: { kte: 6, toan: 3, quyen: -2 },
+      result: "Tính mất hai tháng. Số thật là chín phẩy tư, vẫn cao nhất nước. Ông Hiển nhìn con số khá lâu. “Hóa ra không cần làm tròn,” ông nói, giọng hơi tiếc." },
+    { text: "Giữ bản số thật lại, để dành.", style: "quyenmuu", rel: { "Bành Thế Hiển": -1 }, fx: { quyen: 8, toan: -3 },
+      result: "Ông Hiển hỏi bản ấy đâu. Đồng chí bảo đang lưu. Ông gật đầu, về cũng cho lưu một bản. Từ đó nước có hai cái kho giữ số thật, và không kho nào mở." },
+  ] },
+{ id: "hi_gio", ranks: [4], lv: [15, 17], if: "hiQuen", trigger: { moc: 0.45 }, tags: ["casual", "family"],
+  from: { name: "Bành Thế Hiển", role: "Ở nhà, ngày giỗ mẹ", face: "nam" },
+  title: "Tủ kính bán sim",
+  text: "Giỗ mẹ ông Hiển. Nhà ống bốn tầng, tầng một vẫn để cái tủ kính bán sim ngày xưa. Trong tủ có tấm ảnh đồng chí, cắt từ bản tin xã, mép đã ố. Mẹ ông cắt. Bà dặn con: thua người ta nửa điểm thì học người ta. “Tôi học đồng chí mấy chục năm rồi,” ông Hiển nói. “Còn đúng một bài tôi chưa thuộc: lúc nào thì thôi.”",
+  choices: [
+    { text: "“Bài ấy tôi cũng chưa thuộc.”", style: "thanhliem", rel: { "Bành Thế Hiển": 2 }, fx: { dan: 2, quyen: -2 }, suc: 3,
+      result: "Hai người ngồi đến hết tuần hương, không ai hỏi ai bao giờ nghỉ. Lúc về ông gói cho đồng chí nắm xôi, bảo mẹ ông dặn khách về phải có cái cầm tay." },
+    { text: "“Ông thôi trước đi, tôi xem rồi tôi học lại.”", style: "quyenmuu", rel: { "Bành Thế Hiển": -1 }, fx: { quyen: 6 },
+      result: "Ông Hiển cười to nhất trong cả buổi giỗ. “Câu này hay,” ông bảo, rồi lấy sổ ra ghi, ghi cả ngày. Đồng chí tự hỏi hôm nào mình sẽ được nghe lại câu ấy." },
+    { text: "Xin phép lấy tấm ảnh ra xem.", style: "kytri", exp: { tamNhin: 1 }, rel: { "Bành Thế Hiển": 1 }, fx: { dan: 3 }, suc: 1,
+      result: "Sau tấm ảnh có nét bút bi của bà cụ: “Đứa này cũng gầy.” Đồng chí xem xong, gài lại vào tủ kính, đúng chỗ có vết hồ dán cũ." },
+  ] },
+{ id: "hi_diem", ranks: [4], lv: [16, 17], if: "hiNua", trigger: { moc: 0.5 }, tags: ["inspect", "personnel"],
+  from: { name: "Phòng Lưu trữ", role: "Một tập hồ sơ cũ, xin ý kiến", face: null },
+  title: "Nửa điểm",
+  text: "Xã Phú Sa đang số hóa kho lưu trữ. {hiDiem} Bên lề bảng điểm có dòng bút chì: “Đã có người.” Không ai nhận ra chữ của ai. Cả đời ông Hiển vẫn tin là mình kém. Trên phiếu xin ý kiến có ba ô: công khai, lưu mật, hoặc khác.",
+  choices: [
+    { text: "Ô “khác”. Mang tận nhà cho ông Hiển xem.", style: "thanhliem", exp: { dinhLuc: 1 }, hien: { kq: "noi" }, rel: { "Bành Thế Hiển": 3 }, fx: { quyen: -7, toan: 2, dan: 2 },
+      result: "Ông đọc rất lâu, rồi hỏi mượn kính. “Thế thì mấy chục năm nay tôi học nhầm người,” ông Hiển nói. Nói xong, chính ông bật cười trước." },
+    { text: "Ô “công khai”. Kèm một lời xin lỗi.", style: "kytri", hien: { kq: "cong" }, rel: { "Bành Thế Hiển": 1 }, fx: { toan: 7, dan: 9, quyen: -10 },
+      result: "Báo in hai bảng điểm cạnh nhau. Có người đòi đồng chí từ chức. Bốn vạn người gửi về bộ hồ sơ trượt của chính họ. Ông Hiển bị hỏi cả tuần, và không biết phải nói gì." },
+    { text: "Ô “lưu mật”. Bảy mươi năm.", style: "quyenmuu", hien: { kq: "giau", kin: true }, fx: { quyen: 6, toan: -4 },
+      result: "Cậu văn thư hỏi lý do để ghi vào phiếu. Đồng chí bảo ghi “theo quy định”. Cậu ấy ghi, rồi ngồi cả buổi chiều tra xem là quy định nào." },
+  ] },
+{ id: "hi_tra", ranks: [4], lv: [16, 17], if: "hiThuoc", trigger: { moc: 0.6, tiep: true }, tags: ["personnel"],
+  from: { name: "Hồ Ngọc Diệp", role: "Đóng cửa lại rồi mới nói", face: "nu" },
+  title: "Học trò trả bài",
+  text: "{hiTra} Ông Hiển không giấu. Gặp ở hành lang, ông hỏi đồng chí, rất thật lòng: “Tôi làm thế đã đúng bài chưa?”",
+  choices: [
+    { text: "“Đúng bài rồi.” Và không đánh trả.", style: "thanhliem", exp: { dinhLuc: 1 }, rel: { "Bành Thế Hiển": 1 }, fx: { quyen: -5, toan: 5, dan: 2 },
+      result: "Ông Hiển đứng chờ câu tiếp theo. Không có câu tiếp theo. Ông lúng túng thấy rõ, vì trong sổ của ông chưa có bài nào như thế." },
+    { text: "Đi một nước ông chưa thấy bao giờ.", style: "quyenmuu", rel: { "Bành Thế Hiển": -1 },
+      roll: { p: 0.5, win: { fx: { quyen: 11, toan: -2 }, result: "Ông Hiển mất một tuần mới hiểu ra. Hiểu xong, ông gọi điện sang khen, và hỏi nước ấy đồng chí nghĩ ra từ năm nào." },
+        lose: { fx: { quyen: -10, toan: -3 }, result: "Hóa ra ông thấy rồi, trong một biên bản dài chín trang từ hồi đồng chí ở tỉnh. Cả nước chỉ có hai người đọc hết biên bản ấy, và người kia là ông." } } },
+    { text: "Mời ông làm chung, cho ông đứng tên trước.", style: "kytri", exp: { giaoTe: 1 }, rel: { "Bành Thế Hiển": 1 }, fx: { kte: 8, quyen: -5 },
+      result: "Đứng tên trước, ông Hiển làm gấp đôi. Người ngoài tưởng hai phe đã hòa. Hai phe thì không hiểu gì, vẫn ngồi ăn trưa riêng đến hết quý." },
+  ] },
+{ id: "hi_cuoi", ranks: [4], lv: [17, 17], if: "hiCuoi", trigger: { moc: 0.6 }, tags: ["personnel", "casual"],
+  from: { name: "Bành Thế Hiển", role: "Mang cam đến, để nguyên cả quả", face: "nam" },
+  title: "Quả cam để nguyên",
+  text: "Ông Hiển đến, đặt quả cam lên bàn mà không gọt. “Mai kia đồng chí nghỉ, người ngồi vào đây có khi là tôi. Tôi hỏi trước một câu, để khỏi làm sai: tôi nên đối xử với đồng chí thế nào?” {hiCuoi}Ông mở sổ, sang một trang trắng, và chờ.",
+  choices: [
+    { text: "“Như với mọi người đã nghỉ. Có gì sai thì xử.”", style: "thanhliem", exp: { dinhLuc: 2 }, rel: { "Bành Thế Hiển": 1 }, fx: { toan: 7, dan: 4, quyen: -3 },
+      result: "Ông ghi lại, gạch chân, rồi hỏi đồng chí có chắc không. Đồng chí bảo chắc. Ông bóc quả cam bằng tay, đưa sang một nửa. Xưa nay ông gọt cam chưa mời ai bao giờ." },
+    { text: "“Để yên cho tôi, và cho người của tôi.”", style: "cohoi", fx: { quyen: 7, toan: -4 },
+      result: "“Được,” ông Hiển nói, nhanh hơn đồng chí tưởng. Ông cũng cần người sau để yên cho mình. Quả cam nằm lại trên bàn, đến chiều thì văn thư ăn." },
+    { text: "“Chưa chắc đã là ông đâu.”", style: "quyenmuu", rel: { "Bành Thế Hiển": -2 }, fx: { quyen: 9, dan: -2 },
+      result: "Ông Hiển gật gù, xin phép ghi lại câu ấy. Hôm sau có ba người khác đến hỏi thăm sức khỏe đồng chí, mỗi người xách một túi cam." },
+  ] },
+
 /* ---------- NGƯỜI CŨ: một chữ ký ở xã, nhiều năm sau quay lại thành một con người (luật ở PHẦN 3H) ----------
    nc: { id: hồ sơ cũ, nam: cách ít nhất mấy năm, loi: [câu thay cho {nc}, theo lựa chọn ngày ấy], ky: câu trong hồi ký } */
 { id: "nc_lop_chin", ranks: [2, 3, 4], lv: [7, 17], trigger: { moc: 0.3 }, tags: ["personnel", "service"],
@@ -4862,7 +4953,7 @@ function orgOf(s) {
 }
 const placeOf = s => s.rank === 1 ? (s.post.level ? "Phú Sa" : "Hải Lâm") : s.rank === 2 ? "Hải Lâm" : "Thủ đô";
 const ageOf = s => s.half / 2 - s.birth;
-const spoken = (s, t) => homeWords(s, hoaWords(s, tuWords(s, troWords(s, ncWords(s, t))))).replaceAll("{goi}", callOf(s)).replaceAll("{Goi}", callOf(s).replace(/^đ/, "Đ")).replaceAll("{bo}", /Bộ Xây dựng/.test(titleOf(s.post)) ? "Bộ Xây dựng" : /Văn phòng Chính phủ/.test(titleOf(s.post)) ? "Văn phòng Chính phủ" : "Bộ Tài chính").replaceAll("{noi}", s.spot ? s.spot.name : "việc cũ").replaceAll("{nam}", s.spot ? s.spot.when : "ấy").replaceAll("{ghe}", s.spot ? low1(s.spot.post) : "cán bộ").replaceAll("{dt}", s.who || "người ấy").replaceAll("{do}", s.patron ? PATRONS[s.patron.id].name : "người ấy");
+const spoken = (s, t) => homeWords(s, hienWords(s, hoaWords(s, tuWords(s, troWords(s, ncWords(s, t)))))).replaceAll("{goi}", callOf(s)).replaceAll("{Goi}", callOf(s).replace(/^đ/, "Đ")).replaceAll("{bo}", /Bộ Xây dựng/.test(titleOf(s.post)) ? "Bộ Xây dựng" : /Văn phòng Chính phủ/.test(titleOf(s.post)) ? "Văn phòng Chính phủ" : "Bộ Tài chính").replaceAll("{noi}", s.spot ? s.spot.name : "việc cũ").replaceAll("{nam}", s.spot ? s.spot.when : "ấy").replaceAll("{ghe}", s.spot ? low1(s.spot.post) : "cán bộ").replaceAll("{dt}", s.who || "người ấy").replaceAll("{do}", s.patron ? PATRONS[s.patron.id].name : "người ấy");
 
 /* ----- Người nâng đỡ: patron = { id, bond 0..100, level } ----- */
 const bondOf = s => s.patron ? s.patron.bond : 0;
@@ -5435,7 +5526,7 @@ function choose(s, choice) {
   finish(s, spoken(s, choice.text), choice.style, parts);
   if (choice.spot && s.spot) { const p = s.places.find(p => p.name === s.spot.name); if (p) p.state = choice.spot; }
   if (/^tr_/.test(s.event) && s.tro.at !== s.turn) applyTro(s, { tam: 0, g: "Nó làm theo ý nó." }, s.last.choice);   // tự bút phê thì ông vẫn ghi sổ
-  closeTu(s); closeHoa(s);
+  closeTu(s); closeHoa(s); closeHien(s, choice);
   heed(s, choice);
   follow(s, choice);
   if (choice.insight) {
@@ -6306,19 +6397,19 @@ function rivalTurn(s) {
   if (!s.rival || s.rival.rank !== s.rank || !RIVAL_GOALS[s.rival.goal].ok(s)) pickRival(s);
   const R = s.rival; R.note = "";
   if (R.rest > 0) { R.rest--; return; }
-  const ong = R.name === TRONG, tg = R.name === TUONG ? tuKind(s) : "", hg = R.name === HOA ? hoaKind(s) : "";   // ông Trọng nể thì chậm tay hơn, khinh thì nhanh tay hơn
-  if (Math.random() < 0.42 + (s.stats.quyen < 40 ? 0.15 : 0) + (ong ? (s.tro.tam >= 2 ? -0.14 : s.tro.tam <= -2 ? 0.1 : 0) : 0) + ({ nam: -0.12, bi: 0.1 }[tg] || { cho: -0.08, tin: -0.12, nuot: 0.1 }[hg] || 0) + khoOf(s).doi) R.step++;
+  const ong = R.name === TRONG, tg = R.name === TUONG ? tuKind(s) : "", hg = R.name === HOA ? hoaKind(s) : "", hi = R.name === HIEN ? hienKind(s) : "";   // ông Trọng nể thì chậm tay hơn, khinh thì nhanh tay hơn
+  if (Math.random() < 0.42 + (s.stats.quyen < 40 ? 0.15 : 0) + (ong ? (s.tro.tam >= 2 ? -0.14 : s.tro.tam <= -2 ? 0.1 : 0) : 0) + ({ nam: -0.12, bi: 0.1 }[tg] || { cho: -0.08, tin: -0.12, nuot: 0.1 }[hg] || { thanhliem: -0.14, kytri: -0.07, quyenmuu: 0.1, cohoi: 0.05 }[hi] || 0) + khoOf(s).doi) R.step++;
   if (R.step < RIVAL_STEPS) return;
   const say = {
     ghe: () => `${R.name} đã đi hết một vòng các phòng. Kỳ xét tới, muốn lên thì đồng chí phải có Quyền lực từ ${rivalPower(s)}.`,
-    phe: () => hg === "nuot" ? `Ông Hòa mời cơm trưa từng người của đồng chí, và kể cho họ nghe một chuyện có ngày tháng: ${low1(s.hoa.hua.filter(x => x.k === "nuot").pop().t)}. Đồng chí đã hứa thế.` : `${R.name} mời cơm mười một người, trong đó có bốn người của đồng chí. Cả bốn đều đến.`,
-    don: () => ong && s.tro.tam >= 2 ? "Lá đơn dài hai trang, ký tên đàng hoàng: Lục Đình Trọng. Trước khi gửi, ông mang sang cho đồng chí đọc, hỏi có chỗ nào sai không." : tg && s.tuo.no.length ? `Lá đơn không ký tên, nhưng có kèm một bản photo: ${low1(s.tuo.no[0])}. Chữ ký của đồng chí rất rõ.` : `Lá đơn dài chín trang, không ký tên, văn phong rất giống ${R.name}. Trong đó có hai điều đúng.`,
-    cong: () => `${R.name} báo cáo ở hội nghị về một thành tích. Đồng chí ngồi nghe, thấy quen, rồi nhớ ra đó là việc của mình.`,
+    phe: () => hg === "nuot" ? `Ông Hòa mời cơm trưa từng người của đồng chí, và kể cho họ nghe một chuyện có ngày tháng: ${low1(s.hoa.hua.filter(x => x.k === "nuot").pop().t)}. Đồng chí đã hứa thế.` : hi === "cohoi" ? "Ông Hiển để cho bốn người của đồng chí thấy gió đang thổi hướng nào. Ông không mời ai. Cả bốn tự sang." : `${R.name} mời cơm mười một người, trong đó có bốn người của đồng chí. Cả bốn đều đến.`,
+    don: () => ong && s.tro.tam >= 2 ? "Lá đơn dài hai trang, ký tên đàng hoàng: Lục Đình Trọng. Trước khi gửi, ông mang sang cho đồng chí đọc, hỏi có chỗ nào sai không." : tg && s.tuo.no.length ? `Lá đơn không ký tên, nhưng có kèm một bản photo: ${low1(s.tuo.no[0])}. Chữ ký của đồng chí rất rõ.` : hi === "thanhliem" ? "Lá đơn dài một trang, ký tên Bành Thế Hiển, có gửi một bản cho đồng chí. Ông bảo học của đồng chí: nói gì thì ký vào đấy." : hi === "quyenmuu" ? "Lá đơn không ký tên, gửi đúng hôm đồng chí đi vắng, đến đúng người đồng chí từng giận. Đồng chí đọc mà thấy quen tay." : `Lá đơn dài chín trang, không ký tên, văn phong rất giống ${R.name}. Trong đó có hai điều đúng.`,
+    cong: () => hi === "kytri" ? "Ông Hiển làm lại đúng việc đồng chí đang làm, và xong trước một tháng. Dân thì được nhờ. Đồng chí thì mất một dòng trong báo cáo." : `${R.name} báo cáo ở hội nghị về một thành tích. Đồng chí ngồi nghe, thấy quen, rồi nhớ ra đó là việc của mình.`,
   }[R.goal]();
   if (R.goal === "ghe") s.contest = { name: R.name, need: rivalPower(s) };
-  else if (R.goal === "phe") { const f = extreme(s, 1); s.fac[f] = limit(s.fac[f] - 1.5, 6); nudge(s, { quyen: hg === "nuot" ? -7 : -4 }); }
-  else if (R.goal === "don") { const giay = tg && s.tuo.no.length; nudge(s, { toan: ong && s.tro.tam >= 2 ? -3 : giay ? -9 : -6 }); if (giay) s.tuo.no.shift(); }   // tờ giấy đã đem dùng thì hết giá
-  else nudge(s, { kte: -3, quyen: -3 });
+  else if (R.goal === "phe") { const f = extreme(s, 1); s.fac[f] = limit(s.fac[f] - 1.5, 6); nudge(s, { quyen: hg === "nuot" ? -7 : hi === "cohoi" ? -6 : -4 }); }
+  else if (R.goal === "don") { const giay = tg && s.tuo.no.length; nudge(s, { toan: ong && s.tro.tam >= 2 ? -3 : giay ? -9 : hi === "thanhliem" ? -3 : hi === "quyenmuu" ? -8 : -6 }); if (giay) s.tuo.no.shift(); }   // tờ giấy đã đem dùng thì hết giá
+  else nudge(s, hi === "kytri" ? { kte: 2, quyen: -4 } : { kte: -3, quyen: -3 });
   s.notes.push({ c: "b", t: say }); const old = R.name; pickRival(s); if (s.rival.name === old) s.rival.rest = 3;
 }
 
@@ -6391,7 +6482,7 @@ function follow(s, choice) {
 }
 /* Mặc định cho ván mới và ván cũ */
 function equip(s) {
-  const D = { time: TIME.per, side: [], sideSeen: [], sideNote: "", tasks: [], cause: null, causes: [], rival: null, contest: null, places: [], spot: null, told: [], orders: [], causeKey: null, asked: {}, advice: null, tro: { tam: 0, at: -9, hoi: [] }, tuo: { at: -9, no: [], giu: [], hoi: [], kq: "", moi: "" }, hoa: { at: -9, hua: [], ong: [], hoi: [], kq: "", moi: "" }, kho: "thuong", tap: null, ket: null };
+  const D = { time: TIME.per, side: [], sideSeen: [], sideNote: "", tasks: [], cause: null, causes: [], rival: null, contest: null, places: [], spot: null, told: [], orders: [], causeKey: null, asked: {}, advice: null, tro: { tam: 0, at: -9, hoi: [] }, tuo: { at: -9, no: [], giu: [], hoi: [], kq: "", moi: "" }, hoa: { at: -9, hua: [], ong: [], hoi: [], kq: "", moi: "" }, hien: { at: -9, hoc: [], hoi: [], hs: false, kq: "" }, kho: "thuong", tap: null, ket: null };
   for (const k in D) if (s[k] === undefined) s[k] = D[k];
   if (!s.nha) s.nha = newHome(s);   // ván lưu từ bản trước khi có gia đình
   return s;
@@ -6703,8 +6794,8 @@ function memoir(s) {
   if (n.con) P.push(W(conAge(s) >= 12 ? (n.am >= 50 ? "{con} lớn lên, và cãi tôi rất có lý. Đó là công trình duy nhất của tôi không phải nghiệm thu mà vẫn đứng vững." : "{con} lớn lên trong những năm tôi bận nhất. Tôi biết điểm các môn của nó, và không biết nó thích ăn gì.") : "{con} còn nhỏ. Nó tưởng nghề của tôi là ký tên, và tôi thấy định nghĩa ấy khá đúng."));
   P.push(n.meMat ? (n.goi >= 5 ? `Mẹ tôi mất năm ${n.meMat}. Tôi gọi về không nhiều, nhưng có gọi. Tôi vẫn thuộc giọng mẹ hỏi: “Ăn với gì?”` : `Mẹ tôi mất năm ${n.meMat}. Tôi đếm lại, số cuộc họp nhiều hơn số cuộc gọi về nhà khoảng một nghìn lần. Tôi không làm tròn.`)
     : n.goi >= 5 ? "Mẹ tôi vẫn hỏi tôi ăn cơm chưa. Từ nay tôi trả lời thật." : "Mẹ tôi vẫn ở căn nhà cũ. Việc đầu tiên tôi làm sau khi rời ghế là gọi về, và mẹ hỏi có chuyện gì mà gọi.");
-  const tr = troMemo(s), tu = tuMemo(s), hoa = hoaMemo(s); P.push(...tr, ...tu, ...hoa, ...ncMemo(s).slice(0, 1));
-  const L = Object.keys(s.people).filter(x => Math.abs(s.people[x].v) >= 2 && !(tr.length && x === TRONG) && !(tu.length && x === TUONG) && !(hoa.length && x === HOA)).sort((a, b) => s.people[b].v - s.people[a].v), hi = L[0], lo = L[L.length - 1], bits = [];
+  const tr = troMemo(s), tu = tuMemo(s), hoa = hoaMemo(s), hien = hienMemo(s); P.push(...tr, ...tu, ...hoa, ...hien, ...ncMemo(s).slice(0, 1));
+  const L = Object.keys(s.people).filter(x => Math.abs(s.people[x].v) >= 2 && !(tr.length && x === TRONG) && !(tu.length && x === TUONG) && !(hoa.length && x === HOA) && !(hien.length && x === HIEN)).sort((a, b) => s.people[b].v - s.people[a].v), hi = L[0], lo = L[L.length - 1], bits = [];
   if (hi && s.people[hi].v > 0) bits.push(`Tôi có một người bạn trong nghề là ${hi}. Trong nghề này, một người đã là nhiều.`);
   if (lo && s.people[lo].v < 0) bits.push(`${lo} thì không tha thứ cho tôi. Tôi đọc lại hồ sơ, và thấy ${lo} cũng có lý phần nào.`);
   const old = s.places.filter(p => p.state === "tot").pop(), bad = s.places.filter(p => p.state !== "tot").pop();
@@ -6892,6 +6983,63 @@ function hoaMemo(s) {   // đoạn về ông Hòa trong hồi ký
 }
 
 /* =====================================================================
+   PHẦN 3G4. ÔNG HIỂN: đối thủ cấp quốc gia, người học trò cùng tuổi
+   ---------------------------------------------------------------------
+   s.hien = { at, hoc: [{ k: phong cách, t: hồ sơ, when }], hoi: [{ t, c, when }], hs, kq }
+   Mỗi hồ sơ có mặt ông Hiển, đồng chí xử theo phong cách nào thì ông học phong cách ấy. Bài nào học nhiều nhất thì ông đem dùng:
+   lúc tranh với đồng chí (rivalTurn), lúc trả bài (hi_tra), và khi đã ngồi vào cái ghế của đồng chí (KET).
+   ===================================================================== */
+const HIEN = "Bành Thế Hiển";
+const HOC = {
+  thanhliem: { nhan: "Học được chữ thẳng", mau: "g", mo: "Ông ấy bắt đầu nói trước mặt những điều vẫn nói sau lưng.", ban: "Học được cách nói thẳng, nên ra tay chậm và báo trước.",
+    xem: "Ông kể lại được từng lần đồng chí từ chối, có lần chính đồng chí đã quên.",
+    tra: "Giữa cuộc họp, ông Hiển đứng dậy nói đồng chí sai ở điểm thứ ba. Ông nói trước mặt, có mang số liệu, và ông đúng. Đấy là cách đồng chí vẫn làm với người khác.",
+    ky: "Ông Bành Thế Hiển học theo tôi mấy chục năm. Bài ông thuộc nhất là nói thẳng. Lần đầu ông nói thẳng với tôi, tôi giận mất một tuần, rồi thấy mình được trả công." },
+  kytri: { nhan: "Học được cách làm", mau: "g", mo: "Ông ấy đọc hết đề án của đồng chí, có gạch chân, có chỗ ghi dấu hỏi.", ban: "Học được cách làm việc, nên tranh bằng việc.",
+    xem: "Ông đã đọc hết các đề án của đồng chí, có gạch chân, có chỗ ghi dấu hỏi.",
+    tra: "Ông Hiển trình một đề án thay cho đề án của đồng chí. Nó làm đúng theo cách của đồng chí, và hơn bản của đồng chí ở hai chỗ. Cả phòng họp nhìn đồng chí, chờ xem.",
+    ky: "Ông Bành Thế Hiển học theo tôi mấy chục năm, học cả cách kẻ bảng. Về sau bảng của ông đẹp hơn. Tôi chưa nói với ông câu ấy, nên viết ở đây." },
+  quyenmuu: { nhan: "Học được mưu", mau: "b", mo: "Ông ấy nhớ từng nước đi của đồng chí, và vì sao nó ăn.", ban: "Đi lại đúng những nước đồng chí từng đi, và đi nhanh hơn.",
+    xem: "Ông nhớ từng nước đi của đồng chí, nhớ cả lúc nào thì đồng chí chưa vội.",
+    tra: "Trong một quý, bốn người ở văn phòng đồng chí được điều đi nơi khác, từng người một, êm, đúng quy trình. Bà Diệp trải sơ đồ ra bàn: đồng chí từng làm y như thế, không khác một bước.",
+    ky: "Ông Bành Thế Hiển học theo tôi mấy chục năm, và học được nhiều nhất là mưu. Nước cờ nào của ông tôi cũng nhận ra. Khó chịu nhất là tôi không trách được nước nào." },
+  cohoi: { nhan: "Học được cách chọn gió", mau: "b", mo: "Ông ấy không hỏi đồng chí nghĩ gì. Ông ấy hỏi hôm nay ai ngồi cạnh đồng chí.", ban: "Học được cách chọn gió, nên hay rủ người của đồng chí đổi chỗ.",
+    xem: "Ông nhớ năm nào đồng chí đứng cạnh ai, và đứng cạnh đến bao giờ.",
+    tra: "Ba người quanh bàn đã đổi ghế, sang ngồi gần ông Hiển. Ông không mời ai cả. Ông chỉ để cho họ thấy gió đang thổi hướng nào, đúng cách đồng chí từng để người khác thấy.",
+    ky: "Ông Bành Thế Hiển học theo tôi mấy chục năm, và học được cách đứng cho đúng phía. Đến lúc gió đổi, tôi quay sang thì đã thấy ông đứng ở phía kia, đúng chỗ tôi định đứng." },
+};
+const hienDem = s => { const d = {}; for (const x of s.hien.hoc) d[x.k] = (d[x.k] || 0) + 1; return d; };
+const hienKind = s => { const d = hienDem(s), l = Object.keys(d).filter(k => HOC[k]); if (!l.length) return "";   // hòa nhau thì tính bài mới học gần nhất
+  const m = Math.max(...l.map(k => d[k])); return [...s.hien.hoc].reverse().find(x => d[x.k] === m).k; };
+const hienQuen = s => Object.keys(HOC).sort((a, b) => (s.styles[b] || 0) - (s.styles[a] || 0))[0];   // phong cách cả đời của đồng chí
+const hienOk = s => s.turn > s.hien.at && s.post.kind !== "coso";
+Object.assign(COND, {
+  hiGap: hienOk, hiQuen: s => hienOk(s) && "hi_hoso" in s.seen, hiNua: s => hienOk(s) && "hi_gio" in s.seen,
+  hiThuoc: s => hienOk(s) && "hi_hoso" in s.seen && s.hien.hoc.length >= 4 && !lifelong(s), hiCuoi: s => hienOk(s) && s.hien.hoi.length >= 2 && !!s.world && (lifelong(s) || s.turnInRank >= 8),
+});
+for (const e of EVENTS) if (e.ranks.includes(4) && /[Ôô]ng Hiển|Thế Hiển/.test(JSON.stringify(e))) e.coHien = true;
+function closeHien(s, choice) {   // gọi sau khi chọn xong, kể cả khi tự bút phê
+  const e = byId[s.event]; if (!e.coHien || s.rank !== 4) return;
+  const H = s.hien, p = choice.hien || {}, w = when(s);
+  if (s.event === "hi_hoso") { const k = hienQuen(s); H.hoc.push({ k, t: "Nhìn từ xa, mấy chục năm", when: w }); }
+  if (HOC[choice.style] && !p.kin) { H.hoc.push({ k: choice.style, t: e.title, when: w }); if (!s.last.tip) s.last.tip = `Ông Hiển nhìn, và học thêm một bài: ${low1(STYLES[choice.style].name)}.`; }
+  if (p.hs) H.hs = true; if (p.kq) H.kq = p.kq;
+  if (/^hi_/.test(s.event)) { H.at = s.turn; H.hoi.push({ t: e.title, c: s.last.choice, when: w }); }
+}
+function hienWords(s, t) {
+  if (!s.hien || !t.includes("{hi")) return t;
+  return t.replaceAll("{hiHoc}", HOC[hienQuen(s)].xem)
+    .replaceAll("{hiDiem}", s.hien.hs ? "Đến lượt bộ hồ sơ đồng chí từng cho tìm, bản gốc giờ vẫn nằm trong ngăn kéo của đồng chí. Người ta hỏi xin lại. Năm ấy ông Hiển hơn đồng chí nửa điểm." : "Họ gửi lên một tập hồ sơ tuyển người năm xưa, có hai thí sinh. Ông Bành Thế Hiển không kém đồng chí nửa điểm. Ông hơn nửa điểm.")
+    .replaceAll("{hiTra}", HOC[hienKind(s) || hienQuen(s)].tra)
+    .replaceAll("{hiCuoi}", { noi: "Từ hôm xem bảng điểm, ông thôi gọi mình là học trò. ", cong: "Từ hôm hai bảng điểm lên báo, đi đâu ông cũng bị hỏi về nửa điểm. ", giau: "Đồng chí nghĩ đến một tập hồ sơ đang nằm trong kho mật. " }[s.hien.kq] || "");
+}
+function hienMemo(s) {   // đoạn về ông Hiển trong hồi ký
+  const H = s.hien; if (H.hoi.length < 2) return [];
+  return [HOC[hienKind(s)].ky + ({ noi: " Tôi có đưa ông xem một bảng điểm cũ. Ông hơn tôi nửa điểm. Quyển sách này đáng ra ông viết.", cong: " Ông hơn tôi nửa điểm trong kỳ tuyển năm ấy. Cả nước biết rồi, tôi chỉ nhắc lại cho đủ.",
+    giau: " Còn một tập hồ sơ về ông, tôi cho lưu mật bảy mươi năm. Đến lúc mở ra thì cả hai chúng tôi đều không còn để mà ngượng." }[H.kq] || "")];
+}
+
+/* =====================================================================
    PHẦN 3H. ĐỘ KHÓ, NGƯỜI CŨ, HẬU CHUYỆN, MỞ DẦN BÀN LÀM VIỆC
    ===================================================================== */
 /* ----- Độ khó: mat nhân vào mọi điểm bị trừ, doi cộng vào nhịp ra tay của đối thủ ----- */
@@ -6950,6 +7098,10 @@ const KET = {
     text: ["Trưa thứ Sáu nào đồng chí cũng đến nhà ăn cơ quan, ngồi bàn cạnh cửa sổ với ông Hòa. Cô bán cơm không thu phiếu của hai người, vì chẳng biết ghi vào mục nào.", "Trước khi về, ông Hòa hỏi tuần sau có đến không. Đồng chí bảo có. Ông không hỏi mồng mấy nữa."] },
   lich: { ten: "Quyển lịch cũ", on: YEN, w: 8, ok: s => hoaDem(s, "nuot") + hoaDem(s, "cho") >= 2,
     text: ["Dọn đồ, đồng chí thấy quyển lịch để bàn có mấy ngày khoanh đỏ. Đồng chí nhìn mãi mà không nhớ đã khoanh để làm gì, chỉ biết đó là chữ mình.", "Đồng chí gọi cho ông Hòa. Ông nhớ hết, đọc ra từng ngày, từng việc. Đọc xong ông bảo: “Thôi, qua cả rồi.” Rồi ông hỏi hôm nay mồng mấy."] },
+  thungcam: { ten: "Thùng cam cuối năm", on: YEN, w: 9, ok: s => "hi_cuoi" in s.seen && ["thanhliem", "kytri"].includes(hienKind(s)),
+    text: ["Nửa năm sau, cái ghế ấy về tay ông Hiển. Việc đầu tiên ông làm là cho công bố số thật. Báo chí bảo đó là phong cách mới. Đồng chí đọc, thấy quen.", "Cuối năm có người chở đến nhà một thùng cam, kẹp một mảnh giấy: “Bài này tôi làm có đúng không?” Đồng chí tìm bút, nghĩ mãi, rồi chỉ ghi chữ “được”."] },
+  dungbai: { ten: "Đúng quy trình", on: YEN, w: 9, ok: s => "hi_cuoi" in s.seen && ["quyenmuu", "cohoi"].includes(hienKind(s)),
+    text: ["Nửa năm sau, cái ghế ấy về tay ông Hiển. Người của đồng chí được điều đi nơi khác, từng người một, êm, đúng quy trình. Không ai kêu được câu nào, vì quy trình ấy do đồng chí đặt ra.", "Một hôm có đoàn đến nhà, rất lễ phép, mang theo cam. Họ hỏi về một chữ ký cũ. Đồng chí rót nước mời, và nhận ra cả câu hỏi lẫn cách hỏi."] },
   noinghiep: { ten: "Chữ ký thứ hai", on: YEN, w: 8, ok: s => conAge(s) >= 22 && s.nha.am >= 50,
     text: ["{con} thi vào một cơ quan ở xã, không nói trước với ai. Hôm nhận việc nó gọi về, hỏi đúng một câu: “{Me} ơi, tờ này con có phải ký không?”", "Đồng chí bảo đọc cho nghe. Tờ giấy dài hai trang. Đồng chí nghe đến hết, rồi hỏi: “Thế người ở đấy bảo sao?”"] },
   lyhon: { ten: "Căn hộ tầng mười một", on: YEN, w: 7, ok: s => !!s.nha.ly && !s.nha.vc,
@@ -7054,7 +7206,7 @@ if (typeof document !== "undefined") {
     "Ma Tiến Đạt": { sinh: 1996, toc: 4, da: 2 }, "Mạc Đình Phú": { sinh: 1978, toc: 0, da: 1 }, "Đường Khắc Tiệp": { sinh: 1970, da: 2, rau: 1 }, "Vũ Quang Minh": { sinh: 1995, toc: 0, da: 1 },
     "Vừ Thị Dợ": { sinh: 1996, toc: 3, da: 2, ao: "#2f3f6a" }, "Phùng Đức Khải": { sinh: 1974, toc: 3, da: 1, kinh: 1 }, "Lâm Bích Ngân": { sinh: 1976, toc: 1, da: 1, ao: "#3b5a55" }, "Trịnh Quang Thọ": { sinh: 1976, toc: 2, da: 0 },
     "Đỗ Hữu Nghiêm": { sinh: 1968, toc: 3, da: 1 }, "Vương Thục Trinh": { sinh: 1972, toc: 2, da: 0, kinh: 1, ao: "#54304a" }, "Tôn Thất Duệ": { sinh: 1965, toc: 3, da: 0, rau: 1 }, "Tăng Bá Lễ": { sinh: 2004, toc: 0, da: 1, kinh: 1 }, "Đào Vĩnh Tường": { sinh: 1995, toc: 2, da: 1 },
-    "Tô Hiến Vinh": { sinh: 2009, toc: 1, da: 0 }, "Uông Chí Hòa": { sinh: 2000, toc: 0, da: 0, kinh: 1 }, "Bành Thế Hiển": { sinh: 1974, toc: 2, da: 2 }, "Giàng Thị Say": { tuoi: 9, toc: 3, da: 2, ao: "#8a3f46" }, "Hà Thục Đoan": { sinh: 2003, toc: 0, da: 0, ao: "#6b4a5e" },
+    "Tô Hiến Vinh": { sinh: 2009, toc: 1, da: 0 }, "Uông Chí Hòa": { sinh: 2000, toc: 0, da: 0, kinh: 1 }, "Bành Thế Hiển": { sinh: 2004, toc: 2, da: 2 }, "Giàng Thị Say": { tuoi: 9, toc: 3, da: 2, ao: "#8a3f46" }, "Hà Thục Đoan": { sinh: 2003, toc: 0, da: 0, ao: "#6b4a5e" },
     "Phan Hải Yên": { sinh: 2002, toc: 3, da: 1, ao: "#3a5a66" }, "Lưu Đăng Khôi": { sinh: 2001, toc: 0, da: 0, kinh: 1, ao: "#d9dedf" }, "Tô Vũ Luân": { sinh: 2002, toc: 4, da: 1, ao: "#5a4a3c" },
     "Đỗ Thu Hằng": { sinh: 1995, toc: 0, da: 0 }, "Đinh Thị Hợi": { sinh: 1978, toc: 1, da: 1, kinh: 1 }, "Lò Văn Sáng": { sinh: 1975, toc: 1, da: 2 }, "Hoàng Thu Cúc": { sinh: 1982, toc: 2, da: 0, ao: "#7a3f4c" },
   };
@@ -7378,7 +7530,7 @@ if (typeof document !== "undefined") {
     const row = (name, v, role) => { const [t, c] = feel(v);
       return h("div.person", null, h("span", null, name, role && h("small", null, "  " + role)), h("b." + c, null, t), lastWhy(name) && h("small", null, lastWhy(name))); };
     const old = Object.keys(S.people).filter(n => !here.has(n) && S.people[n].v).sort((a, b) => Math.abs(S.people[b].v) - Math.abs(S.people[a].v));
-    const d = h("dialog", { "aria-label": "Sổ tay", tabIndex: -1 }, h("h2", null, "Sổ tay"), homeBook(), troBook(), tuBook(), hoaBook(), selfBox(), h("h3", null, "Người nâng đỡ và các cánh"), patronBox(),
+    const d = h("dialog", { "aria-label": "Sổ tay", tabIndex: -1 }, h("h2", null, "Sổ tay"), homeBook(), troBook(), tuBook(), hoaBook(), hienBook(), selfBox(), h("h3", null, "Người nâng đỡ và các cánh"), patronBox(),
       Object.keys(FACTIONS).map(f => { const [t, c] = feel(S.fac[f] / 2);
         return h("div.fac", null, h("b", null, FACTIONS[f].name), h("b." + c, null, t), h("small", null, FACTIONS[f].text)); }),
       h("h3", null, "Đang ngồi cùng bàn"), seats.map(b => row(b.name, mood(S, b), b.role)),
@@ -7823,7 +7975,7 @@ if (typeof document !== "undefined") {
       : canCause(S) ? [h("p.k", null, "Việc do đồng chí tự đề ra, theo đến cùng. Mỗi nhiệm kỳ mở được một."), (b => (b.dataset.k2 = "open", b))(h("button", { onclick: openCauseBox }, "Đề ra chủ trương"))]
       : h("p.k", null, "Nhiệm kỳ này đã mở một chủ trương. Nhận chức mới hoặc sang nhiệm kỳ sau thì mở được việc khác."));
     const R = S.rival, G = R && RIVAL_GOALS[R.goal];
-    const rival = R && S.post.level >= 2 && !lifelong(S) && daMo(S, "doithu") && h("section", null, h("h4", null, "Đối thủ"), gioiThieu("doithu"), h("div.kem", null, portrait(matCua(R.name), R.name), h("p", null, h("b", null, R.name), h("small", null, R.rest > 0 && !R.step ? "Đang yên, chưa tính gì." : R.known ? `Đang tìm cách ${G.name}.` : `Dạo này ${G.hint}.`), R.name === TRONG && S.tro.hoi.length > 0 && h("small", null, TRO[troKind(S)].ban), R.name === TUONG && S.tuo.hoi.length > 0 && h("small", null, TUO[tuKind(S)].ban), R.name === HOA && S.hoa.hoi.length > 0 && h("small", null, HOAK[hoaKind(S)].ban))),
+    const rival = R && S.post.level >= 2 && !lifelong(S) && daMo(S, "doithu") && h("section", null, h("h4", null, "Đối thủ"), gioiThieu("doithu"), h("div.kem", null, portrait(matCua(R.name), R.name), h("p", null, h("b", null, R.name), h("small", null, R.rest > 0 && !R.step ? "Đang yên, chưa tính gì." : R.known ? `Đang tìm cách ${G.name}.` : `Dạo này ${G.hint}.`), R.name === TRONG && S.tro.hoi.length > 0 && h("small", null, TRO[troKind(S)].ban), R.name === TUONG && S.tuo.hoi.length > 0 && h("small", null, TUO[tuKind(S)].ban), R.name === HOA && S.hoa.hoi.length > 0 && h("small", null, HOAK[hoaKind(S)].ban), R.name === HIEN && S.hien.hoi.length > 0 && hienKind(S) && h("small", null, HOC[hienKind(S)].ban))),
       R.step > 0 && h("div.pips", { role: "img", "aria-label": `${R.step} trên ${RIVAL_STEPS} nấc` }, Array.from({ length: RIVAL_STEPS }, (_, i) => h("i" + (i < R.step ? ".on" : "")))),
       R.note && h("p.k", null, R.note), S.contest && h("p.b", null, `${S.contest.name} đang tranh ghế. Kỳ xét tới cần Quyền lực ${S.contest.need}.`),
       Object.keys(RIVAL_ACTS).map(k => btn("riv" + k, RIVAL_ACTS[k].name + ", 1 giờ", rivalWhy(S, k), () => rivalAct(S, k), k === "chan" ? `Khoảng ${Math.round(rivalOdds(S) * 100)}% đẩy lùi được hai nấc` : RIVAL_ACTS[k].text)));
@@ -8005,6 +8157,13 @@ if (typeof document !== "undefined") {
     if (!H.hoi.length) return [];
     return [h("h3", null, "Ông Hòa"), h("div.fac", null, h("b", null, HOA), S.gone[HOA] ? h("b.k", null, "Đã nghỉ") : h("b." + k.mau, null, k.nhan), h("small", null, S.gone[HOA] ? "Bàn cạnh cửa sổ vẫn để hai ghế." : k.mo)),
       h("div.ngan", null, cot("Đồng chí hứa với ông ấy", H.hua), cot("Ông ấy hứa với đồng chí", H.ong)),
+      h("ul.log.ong", null, H.hoi.map(x => h("li", null, h("b", null, x.t), h("span", null, `${x.when}. ${x.c}`))))];
+  }
+  function hienBook() {   // trong Sổ tay: ông Hiển đã học được những bài nào
+    const H = S.hien, d = hienDem(S), k = HOC[hienKind(S)]; if (!H.hoi.length || !k) return [];
+    const max = Math.max(5, ...Object.values(d));
+    return [h("h3", null, "Ông Hiển"), h("div.fac", null, h("b", null, HIEN), h("b." + k.mau, null, k.nhan), h("small", null, k.mo)),
+      h("div.hoc", null, h("h4", null, "Những bài ông ấy học được ở đồng chí"), Object.keys(HOC).map(x => h("div" + (x === hienKind(S) ? ".nhat" : ""), null, h("span", null, STYLES[x].name), h("div.pips.gold", { role: "img", "aria-label": `${d[x] || 0} bài` }, Array.from({ length: max }, (_, i) => h("i" + (i < (d[x] || 0) ? ".on" : ""))))))),
       h("ul.log.ong", null, H.hoi.map(x => h("li", null, h("b", null, x.t), h("span", null, `${x.when}. ${x.c}`))))];
   }
   function memoirBox() {
