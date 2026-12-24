@@ -610,11 +610,11 @@ const TERM = 5;   // một thời hạn bổ nhiệm, cũng là thời gian mộ
    ===================================================================== */
 const ENTRY_PATHS = {
   thi: { name: "Thi tuyển công chức", tag: "Tự lực", stats: { dan: 48, kte: 48, quyen: 38, toan: 72 }, need: 4, civil: 1, plan: 0, von: 0,
-    events: ["p_thi_1", "p_thi_2", "p_thi_3"], text: "Qua vòng kiểm tra năng lực và phỏng vấn để vào thẳng ngạch Chuyên viên. Hồ sơ sạch, chưa có ô dù nào." },
+    events: [["p_thi_1", "p_thi_1b"], ["p_thi_2"], ["p_thi_3", "p_thi_3b"]], text: "Qua vòng kiểm tra năng lực và phỏng vấn để vào thẳng ngạch Chuyên viên. Hồ sơ sạch, chưa có ô dù nào." },
   coso: { name: "Tình nguyện về cơ sở", tag: "Đường vòng", stats: { dan: 62, kte: 45, quyen: 38, toan: 63 }, need: 3, civil: 1, plan: 1, von: 0,
-    events: ["p_cs_1", "p_cs_2", "p_cs_3"], text: "Diện sinh viên xuất sắc, cam kết năm năm ở nơi đặc biệt khó khăn. Xa, chậm, nhưng dân nhớ mặt và được ưu tiên quy hoạch." },
+    events: [["p_cs_1", "p_cs_1b"], ["p_cs_2"], ["p_cs_3", "p_cs_3b"]], text: "Diện sinh viên xuất sắc, cam kết năm năm ở nơi đặc biệt khó khăn. Xa, chậm, nhưng dân nhớ mặt và được ưu tiên quy hoạch." },
   ngoai: { name: "Làm ngoài rồi được kéo vào", tag: "Nhân mạch", stats: { dan: 46, kte: 55, quyen: 46, toan: 54 }, need: 3, civil: 0, plan: 0, von: 1,
-    events: ["p_ng_1", "p_ng_2", "p_ng_3"], text: "Đi làm báo hoặc doanh nghiệp, có vốn riêng, rồi tìm một lãnh đạo đương chức chịu kéo mình vào. Vào sau, nhưng vào cùng người đỡ." },
+    events: [["p_ng_1", "p_ng_1b"], ["p_ng_2"], ["p_ng_3", "p_ng_3b"]], text: "Đi làm báo hoặc doanh nghiệp, có vốn riêng, rồi tìm một lãnh đạo đương chức chịu kéo mình vào. Vào sau, nhưng vào cùng người đỡ." },
 };
 const PATRONS = {
   khai:   { name: "Phùng Đức Khải", level: 9, fac: "dp", likes: "kytri", hates: "cohoi", text: "Làm công tác cán bộ hai mươi năm. Tin người nào viết được tờ trình không thừa chữ." },
@@ -887,6 +887,207 @@ const EVENTS = [
       result: "Trạm quản lý đê, lương bằng nửa người khác. Tám tháng sau có một biên chế trống, vì người giữ nó xin nghỉ." },
     { text: "Gọi cho người mình đã quen, xin một lời.", style: "cohoi", entry: 4, patron: -10, fx: { toan: -8 },
       result: "Đầu dây bên kia im lặng, rồi bảo: “Lần này thôi nhé.” Năm giờ kém mười, hồ sơ có thêm một chữ ký." },
+  ] },
+
+/* ---------- MÀN MỞ ĐẦU, cảnh thay phiên: mỗi lối vào có hai cảnh thứ nhất và hai cảnh thứ ba (xem ENTRY_PATHS.events) ---------- */
+{ id: "p_thi_1b", ranks: [1], lv: [0, 0], chain: true,
+  from: { name: "Cao Nhật Huy", role: "Thí sinh, máy số hai mươi sáu", face: "nam" },
+  title: "Máy số hai mươi bảy",
+  text: "Đến câu bốn mươi mốt thì máy của đồng chí đứng. Đồng hồ trên màn hình thì vẫn chạy. Giám thị đang ngoài hành lang nghe điện thoại. Huy ngồi máy bên cạnh, mắt không rời màn hình, nói rất khẽ: “Tớ xong rồi. Đổi chỗ đi, máy tớ còn chạy. Phòng hai trăm người, không ai nhìn kỹ đâu.”",
+  choices: [
+    { text: "Giơ tay, chờ giám thị, xin lập biên bản.", style: "thanhliem", fx: { toan: 4 },
+      roll: { p: 0.75, win: { entry: 2, fx: { quyen: 2 }, result: "Biên bản viết mất mười một phút, và được bù đúng mười một phút. Đồng chí đỗ thứ mười chín, và là người duy nhất có bài thi kèm phụ lục." },
+        lose: { entry: 1, fx: {}, result: "Được bù bốn phút, vì phút thứ năm trở đi không có mẫu đơn. Vừa đủ điểm sàn. Từ đây chỉ còn trông vào vòng phỏng vấn." } } },
+    { text: "Đổi chỗ.", style: "cohoi", entry: 2, fx: { toan: -13 },
+      result: "Cả hai cùng đỗ, điểm bằng nhau. Người chấm bảo hai em này học nhóm tốt. Huy từ đó hay mượn xe, và chưa lần nào đồng chí từ chối được." },
+    { text: "Rút phích cắm của cả dãy.", style: "quyenmuu", entry: 1, fx: { quyen: 4, toan: -3 },
+      result: "Mười hai máy tắt, cả dãy được thi lại từ đầu. Mười một người kia cảm ơn trời. Đồng chí cũng ngẩng lên, cho giống mọi người." },
+  ] },
+{ id: "p_thi_3b", ranks: [1], lv: [0, 0], chain: true,
+  from: { name: "Đinh Thị Hợi", role: "Văn thư, Sở Nội vụ", face: "nu" },
+  title: "Một trăm hai mươi hai tuổi",
+  text: "Giấy báo trúng tuyển in nhầm năm sinh, lùi đúng một trăm năm. Theo giấy thì đồng chí một trăm hai mươi hai tuổi, quá tuổi tuyển dụng. Bà Hợi xem đi xem lại: “Sửa thì phải trình lại từ đầu, hai tháng. Trong hai tháng ấy chỗ của em để trống, mà chỗ trống ở đây thì không để được lâu.”",
+  choices: [
+    { text: "Trình lại từ đầu. Ngày nào cũng đến hỏi.", style: "thanhliem", fx: { toan: 4 },
+      roll: { p: 0.55, win: { entry: 2, fx: { quyen: -1, dan: 2 }, result: "Đến ngày thứ mười chín, người giữ dấu ký cho xong để khỏi phải gặp. Tờ giấy mới đúng hết, trừ tên xã." },
+        lose: { entry: 0, fx: { quyen: -3 }, result: "Hai tháng thành bốn. Có người ngồi vào chỗ ấy từ tuần thứ ba, tuổi in rất đúng." } } },
+    { text: "Mang khai sinh đi xin đính chính tại chỗ.", style: "kytri", entry: 2, fx: { quyen: 1, toan: 1 },
+      result: "Sáu phòng, sáu con dấu. Phòng cuối cùng hỏi vì sao không đến thẳng đây. Đồng chí hỏi lại đây là phòng gì. Cửa không có biển." },
+    { text: "Cứ cầm giấy đi nhận việc, coi như không thấy.", style: "cohoi", entry: 2, fx: { toan: -7, quyen: 3 },
+      result: "Không ai đọc đến dòng năm sinh. Mười ngày sau có người ở Bảo hiểm xã hội gọi, hỏi thăm sức khỏe cụ." },
+  ] },
+{ id: "p_cs_1b", ranks: [1], lv: [0, 0], chain: true,
+  from: { name: "Đinh Thị Hợi", role: "Văn thư, Sở Nội vụ", face: "nu" },
+  title: "Lễ ra quân có mười bảy người",
+  text: "Mười bảy trí thức trẻ lên đường, có băng rôn, có hoa, có quay phim. Bà Hợi phát cho mỗi người một cái mũ. Xe chạy khỏi thành phố thì có người xin xuống mua nước. Đến bến xe huyện, trên xe còn chín. Bác tài hỏi vọng xuống: “Còn ai xuống nữa thì xuống ở đây. Chỗ sau không có xe về.”",
+  choices: [
+    { text: "Ngồi yên.", style: "thanhliem", entry: 2, fx: { dan: 7, kte: -2 },
+      result: "Lên đến Phú Sa còn bốn người và mười ba cái mũ. Trưởng thôn ra đón, đếm một lượt, rồi bảo nhà cất bớt sáu bộ bát." },
+    { text: "Xin danh sách, ghi ai xuống ở đâu, rồi mới đi tiếp.", style: "kytri", entry: 2, fx: { toan: 4, quyen: 1 },
+      result: "Báo cáo của tỉnh ghi mười bảy. Tờ của đồng chí ghi bốn. Hai năm sau có người cần đúng tờ ấy, để tính lại phụ cấp." },
+    { text: "Trả lời phỏng vấn cho xong, rồi xin ở lại huyện.", style: "cohoi", entry: 1, fx: { quyen: 5, dan: -5 },
+      result: "Lên tivi được mười bốn giây, câu “tuổi trẻ không ngại khó”. Cả nhà xem. Lúc phát sóng, đồng chí đang ngồi quạt ở phòng văn thư huyện." },
+  ] },
+{ id: "p_cs_3b", ranks: [1], lv: [0, 0], chain: true,
+  from: { name: "Hứa Thị Lành", role: "Trưởng thôn Khe Lim", face: "nu" },
+  title: "Bốn trăm đôi ủng",
+  text: "Đoàn từ thiện chở lên Khe Lim bốn trăm đôi ủng, chụp ảnh xong thì về. Mở ra thì toàn ủng chân trái. Đoàn hẹn tháng sau có chân phải. Đã năm tháng. Bà Lành chỉ đống ủng: “Tôi không dám bảo là không nhận. Bảo thế thì lần sau người ta không lên nữa. Mà lần sau có khi là thuốc.”",
+  choices: [
+    { text: "Đi xe về tận nơi, xin nốt bốn trăm chiếc còn lại.", style: "thanhliem", entry: 1, patron: 6, fx: { dan: 7, kte: -1 },
+      result: "Kho của họ có bốn trăm chiếc chân phải, nằm chờ một thôn khác kêu thiếu. Thôn ấy cũng ngại không dám kêu." },
+    { text: "Viết cho bà Ngân, chỉ ghi: chân trái, bốn trăm.", style: "quyenmuu", entry: 1, patron: 14, fx: { quyen: 3 },
+      result: "Thư trả lời đến cùng một xe tải. Bà viết: “Lần sau viết dài hơn một chút, tôi phải đọc ba lần mới tin.”" },
+    { text: "Viết thư cảm ơn, kèm ảnh trẻ con đi ủng.", style: "cohoi", entry: 0, von: 1, patron: -8, fx: { quyen: 4, dan: -5 },
+      result: "Ảnh đẹp, chụp từ đầu gối trở lên. Đoàn từ thiện mời đồng chí về dự lễ tổng kết, có phong bì tiền xe." },
+  ] },
+{ id: "p_ng_1b", ranks: [1], lv: [0, 0], chain: true,
+  from: { name: "Cao Nhật Huy", role: "Đồng nghiệp ở công ty đầu tiên", face: "nam" },
+  title: "Hóa đơn mười bốn triệu tiền bút",
+  text: "Việc đầu tiên ở công ty là làm hồ sơ thanh toán. Có một hóa đơn văn phòng phẩm mười bốn triệu, in từ một quán hải sản. Huy ghé sang: “Hôm ấy có sáu người ăn, bốn người là khách. Khách ngồi ở những cơ quan nào thì cậu đoán được. Sếp bảo xem cậu ghi thế nào.”",
+  choices: [
+    { text: "Ghi đúng: tiếp khách, bốn người, không ghi tên.", style: "kytri", entry: 1, von: 1, fx: { toan: 3, quyen: 2 },
+      result: "Sếp đọc, gật đầu, và từ hôm ấy đưa đồng chí đi cùng. Đồng chí ngồi cuối bàn, học được rằng người trả tiền thường ăn ít nhất." },
+    { text: "Ghi: bút bi, bảy nghìn chiếc.", style: "cohoi", entry: 1, von: 2, fx: { kte: 4, toan: -6 },
+      result: "Hồ sơ qua trót lọt. Cuối năm kiểm kê kho, thiếu bảy nghìn chiếc bút. Cả công ty họp bàn chuyện chống lãng phí." },
+    { text: "Photo một bản cất riêng, rồi ghi theo ý sếp.", style: "quyenmuu",
+      roll: { p: 0.5, win: { entry: 1, von: 4, fx: { quyen: 5, toan: -2 }, result: "Sếp biết có bản photo, không hỏi, chỉ tăng lương. Hai bên quý nhau hẳn, theo cách của những người có giấy tờ về nhau." },
+        lose: { entry: 1, von: 0, fx: { quyen: -4 }, result: "Tờ gốc bị bỏ quên trên mặt kính máy photo. Sáng hôm sau bàn của đồng chí đã có người ngồi, và bút thì rất nhiều." } } },
+  ] },
+{ id: "p_ng_3b", ranks: [1], lv: [0, 0], chain: true,
+  from: { name: "Trịnh Quang Thọ", role: "Phó Chủ tịch UBND tỉnh", face: "doanhnhan" },
+  title: "Phòng chờ tầng ba",
+  text: "Ông Thọ hẹn tám giờ sáng. Trong phòng chờ có sáu người cũng được hẹn tám giờ sáng. Đến trưa còn bốn, đến ba giờ chiều còn hai. Bốn giờ cửa mở, ông Thọ đứng đấy như thể vẫn đứng từ sáng: “Chỗ tôi thiếu một người. Hai em ngồi chờ thấy những gì, kể tôi nghe.”",
+  choices: [
+    { text: "Kể ai vào, ở bao lâu, lúc ra mặt thế nào.", style: "quyenmuu", entry: 2, patron: 16, fx: { quyen: 5, toan: -5 },
+      result: "Ông Thọ nghe đến người thứ chín thì bảo thôi, kể tiếp nữa là thừa. Hôm sau đồng chí có bàn làm việc, kê đúng chỗ nhìn ra phòng chờ." },
+    { text: "“Em thấy bốn người về vì không ai báo là phải chờ.”", style: "kytri", entry: 2, patron: 4, fx: { dan: 3, toan: 2 },
+      result: "Ông cho gọi lại đủ bốn người. Phòng chờ từ đó có một tờ giấy ghi giờ. Giờ ghi trên giấy vẫn sai, nhưng có giấy." },
+    { text: "Nhường: người kia đến trước em mười phút.", style: "thanhliem", entry: 1, patron: -6, fx: { toan: 5, dan: 3, quyen: -2 },
+      result: "Người kia được nhận. Ông Thọ giữ số điện thoại của đồng chí, ghi bên cạnh chữ “thật”, kèm một dấu hỏi." },
+  ] },
+
+/* ---------- XUẤT THÂN: mỗi lai lịch có một chuyện riêng, đến một lần trong mấy năm đầu ---------- */
+{ id: "gx_ruong", ranks: [1], lv: [1, 4], if: "gocRuong", trigger: { moc: 0.35 }, tags: ["family", "land"],
+  from: { name: "Mẹ", role: "Gọi từ quê, đứng ngoài bờ ruộng", face: "nu" },
+  title: "Ba sào trong sáu sào",
+  text: "Ở quê có con đường sắp mở, ăn vào ba trong sáu sào nhà mình. Người ta đến đo hôm qua, đưa mẹ tờ giấy, bảo ký thì nhận tiền sớm. Mẹ không ký. “Tao bảo con tao làm cán bộ, để nó đọc đã. Họ hỏi cán bộ gì. Tao không biết nói là gì, nên tao nói to.”",
+  choices: [
+    { text: "Đọc hết tờ giấy qua điện thoại, từng dòng một.", style: "kytri", exp: { butLuc: 1 }, fx: { kte: 2, dan: 2 }, suc: -1,
+      result: "Dòng áp chót tính thiếu cái mương. Mẹ chỉ đúng dòng ấy cho người ta xem. Cả xóm hai mươi nhà kéo sang, nhờ mẹ xem dòng áp chót của họ." },
+    { text: "“Mẹ ký như mọi nhà. Con không nói giúp được.”", style: "thanhliem", exp: { dinhLuc: 1 }, fx: { toan: 4, dan: 2 },
+      result: "Mẹ ký. Mẹ bảo thế cũng phải, rồi hỏi sang chuyện khác. Con bò từ đó buộc ở ba sào còn lại, và nhìn sang bên kia đường." },
+    { text: "Gọi cho xã ở quê, xưng chức vụ hơi to hơn thật.", style: "cohoi", fx: { quyen: 4, toan: -4 },
+      result: "Con đường nắn sang bên trái hai mét, đủ để ăn vào ruộng nhà bác họ. Giỗ năm ấy bác không sang." },
+  ] },
+{ id: "gx_giao", ranks: [1], lv: [1, 4], if: "gocGiao", trigger: { moc: 0.35 }, tags: ["family", "service"],
+  from: { name: "Mẹ", role: "Dạy văn, còn hai năm nữa về hưu", face: "nu" },
+  title: "Bài văn được điểm bốn",
+  text: "Mẹ gọi, hỏi một chuyện chuyên môn. Lớp mẹ có đứa được điểm bốn. Đề là tả người thân, nó viết ba dòng: “Bố em làm to. Bố em ít về. Em tả đến đây là hết.” Bố nó là người sắp ký quyết định của đồng chí, và đã nhờ hiệu trưởng hỏi thăm. Mẹ hỏi: “Con thấy bài ấy mấy điểm?”",
+  choices: [
+    { text: "“Con thấy bốn là đúng, mẹ ạ.”", style: "thanhliem", exp: { dinhLuc: 1 }, fx: { toan: 3, dan: 3, quyen: -3 },
+      result: "Quyết định của đồng chí chậm hai tháng. Mẹ phê thêm một câu dưới bài: “Ba dòng này thật.” Đứa bé giữ bài văn ấy đến tận khi lớn." },
+    { text: "“Con thấy tám. Ba câu ấy khó viết lắm.”", style: "quyenmuu", exp: { tamNhin: 1 }, fx: { quyen: 4, toan: -1 },
+      result: "Mẹ im lặng, rồi bảo mẹ cũng nghĩ thế, nhưng không biết là hai mẹ con có nghĩ cùng một lý do không." },
+    { text: "“Mẹ cho em ấy viết lại, có gợi ý.”", style: "kytri", exp: { giaoTe: 1 }, fx: { quyen: 2, dan: 1 },
+      result: "Bài viết lại dài hai trang, có bố dắt đi công viên. Được bảy. Ông bố đọc, hỏi công viên nào, vì ông không nhớ." },
+  ] },
+{ id: "gx_cho", ranks: [1], lv: [1, 4], if: "gocCho", trigger: { moc: 0.35 }, tags: ["family", "inspect"],
+  from: { name: "Mẹ", role: "Sạp số chín, chợ cũ", face: "nu" },
+  title: "Cái cân ở sạp số chín",
+  text: "Đội quản lý thị trường đi kiểm cân ở chợ cũ. Sạp nhà mình cân đủ. Bốn sạp bên cạnh thiếu, mỗi cân thiếu một lạng, và đều là người đã trông đồng chí từ bé. Họ xúm quanh mẹ. Mẹ gọi: “Các cô bảo con làm cán bộ thì nói giúp một câu. Mẹ bảo để mẹ hỏi. Mẹ hỏi rồi đấy nhé.”",
+  choices: [
+    { text: "Không nói. Gửi về bốn quả cân chuẩn.", style: "thanhliem", exp: { dinhLuc: 1 }, fx: { toan: 4, dan: 3, quyen: -1 },
+      result: "Bốn cô nộp phạt, giận nửa năm. Khách thì quay lại, vì cả dãy ấy giờ cân đủ. Hết giận, các cô gửi lên một túi ô mai, cân dư." },
+    { text: "Hỏi đội xem lần đầu có được nhắc nhở không.", style: "kytri", exp: { giaoTe: 1 }, fx: { dan: 4, quyen: 1 },
+      result: "Có, nằm ở điều mười hai, chưa ai hỏi đến bao giờ. Bốn sạp được nhắc nhở. Cả chợ học thuộc điều mười hai." },
+    { text: "Gọi cho đội trưởng, xưng tên và nơi làm việc.", style: "cohoi", fx: { quyen: 4, toan: -5 },
+      result: "Biên bản biến mất. Hôm sau có mười một sạp nữa nhờ mẹ hỏi giúp. Mẹ bảo mẹ đau tai, không nghe điện thoại được." },
+  ] },
+{ id: "gx_gac", ranks: [1], lv: [1, 4], if: "gocGac", trigger: { moc: 0.35 }, tags: ["family", "personnel"],
+  from: { name: "Mẹ", role: "Dọn phòng gác, hôm cuối", face: "nu" },
+  title: "Hai mươi quyển sổ xe ra vào",
+  text: "Cơ quan ngày xưa lắp thanh chắn tự động, trả lại phòng gác cho nhà mình dọn. Trong tủ còn hai mươi quyển sổ ghi xe ra vào, hai mươi năm, có cả ban đêm. Mẹ gọi: “Có người đến hỏi mua, trả bằng ba năm lương. Mẹ hỏi mua giấy cũ làm gì mà đắt thế, họ không nói. Con bảo sao?”",
+  choices: [
+    { text: "Nộp cho lưu trữ của cơ quan, lấy giấy biên nhận.", style: "thanhliem", exp: { dinhLuc: 1 }, fx: { toan: 5, quyen: -1 },
+      result: "Người nhận đếm đủ hai mươi quyển, ký, đóng dấu. Tuần sau đồng chí hỏi thăm, họ bảo kho chỉ có mười tám, vẫn luôn là mười tám." },
+    { text: "Mang về cất. Không bán, không nộp, không nói.", style: "quyenmuu", exp: { tamNhin: 1 }, fx: { quyen: 6, toan: -3 },
+      result: "Đồng chí đọc một đêm thì thôi. Có những biển số xe đến mỗi thứ Năm, tắt đèn từ ngoài phố. Vài biển số ấy giờ đã đổi thành biển đẹp hơn." },
+    { text: "Đốt, giữ lại một quyển có chữ con tập viết ở lề.", style: "kytri", fx: { toan: 2, dan: 2 }, suc: 3,
+      result: "Mẹ đốt ở sân sau, mất cả buổi chiều. Quyển giữ lại là năm đồng chí sáu tuổi. Bên lề có bảng cửu chương, sai ở hàng bảy." },
+  ] },
+
+/* ---------- NHỮNG NĂM ĐẦU Ở XÃ ---------- */
+{ id: "xd_con_song", ranks: [1], lv: [1, 3], weight: 5, tags: ["service"],
+  from: { name: "Cụ Vi Thị Ón", role: "Tám mươi tư tuổi, theo sổ thì đã mất", face: "nu" },
+  title: "Xin xác nhận là còn sống",
+  text: "Cụ Ón đi bộ sáu cây số lên xã, xin một tờ giấy chứng nhận mình còn sống. Trên máy, cụ đã mất từ tháng Ba, do gõ nhầm với bà cụ cùng tên bên thôn Hạ. Từ tháng Ba không có tiền trợ cấp. Cán bộ tư pháp nói đúng luật: muốn sửa thì chính người đã mất phải có đơn, kèm giấy chứng tử bản gốc.",
+  choices: [
+    { text: "Dắt cụ lên huyện, đứng cạnh cụ ở từng cửa.", style: "thanhliem", exp: { giaoTe: 1 }, fx: { dan: 7, quyen: -2 }, suc: -2,
+      result: "Đến cửa thứ tư, người ta hỏi đồng chí lấy gì làm chứng là cụ còn sống. Cụ Ón ho một tiếng. Hồ sơ ghi: đã xác minh trực tiếp." },
+    { text: "Tự soạn một mẫu đơn mới: “Đính chính việc đã mất”.", style: "kytri", exp: { butLuc: 1 }, fx: { dan: 4, toan: 2 },
+      result: "Mẫu đơn được huyện khen, rồi được tỉnh in ra. Trong năm có bốn mươi mốt người dùng đến. Hóa ra không chỉ có cụ Ón." },
+    { text: "Trích quỹ thăm hỏi, đưa cụ tiền trước đã.", style: "cohoi", fx: { dan: 3, kte: -2, toan: -3 },
+      result: "Khoản chi cần ghi lý do. Đồng chí ghi “phúng viếng”, vì mục ấy còn tiền. Cụ cầm tiền, hỏi trong sổ mình mất lần thứ mấy rồi." },
+  ] },
+{ id: "xd_cho_tha", ranks: [1], lv: [1, 4], weight: 5, tags: ["security", "personnel"],
+  from: { name: "Sầm Văn Hổ", role: "Trưởng Công an xã", face: "congan" },
+  title: "Con chó đầu tiên bị bắt",
+  text: "Xã ra quy định phạt chó thả rông, đồng chí soạn, Bí thư Phúc ký. Sáng nay đội đi bắt buổi đầu, được đúng một con: con Vện nhà Bí thư Phúc. Nó đang nằm ở sân ủy ban, vẫy đuôi với tất cả mọi người. Ông Hổ cầm sẵn biên bản: “Tôi ghi tên chủ, hay ghi là chưa rõ chủ?”",
+  choices: [
+    { text: "Ghi đúng tên. Tự mang biên bản sang nhà Bí thư.", style: "thanhliem", exp: { dinhLuc: 1 }, fx: { dan: 7, quyen: -4, toan: 2 },
+      result: "Bí thư Phúc đọc, nộp phạt, xin tờ biên lai treo lên tường. Trong một tuần cả xã không còn con chó nào ngoài đường. Con Vện thì vẫn ra." },
+    { text: "Dắt con Vện về, bảo Bí thư nên là người nộp đầu tiên.", style: "quyenmuu", exp: { giaoTe: 1 }, fx: { quyen: 5, dan: 2 },
+      result: "Loa xã đọc tên Bí thư Phúc hai buổi: người đầu tiên tự giác. Ông hài lòng lắm, và hỏi ai nghĩ ra câu ấy." },
+    { text: "“Chưa rõ chủ.” Thả ở cổng sau.", style: "cohoi", fx: { quyen: 2, dan: -5 },
+      result: "Con Vện đi thẳng về nhà, cả phố nhìn theo. Từ đó xã có mười bảy con chó chưa rõ chủ, con nào cũng biết đường về." },
+  ] },
+{ id: "xd_may_photo", ranks: [1], lv: [1, 3], weight: 5, tags: ["personnel", "casual"],
+  from: { name: "Lưu Thị Nga", role: "Văn thư xã", face: "nu" },
+  title: "Tờ giấy kẹt trong máy photo",
+  text: "Máy photo tầng một kẹt giấy. Đồng chí tháo nắp, lôi ra một tờ nhàu: danh sách dự kiến tinh giản, chín cái tên, có ông Mạch Văn Thỉnh ngồi ngay bàn bên cạnh. Bản này đáng ra không ai được thấy. Chị Nga đứng sau lưng từ lúc nào: “Em cứ nhét lại đi. Chị bấm cho nó kẹt tiếp.”",
+  choices: [
+    { text: "Nói riêng với ông Thỉnh, chỉ mình ông.", style: "thanhliem", exp: { giaoTe: 1 }, fx: { dan: 4, toan: -3 },
+      result: "Ông Thỉnh nghe xong, rót nước, bảo ông biết từ tháng trước. Chính ông photo tờ ấy. Ông hỏi có thấy cái kính của ông trong máy không." },
+    { text: "Nhét lại, và nhớ cả chín cái tên.", style: "quyenmuu", exp: { tamNhin: 1 }, fx: { quyen: 5 },
+      result: "Một tháng sau danh sách được công bố, còn bảy tên. Đồng chí để ý xem hai người kia dạo này ăn trưa với ai." },
+    { text: "Mang lên trả tận tay Chánh Văn phòng.", style: "kytri", fx: { toan: 4, quyen: 1, dan: -1 },
+      result: "Anh Hưng nhận, cảm ơn, hỏi đã có ai đọc chưa. Đồng chí bảo chưa. Hôm sau trên máy photo có tờ giấy: “Kẹt thì gọi Chánh Văn phòng.”" },
+  ] },
+{ id: "xd_hop_bot_hop", ranks: [1], lv: [1, 4], weight: 4, tags: ["service", "personnel"],
+  from: { name: "Trần Quốc Hưng", role: "Chánh Văn phòng HĐND và UBND xã", face: "nam" },
+  title: "Cuộc họp bàn việc bớt họp",
+  text: "Huyện yêu cầu mỗi xã giảm ba mươi phần trăm số cuộc họp. Xã đã họp bốn buổi để bàn cách giảm. Đồng chí ghi biên bản cả bốn. Anh Hưng nhờ viết báo cáo: “Mình có tăng bốn cuộc thật, nhưng đấy là họp để giảm. Cậu xem có cách nào đếm cho nó ra số âm không.”",
+  choices: [
+    { text: "Đếm thật: tăng mười một phần trăm. Kèm một dòng đề nghị.", style: "thanhliem", fx: { toan: 4, quyen: -3, dan: 2 },
+      result: "Đề nghị là: đừng họp về việc này nữa. Huyện khen thẳng thắn, và triệu tập một cuộc họp để nhân rộng." },
+    { text: "Đứng: bỏ hết ghế ở phòng họp nhỏ.", style: "kytri", exp: { tamNhin: 1 }, fx: { kte: 3, dan: 2 },
+      result: "Họp đứng mất chín phút. Tuần sau có người mang ghế xếp từ nhà đến. Tuần sau nữa thì ai cũng có, nhưng cuộc họp vẫn ngắn hơn trước." },
+    { text: "Đổi tên một nửa số cuộc họp thành “trao đổi”.", style: "cohoi", exp: { butLuc: 1 }, fx: { quyen: 5, toan: -3 },
+      result: "Giảm bốn mươi tám phần trăm, dẫn đầu huyện. Xã bên cử người sang trao đổi kinh nghiệm. Buổi ấy có giấy mời, có biên bản, có ảnh." },
+  ] },
+{ id: "xd_phong_tro", ranks: [1], lv: [1, 3], weight: 4, tags: ["casual"],
+  from: { name: "Ma Tiến Đạt", role: "Cán bộ văn hóa, ở cùng dãy nhà trọ", face: "nam" },
+  title: "Dãy trọ có năm phòng",
+  text: "Lương tháng này về chậm chín ngày. Dãy trọ năm phòng, bốn phòng là cán bộ xã, góp lại được một nồi cơm và hai quả trứng. Phòng thứ năm là anh thợ hàn, vừa đi làm về, đặt lên chiếu một con gà quay. Đạt nói nhỏ: “Hôm qua xã mình vừa phạt xưởng của anh ấy đấy. Mình ăn không?”",
+  choices: [
+    { text: "Ăn, và nói cho anh biết ai ký biên bản.", style: "thanhliem", fx: { dan: 4 }, suc: 4,
+      result: "Anh thợ hàn bảo biết rồi, biên bản có tên. Anh phạt lại đồng chí ba chén. Hôm sau cái cửa sổ phòng đồng chí được hàn lại, không tính tiền." },
+    { text: "Góp hai quả trứng, coi như bữa chung.", style: "quyenmuu", exp: { giaoTe: 1 }, fx: { quyen: 1, dan: 2 }, suc: 3,
+      result: "Con gà với hai quả trứng, không ai mời ai. Đạt bảo thế này thì có ghi vào mục nào cũng không sai." },
+    { text: "Ăn cơm không, rồi về phòng đọc lại nghị định.", style: "kytri", exp: { butLuc: 1 }, fx: { toan: 4 }, suc: -2,
+      result: "Mùi gà quay đi qua vách rất rõ. Đọc đến điều mười bảy thì thấy: xưởng ấy đáng ra chỉ bị nhắc nhở." },
+  ] },
+{ id: "xd_truc_tet", ranks: [1], lv: [1, 4], weight: 4, tags: ["casual", "personnel"],
+  from: { name: "Trần Quốc Hưng", role: "Chánh Văn phòng HĐND và UBND xã", face: "nam" },
+  title: "Lịch trực ba mươi Tết",
+  text: "Anh Hưng dán lịch trực Tết. Đêm ba mươi để trống, có dấu chấm hỏi. Người thì mẹ ốm, người thì vợ đẻ, có người khai cả hai, năm nào cũng khai. Ai cũng nhìn tờ lịch, rồi nhìn đồng chí. Anh Hưng gãi đầu: “Người trẻ thì hay được tin tưởng. Cậu cứ nói thật là cậu có bận không.”",
+  choices: [
+    { text: "Nhận. Xin một ấm nước và cái chìa khóa kho.", style: "thanhliem", exp: { dinhLuc: 1 }, fx: { dan: 4, quyen: 2 }, suc: -3,
+      result: "Giao thừa có bốn cuộc gọi: ba người chúc Tết nhầm số, một người hỏi đêm nay có ai trực thật không. Có. Người ấy chỉ hỏi thế." },
+    { text: "Đề nghị bốc thăm, có tên cả lãnh đạo.", style: "kytri", fx: { dan: 5, quyen: -3 },
+      result: "Lá thăm trúng Chủ tịch xã. Phòng họp im một lúc. Ông trực thật, và ra giêng thì cái ổ khóa phòng trực hỏng tám năm được thay." },
+    { text: "Đổi: trực ba mươi, lấy suất đi học đợt tới.", style: "quyenmuu", exp: { giaoTe: 1 }, fx: { quyen: 5, dan: -1 }, suc: -3,
+      result: "Anh Hưng ghi vào sổ, có ngày tháng. Đợt học tới, đồng chí là người duy nhất có lý do viết được thành chữ." },
   ] },
 
 /* ---------- TẬP SỰ VÀ CƠ SỞ (L1 đến L3) ---------- */
@@ -4862,6 +5063,7 @@ function newGame(name, path, mem, life) {
     used: {}, world: null,   // con bài đã đánh · bàn cờ các nước, xem PHẦN 3C
     event: null, origin: null, last: null, phase: "event", ending: null,
   };
+  if (life && life.cu && life.cu.length) s.cu = life.cu;
   if (life && KHO[life.kho]) s.kho = life.kho;   // độ khó, xem PHẦN 3H
   s.nha = newHome(s, Object.assign({ moi: true }, life));   // lai lịch và gia đình, xem PHẦN 3F
   deepen(s, mem); carry(s); bornInto(s);   // bản lĩnh, thời cuộc, ê-kíp..., xem PHẦN 3D
@@ -4871,10 +5073,16 @@ function newGame(name, path, mem, life) {
 
 const when = s => lifelong(s) ? `năm ${Math.floor(s.half / 2)}` : s.world ? `quý ${(s.half * 2) % 4 + 1} năm ${Math.floor(s.half / 2)}` : `kỳ ${s.half % 2 ? "II" : "I"} năm ${Math.floor(s.half / 2)}`;
 
+/* Những hồ sơ đã gặp ở hai ván gần nhất (giao diện đưa vào lúc mở ván): vẫn có thể ra, nhưng ít hơn hẳn */
+const GAP_LAI = 0.25, daGap = (s, id) => !!s.cu && s.cu.includes(id);
+
 /* Chọn sự kiện: hậu quả đến hạn → chỉ số quá cao → kho ngẫu nhiên → dự phòng */
 function pickEvent(s) {
   s.origin = null;
-  if (!s.post.level) return ENTRY_PATHS[s.path].events[s.term] || "p_lan_hai";
+  if (!s.post.level) {   // cảnh thay phiên: cảnh nào ván trước chưa gặp thì ưu tiên
+    const l = ENTRY_PATHS[s.path].events[s.term]; if (!l) return "p_lan_hai";
+    const moi = l.filter(id => !daGap(s, id)); return pickOne(moi.length ? moi : l);
+  }
   if (s.world && !lifelong(s) && s.turnInRank > RANKS[4].turns) return "dac_biet";
   const fixed = EVENTS.find(e => s.world && e.at === s.turnInRank && e.ranks.includes(s.rank) && !(e.id in s.seen));
   if (fixed) return fixed.id;   // sự kiện hẹn đúng lượt
@@ -6082,7 +6290,7 @@ function draw(s, fresh) {
     const calm = fresh.filter(e => mainTag(e) === "casual"), work = fresh.filter(e => mainTag(e) !== "casual" && mainTag(e) !== last);
     pool = s.tense >= BREATHE && calm.length ? calm : work.length ? work : fresh;
   }
-  const w = e => (e.weight || 1) * (F && e.tags.some(t => F.tags.includes(t)) ? 1.7 : 1) * (s.tagLog.includes(mainTag(e)) && !must ? 0.45 : 1);
+  const w = e => (e.weight || 1) * (F && e.tags.some(t => F.tags.includes(t)) ? 1.7 : 1) * (s.tagLog.includes(mainTag(e)) && !must ? 0.45 : 1) * (daGap(s, e.id) && !must ? GAP_LAI : 1);
   let r = Math.random() * pool.reduce((t, e) => t + w(e), 0);
   return (pool.find(e => (r -= w(e)) < 0) || pool[0]).id;
 }
@@ -6567,6 +6775,7 @@ const PRIVATE = e => !e.vote && ["family", "casual"].includes(mainTag(e));
 const homeEvent = id => /^(nha_|ln_)/.test(id);
 
 Object.assign(COND, {
+  gocRuong: s => s.nha.goc === "ruong" && !s.nha.meMat, gocGiao: s => s.nha.goc === "giao" && !s.nha.meMat, gocCho: s => s.nha.goc === "cho" && !s.nha.meMat, gocGac: s => s.nha.goc === "gac" && !s.nha.meMat,
   docThan: s => !s.nha.vc && !s.nha.quen && !s.nha.cu, docThanLau: s => COND.docThan(s) && "nha_ban_thua" in s.seen && s.turn - s.seen.nha_ban_thua >= 6,
   dangQuen: s => !!s.nha.quen && !s.nha.vc, coVC: s => !!s.nha.vc, choCon: s => !!s.nha.vc && !s.nha.con && yearOf(s) > s.nha.cuoi && ageOf(s) < 46,
   sapLy: s => !!s.nha.vc && "nha_lanh" in s.seen, meYeu: s => !s.nha.meMat && meAge(s) >= 80, conMe: s => !s.nha.meMat,
@@ -7198,7 +7407,10 @@ if (typeof document !== "undefined") {
     return el;
   }
   const save = () => { try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) {} };
-  const wipe = () => { try { localStorage.removeItem(SAVE); } catch (e) {} };
+  /* Hai ván gần nhất đã gặp những hồ sơ nào: ghi lại trước khi ván cũ bị xóa hoặc bị thay */
+  const GAN = "quan-lo-gan";
+  function ghiGan() { const o = read(SAVE, null); if (o && o.seen && o.turn > 3) write(GAN, [Object.keys(o.seen), ...read(GAN, [])].slice(0, 2)); }
+  const wipe = () => { ghiGan(); try { localStorage.removeItem(SAVE); } catch (e) {} };
   function load() {
     try {
       const s = JSON.parse(localStorage.getItem(SAVE));
@@ -7227,6 +7439,7 @@ if (typeof document !== "undefined") {
   /* ----- Chân dung: cùng một cái tên thì luôn ra cùng một gương mặt, và già đi theo năm -----
      NET: năm sinh và nét riêng của những người hay gặp. toc: kiểu tóc, kinh: đeo kính, rau: ria */
   const NET = {
+    "Cụ Vi Thị Ón": { tuoi: 84 },
     "Lục Đình Trọng": { sinh: 1968, toc: 3, da: 2, rau: 1, ao: "#4a5a4a" }, "Tạ Hồng Sơn": { sinh: 1989, toc: 1, da: 0, kinh: 1 }, "Lê Hà Vy": { sinh: 1997, toc: 2, da: 1, kinh: 1, ao: "#5a4a3c" },
     "Kiều Anh Tuấn": { sinh: 1979, toc: 2, da: 1 }, "Hồ Ngọc Diệp": { sinh: 1984, toc: 1, da: 0, ao: "#2f4a52" }, "Trần Quốc Hưng": { sinh: 1980, toc: 0, da: 1, rau: 1 },
     "Mai Xuân Quý": { sinh: 1974, toc: 3, da: 1, kinh: 1 }, "Trịnh Lan Anh": { sinh: 1980, toc: 0, da: 0, ao: "#6a3a44" }, "Dương Hoài Nam": { sinh: 1978, toc: 2, da: 0, kinh: 1 },
@@ -8302,7 +8515,7 @@ if (typeof document !== "undefined") {
     top.hidden = foot.hidden = true;
     const old = load(), BUOC = ["Đồng chí là ai?", "Vào bằng cửa nào?", "Vào đây để làm gì?", "Gặp thời thế nào?"]; let i = -1;
     const input = h("input", { id: "ten", value: old ? old.name : "Nguyễn An", maxLength: 30, autocomplete: "off" }), chon = n => (main.querySelector(`[name=${n}]:checked`) || {}).value;
-    const start = () => { S = newGame(input.value.trim(), chon("path"), [...main.querySelectorAll("[name=mem]:checked")].map(x => x.value).slice(0, REBIRTH_CARRY), { goc: chon("goc"), nguyen: chon("nguyen"), me: $("goila").value, kho: chon("kho") }); if ($("modan").checked) S.tap = 0; write("quan-lo-quen", true); tab = "hs"; save(); render(); };
+    const start = () => { ghiGan(); S = newGame(input.value.trim(), chon("path"), [...main.querySelectorAll("[name=mem]:checked")].map(x => x.value).slice(0, REBIRTH_CARRY), { goc: chon("goc"), nguyen: chon("nguyen"), me: $("goila").value, kho: chon("kho"), cu: [...new Set(read(GAN, []).flat())] }); if ($("modan").checked) S.tap = 0; write("quan-lo-quen", true); tab = "hs"; save(); render(); };
     const the = (name, legend, l, dau = 0, cls = "") => h("fieldset.paths" + cls, null, h("legend", null, legend), l.map(([v, b, s, t], k) => h("label", null, h("input", { type: "radio", name, value: v, checked: k === dau }), h("b", null, b), s && h("small", null, s), t)));
     const di = n => { i = Math.max(-1, Math.min(3, n)); bia.hidden = i >= 0; buoc.hidden = i < 0; tran.forEach((x, k) => x.hidden = k !== i);
       if (i >= 0) { dem.textContent = `Bước ${i + 1} trên 4`; ten.textContent = BUOC[i]; vach.forEach((x, k) => x.className = k <= i ? "on" : ""); tiep.textContent = i === 3 ? "Bắt đầu ở tuổi 22" : "Tiếp"; ten.focus({ preventScroll: true }); sfx("paper"); } scrollTo(0, 0); };
