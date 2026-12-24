@@ -21,7 +21,7 @@
 }
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html,body{height:100%}
+html{height:100%}
 body{background:var(--navy-900);color:var(--white);font:15px/1.5 var(--ui);display:flex;flex-direction:column;min-height:100vh}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -320,6 +320,42 @@ footer .links{display:flex;gap:20px}
 .vow{border-left:2px solid var(--gold);padding:2px 0 2px 18px;margin-bottom:22px} .vow p{font:20px/1.8 var(--doc)} .vow select{background:var(--navy-800);border:0;border-bottom:1px solid var(--gold);color:var(--gold-soft);font:italic 20px/1.4 var(--doc);padding:3px 4px;max-width:100%}
 @media (max-width:900px){.pane{height:104px;margin-bottom:18px} .pane figcaption{font-size:15px;padding:18px 12px 7px} .home{grid-template-columns:1fr} .paths.four{grid-template-columns:1fr 1fr} .memoir .paper{padding:26px 22px} .ask button{padding:8px 11px}}
 @media (max-width:480px){.paths.four{grid-template-columns:1fr}}
+
+/* ---------- Bìa, cảnh lớn, dải nhắc ---------- */
+.canh{position:relative;margin:0;border:6px solid #2a2018;border-radius:2px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:hien .7s ease both} .canh .view,.canh .view>svg{display:block;width:100%;height:100%}
+.canh figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 10px;font:italic 17px/1.4 var(--doc);color:#f0f2f5;background:linear-gradient(transparent,rgba(6,11,18,.9) 60%)}
+@keyframes hien{from{opacity:0}} .co{animation:co 3.2s ease-in-out infinite alternate;transform-origin:449px 276px} @keyframes co{to{transform:skewY(3deg) scaleX(.95)}}
+main.mo{max-width:none;padding:0;justify-content:flex-start} main.mo .intro{width:100%;padding:28px 24px 34px}
+.bia{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:clamp(28px,7vh,70px) clamp(20px,7vw,96px) 28px} .bia[hidden]{display:none}
+.canh.nen{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none} .bia .chu,.bia .vao{position:relative;max-width:560px}
+.bia h1{font:700 clamp(64px,10vw,124px)/1 var(--doc);color:var(--gold-soft);letter-spacing:-.02em;text-shadow:0 2px 24px rgba(8,14,26,.6)} .bia .lead{font:21px/1.55 var(--doc);margin-top:16px;max-width:42ch;text-shadow:0 1px 10px rgba(8,14,26,.8)}
+.bia .btns{margin-top:28px} .bia .btn{padding:14px 26px} .bia .btn.ghost{background:rgba(12,21,34,.72)} .bia .note{margin-top:14px;font-size:13.5px;color:#dfe5ec;text-shadow:0 1px 6px #0c1522}
+.canh.dai{height:170px;margin-bottom:22px} .dem{display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--mist);font-size:14px} .dem div{display:flex;gap:6px;flex:0 1 200px} .dem i{flex:1;height:4px;background:var(--navy-600)} .dem .on{background:var(--gold)}
+.intro h2{font:700 36px/1.2 var(--doc);color:var(--gold-soft);margin:10px 0 18px;outline:0} .hang{display:flex;flex-wrap:wrap;gap:16px 26px;margin-bottom:24px} .hang p:first-child{flex:1 1 260px} .hang input{width:100%} .hang select{background:var(--navy-800);border:1px solid var(--line);border-radius:3px;padding:0 14px;height:50px;font-size:17px;color:var(--white);min-width:120px} .intro #ten{margin:0;height:50px}
+.paths.loi{grid-template-columns:1fr;gap:9px} .loi em{font:italic 20px/1.4 var(--doc);color:var(--white)} .loi b{display:none} .loi label:has(:checked) em{color:var(--gold-soft)}
+.le{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:36px;align-items:center;max-width:1180px;margin:0 auto;width:100%} .le .canh{height:340px} .le .decree{max-width:none} .le .paper{padding-bottom:34px}
+.decree .stamp{animation-delay:.7s;animation-fill-mode:both}
+.thang{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;color:var(--mist)} .thang svg{display:block;width:100%;overflow:visible} .thang rect{fill:var(--navy-600)} .thang .qua{fill:#7d6a3c} .thang .nay{fill:var(--gold);animation:hien .5s 1.1s both} .thang b{font:700 26px/1 var(--doc);color:var(--gold-soft)}
+.nguoi{fill:var(--white);transform:translate(var(--x1),var(--y1));animation:leo 1.1s .35s cubic-bezier(.5,0,.3,1) both} @keyframes leo{from{transform:translate(var(--x0),var(--y0))}55%{transform:translate(calc((var(--x0) + var(--x1))/2),calc(var(--y1) - 12px))}}
+.pane.do::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 82% 20%,rgba(255,60,50,.6),rgba(120,10,16,.28) 60%);animation:bao 1.5s ease-in-out infinite alternate} @keyframes bao{from{opacity:.25}} .pane.do figcaption{z-index:2}
+#nhac{position:fixed;z-index:6;left:0;right:0;display:flex;justify-content:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+#nhac button{pointer-events:auto;display:flex;align-items:center;gap:4px 10px;min-height:46px;padding:6px 18px;border:1px solid var(--line);border-radius:3px;background:var(--navy-700);box-shadow:0 6px 18px rgba(0,0,0,.5)} #nhac button:hover{border-color:var(--gold)} #nhac .gio b{color:var(--gold-soft)} #nhac .gap{border-color:var(--down)} #nhac .gap span{color:#ff9d93} #nhac i{font-style:normal;color:var(--gold)} #nhac .chon{display:none}
+.job.gap{border-left:3px solid var(--down);padding-left:10px} .office .job.gap button{border-color:var(--down);background:rgba(224,100,90,.14)} .job.gap button small{color:#ff9d93!important}
+.who svg{width:60px;height:80px} .choice.opt.cand{grid-template-columns:60px 1fr} .cand svg{width:60px;height:80px} .kem{display:flex;gap:12px;align-items:flex-start} .kem svg{width:42px;height:56px;flex:none;border:2px solid var(--line)} .kem p{margin:0 0 8px}
+.chitiet{display:none}
+@media (max-width:900px){
+  .top{gap:4px;padding:8px 16px 10px} .post{flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:12px} .top.mo .post{flex-wrap:wrap} .post>b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .top.mo .post>b{white-space:normal}
+  .chitiet{display:block;flex:none;background:none;border:1px solid var(--line);border-radius:3px;color:var(--mist);font-size:13px;min-height:44px;padding:0 12px;margin:-4px 0} .top.mo .post>span,.top.mo .chips{order:3}
+  .top:not(.mo) .post>span{display:none} .top:not(.mo) .post{flex-wrap:wrap} .top:not(.mo) .chips span{display:none} .top:not(.mo) .chips [data-k=pc],.top:not(.mo) .chips [data-k=fund],.top:not(.mo) .chips [data-k=stand],.top:not(.mo) .chips span:not([data-k=sky]):has(b.b){display:inline} .top:not(.mo) .chips{gap:0 14px} .top:not(.mo) .chips:not(:has([data-k=pc],span:not([data-k=sky])>b.b)){display:none}
+  .meter{padding-top:9px} .meter .dot{top:0} .meter .row{white-space:nowrap} .top:not(.mo) .meter .row small{display:none} .top.mo .meter .row{flex-wrap:wrap}
+  .pane{height:78px;border-width:4px} .pane figcaption{font-size:14.5px;padding:10px 12px 6px} .wire{font-size:15.5px;margin:-6px 0 14px}
+  #nhac{justify-content:stretch;background:linear-gradient(transparent,rgba(8,14,24,.85) 55%)} #nhac button{flex:1;justify-content:center;padding:6px 10px;font-size:14.5px;line-height:1.25} #nhac .chon{display:flex;background:var(--gold);color:#17130a;border-color:var(--gold);font-weight:600} #nhac .chon i{color:inherit} #nhac .gio{flex-wrap:wrap} #nhac .gio i{display:none} [hidden]{display:none!important}
+  footer .links .link,.links .link{min-height:44px;padding:0 4px} footer ol{display:none} .office select,.office section button,.ask button,.carebox button,.acts button,.reading .link,.fields select{min-height:44px}
+  .le{grid-template-columns:minmax(0,1fr);gap:18px} .le .canh{height:auto} .le .view{height:150px} .canh figcaption{position:static;font-size:15px;padding:8px 12px 9px;background:var(--navy-800)} .head{font-size:13.5px;gap:12px} .thang{margin-top:10px} .decree .stamp{font-size:16px;right:16px;bottom:24px;padding:7px 9px 6px}
+  main.mo .intro{padding:16px 16px 0} .canh.dai{height:110px;margin-bottom:14px} .intro h2{font-size:29px;margin:6px 0 12px} .btns.nut{position:sticky;bottom:0;z-index:3;margin:14px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--navy-900);border-top:1px solid var(--line);flex-wrap:nowrap} .nut .btn:last-child{flex:1}
+  .bia{justify-content:space-between;padding-bottom:18px} .bia .lead{font-size:18px;margin-top:10px} .bia .btns{margin-top:0;gap:9px} .bia .btn{width:100%}
+}
+@media (min-width:901px) and (max-height:800px){.canh.dai{height:130px}.le .canh{height:290px}}
 
 @media (hover:none){.keys{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -6688,23 +6724,67 @@ if (typeof document !== "undefined") {
     } catch (e) { return null; }
   }
 
-  /* Ảnh thẻ của người báo cáo */
-  function portrait(face) {
-    const hair = "#1f2733", skin = "#b9a48f", F = {
-      nam:       `<path d="M16 25q-1-13 12-13t12 13l-2-5q-10 1-15-4-4 3-5 9z" fill="${hair}"/>`,
-      nu:        `<path d="M13 38V24q0-13 15-13t15 13v14l-5-1V24q-8 0-13-6-3 5-7 7v12z" fill="${hair}"/>`,
-      congan:    `<path d="M13 19q15-14 30 0l-3 5H16z" fill="#2f4a3a"/><path d="M16 23h24l1 3H15z" fill="#16241c"/><circle cx="28" cy="17" r="2.2" fill="#c9a24b"/>`,
-      congnhan:  `<path d="M15 23q0-13 13-13t13 13z" fill="#c79a2e"/><path d="M12 22h32v3H12z" fill="#a87f20"/>`,
-      doanhnhan: `<path d="M16 26q-1-7 2-10l1 8zM40 26q1-7-2-10l-1 8z" fill="#7d8590"/><path d="M19 27h8v5h-8zM29 27h8v5h-8zM27 29h2" fill="none" stroke="#1a2230" stroke-width="1.2"/>`,
-      baochi:    `<path d="M14 34V23q0-12 14-12t14 12v11l-4-2v-8q-12 0-16-4-3 2-4 5v7z" fill="#3a2a25"/><path d="M19 27h8v5h-8zM29 27h8v5h-8zM27 29h2" fill="none" stroke="#1a2230" stroke-width="1.2"/>`,
-    };
-    const coat = { congan: "#3b5a47", congnhan: "#39597a", baochi: "#5a4a3c", nu: "#4c2b38" }[face] || "#26303f";
-    const box = h("div");
-    box.innerHTML = `<svg viewBox="0 0 56 74" aria-hidden="true"><rect width="56" height="74" fill="#8fa3b5"/>
-      <path d="M23 40h10v11H23z" fill="#a8937e"/><path d="M4 74q0-22 18-25l6 6 6-6q18 3 18 25z" fill="${coat}"/>
-      <path d="M22 49l6 6 6-6 2 3-8 10-8-10z" fill="#e6e8ea"/><ellipse cx="28" cy="29" rx="10.5" ry="13.5" fill="${skin}"/>${F[face] || F.nam}</svg>`;
-    return box.firstChild;
+  /* ----- Chân dung: cùng một cái tên thì luôn ra cùng một gương mặt, và già đi theo năm -----
+     NET: năm sinh và nét riêng của những người hay gặp. toc: kiểu tóc, kinh: đeo kính, rau: ria */
+  const NET = {
+    "Lục Đình Trọng": { sinh: 1968, toc: 3, da: 2, rau: 1, ao: "#4a5a4a" }, "Tạ Hồng Sơn": { sinh: 1989, toc: 1, da: 0, kinh: 1 }, "Lê Hà Vy": { sinh: 1997, toc: 2, da: 1, kinh: 1, ao: "#5a4a3c" },
+    "Kiều Anh Tuấn": { sinh: 1979, toc: 2, da: 1 }, "Hồ Ngọc Diệp": { sinh: 1984, toc: 1, da: 0, ao: "#2f4a52" }, "Trần Quốc Hưng": { sinh: 1980, toc: 0, da: 1, rau: 1 },
+    "Mai Xuân Quý": { sinh: 1974, toc: 3, da: 1, kinh: 1 }, "Trịnh Lan Anh": { sinh: 1980, toc: 0, da: 0, ao: "#6a3a44" }, "Dương Hoài Nam": { sinh: 1978, toc: 2, da: 0, kinh: 1 },
+    "Phạm Thị Nhàn": { sinh: 1974, toc: 1, da: 1, kinh: 1, ao: "#3f4a3c" }, "Võ Thanh Bình": { sinh: 1983, toc: 2, da: 0 }, "Khuất Hải Đăng": { sinh: 1981, toc: 0, da: 0 },
+    "Hứa Thị Lành": { sinh: 1979, toc: 3, da: 2 }, "Bùi Văn Thắng": { sinh: 1986, toc: 1, da: 2 }, "Lương Thế Vỹ": { sinh: 1977, da: 1 }, "Hà Văn Lực": { sinh: 1976, toc: 2, da: 2, rau: 1 },
+    "Vi Văn Tành": { sinh: 1973, toc: 3, da: 2 }, "Cao Nhật Huy": { sinh: 2003, toc: 4, da: 1 }, "Tống Khánh Linh": { sinh: 1996, toc: 0, da: 0, kinh: 1 }, "Ninh Thị Sâm": { sinh: 1975, toc: 1, da: 1 },
+    "Ma Tiến Đạt": { sinh: 1996, toc: 4, da: 2 }, "Mạc Đình Phú": { sinh: 1978, toc: 0, da: 1 }, "Đường Khắc Tiệp": { sinh: 1970, da: 2, rau: 1 }, "Vũ Quang Minh": { sinh: 1995, toc: 0, da: 1 },
+    "Vừ Thị Dợ": { sinh: 1996, toc: 3, da: 2, ao: "#2f3f6a" }, "Phùng Đức Khải": { sinh: 1974, toc: 3, da: 1, kinh: 1 }, "Lâm Bích Ngân": { sinh: 1976, toc: 1, da: 1, ao: "#3b5a55" }, "Trịnh Quang Thọ": { sinh: 1976, toc: 2, da: 0 },
+    "Đỗ Hữu Nghiêm": { sinh: 1968, toc: 3, da: 1 }, "Vương Thục Trinh": { sinh: 1972, toc: 2, da: 0, kinh: 1, ao: "#54304a" }, "Tôn Thất Duệ": { sinh: 1965, toc: 3, da: 0, rau: 1 }, "Đào Vĩnh Tường": { sinh: 1977, toc: 2, da: 1 },
+    "Uông Chí Hòa": { sinh: 1976, toc: 0, da: 0, kinh: 1 }, "Bành Thế Hiển": { sinh: 1974, toc: 2, da: 2 }, "Giàng Thị Say": { tuoi: 9, toc: 3, da: 2, ao: "#8a3f46" }, "Hà Thục Đoan": { sinh: 2003, toc: 0, da: 0, ao: "#6b4a5e" },
+    "Phan Hải Yên": { sinh: 2002, toc: 3, da: 1, ao: "#3a5a66" }, "Lưu Đăng Khôi": { sinh: 2001, toc: 0, da: 0, kinh: 1, ao: "#d9dedf" }, "Tô Vũ Luân": { sinh: 2002, toc: 4, da: 1, ao: "#5a4a3c" },
+    "Đỗ Thu Hằng": { sinh: 1995, toc: 0, da: 0 }, "Đinh Thị Hợi": { sinh: 1978, toc: 1, da: 1, kinh: 1 }, "Lò Văn Sáng": { sinh: 1975, toc: 1, da: 2 }, "Hoàng Thu Cúc": { sinh: 1982, toc: 2, da: 0, ao: "#7a3f4c" },
+  };
+  function tuoiNet(ten, vai, s) {
+    const N = NET[ten]; if (N && N.tuoi) return N.tuoi;
+    if (N && N.sinh) return Math.max(22, Math.min(ten === TRONG ? 90 : Object.values(SPOUSES).some(v => v.full === ten) ? 85 : 74, yearOf(s) - N.sinh));
+    if (/^(Bà|Ông|Bác) |^Cha |hưu|Trưởng họ|Thủ từ|cụ /.test(ten + " " + vai) && !/^Bác sĩ/.test(ten)) return 68;
+    if (/tập sự|trẻ|Y tá|Lớp /.test(vai)) return 26;
+    return 34 + seedOf(ten) % 24;
   }
+  const mauTron = (a, b, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
+  function portrait(face, ten = "", vai = "") {
+    if (ten === "{vc}") ten = (vcOf(S) || {}).full || ten;
+    const N = NET[ten] || {}, seed = seedOf(ten + "x"), at = (n, k) => Math.floor(seed / k) % n;
+    const nu = face === "nu" || face === "baochi" || /(^| )Thị /.test(ten), age = ten === "Mẹ" ? meAge(S) : tuoiNet(ten, vai, S), con = age < 14;
+    const da = ["#d3b394", "#c39f7e", "#a98363"][N.da != null ? N.da : at(3, 3)], bong = mauTron(da, "#3a2418", 0.22), net = mauTron(da, "#2a1810", 0.62);
+    const bac = Math.max(0, Math.min(0.92, (age - 44 + at(7, 5)) / 32)), toc = mauTron(["#1d222b", "#2a211d", "#171a20"][at(3, 11)], "#d9dcdf", bac), kieu = N.toc != null ? N.toc : !nu && age > 56 ? 3 : at(nu ? 4 : 3, 7);
+    const tho = face === "congnhan", quan = face === "congan", mu = tho && /mỏ|xây|Điện|điện|Xí nghiệp|Thợ|khoan|Công nhân|công trình|Quản lý dự án/.test(vai);
+    const ao = N.ao || (quan ? "#3b5a47" : tho ? ["#39597a", "#4d5b46", "#6a5a45"][at(3, 13)] : nu ? ["#4c2b38", "#2f4a52", "#574030", "#3c3c5a", "#5d3340"][at(5, 13)] : ["#26303f", "#333a44", "#2c2f3a", "#3a3530"][at(4, 13)]);
+    const rx = (con ? 9.6 : 10) + at(3, 17) * 0.5, ry = con ? 11.5 : 13 + at(3, 19) * 0.5, o = [], P = (d, f, x = "") => o.push(`<path d="${d}" fill="${f}" ${x}/>`), L = (d, w = 1, x = "") => o.push(`<path d="${d}" fill="none" stroke="${net}" stroke-width="${w}" stroke-linecap="round" ${x}/>`);
+    o.push(`<rect width="56" height="74" fill="${["#8fa3b5", "#94a59f", "#a39c92", "#8c97ab"][at(4, 23)]}"/>`);
+    if (nu && kieu === 0) P("M14.5 46V25q0-14.5 13.5-14.500T41.5 25v21q-5 3-8 0h-11q-3 3-8 0z", toc);
+    if (nu && kieu === 2) P("M14.5 38V25q0-14 13.5-14t13.5 14v13q-4 2.5-7 0h-13q-3 2.5-7 0z", toc);
+    if (nu && kieu === 1) o.push(`<circle cx="28" cy="10.5" r="5.2" fill="${toc}"/>`);
+    if (nu && kieu === 3) P("M37 30q6 6 3 20-4 3-5-1 2-10-1-16z", toc);
+    P("M23 38h10v13H23z", bong); P("M4 74q0-22 18-25l6 6 6-6q18 3 18 25z", ao);
+    if (tho || (nu && at(2, 29))) P("M22 48.500l6 7 6-7 2.5 2.5-8.5 9-8.5-9z", tho ? mauTron(ao, "#ffffff", 0.2) : bong);
+    else { P("M22 49l6 6 6-6 2 3-8 10-8-10z", "#e6e8ea"); if (!nu) P("M26.6 55.500h2.800l1.6 12-3 4-3-4z", quan ? "#1f3329" : ["#6e1f2a", "#2d4a6b", "#4a4a52", "#5b4a24"][at(4, 31)]); }
+    if (quan) P("M8 56l9-4 1 3-9 4z M48 56l-9-4-1 3 9 4z", "#c9a24b");
+    o.push(`<ellipse cx="${28 - rx}" cy="30" rx="1.8" ry="3" fill="${bong}"/><ellipse cx="${28 + rx}" cy="30" rx="1.8" ry="3" fill="${bong}"/><ellipse cx="28" cy="29" rx="${rx}" ry="${ry}" fill="${da}"/>`);
+    // mắt, mày, mũi, miệng
+    const my = 28.5, d = 4.3 + at(2, 37) * 0.4, day = nu ? 0.8 : 1.3;
+    for (const k of [-1, 1]) { o.push(`<ellipse cx="${28 + k * d}" cy="${my}" rx="1.5" ry="${age > 62 ? 0.7 : 1.1}" fill="#1b1512"/>`);
+      L(`M${28 + k * (d - 2.2)} ${my - 3.3 + at(2, 41) * 0.4}q${k * 2.2} -1.2 ${k * 4.4} ${at(3, 43) * 0.4}`, day, bac > 0.6 ? `style="stroke:${mauTron(net, "#c9ccd0", 0.5)}"` : ""); }
+    L(`M28.3 ${my + 1.5}q1.6 3-.3 3.6`, 0.9, 'opacity=".7"');
+    const mieng = at(3, 47); if (nu) L(`M25.3 36.700q2.7 ${1 + mieng * 0.5} 5.4 0`, 1.3, 'style="stroke:#8d4a44"'); else L(`M25 36.800q3 ${[0.2, 1.2, -0.6][mieng]} 6 0`, 1.1);
+    if (N.rau) P("M24.5 35.200q3.5-2 7 0l-.6 1q-2.9-1-5.8 0z", toc);
+    if (age > 44) L("M23.2 33.500q-1 1.5-.7 3M32.8 33.500q1 1.5.7 3", 0.6, 'opacity=".55"');
+    if (age > 56) L("M22.5 21.500q5.5-1.2 11 0M23.5 23.300q4.5-.9 9 0M21.3 30.800q2.2 1 4 .200M30.7 30.800q2.2.8 4-.2", 0.5, 'opacity=".5"');
+    // tóc, mũ
+    if (quan) { P("M13 19q15-14 30 0l-3 5H16z", "#2f4a3a"); P("M16 23h24l1 3H15z", "#16241c"); o.push('<circle cx="28" cy="17" r="2.2" fill="#c9a24b"/>'); }
+    else if (mu) { P("M15 23q0-13 13-13t13 13z", "#c79a2e"); P("M12 22h32v3H12z", "#a87f20"); }
+    else if (nu) P(["M17 28q-.5-14.5 11-14.500T39 28q-6-2-8.5-7.500Q26 27 17 28z", "M17 28q-1-15 11-15t11 15q-2.5-7.5-11-9.5-8.5 2-11 9.500z", "M17.2 26q.8-12.5 10.8-12.500T38.8 26q-10.3-4-21.6 0z", "M17 27.500q-.5-14 11-14t11 14q-4-6-12-8-6 3-10 8z"][kieu], toc);
+    else P(["M16.8 27q-2-14.5 11.2-14.500T39.2 27l-2-5.500q-8 1.2-13-4-3.5 3.5-5 5.500z", "M17 25q-.5-11.5 11-11.500T39 25q-2-5-4.5-5.700h-13Q19 20 17 25z", "M16.8 26.500q-2-14.5 11.2-14.500t11.2 14.500q-1-6.5-4.2-8.5-7-3-14 0-3.2 2-4.2 8.500z", "M17 29q-1.8-8 1.2-11.5 1.6 3 1.1 5.5-1 2-.9 6zM39 29q1.8-8-1.2-11.5-1.6 3-1.1 5.5 1 2 .9 6zM19.5 18.500q8.5-6 17 0-8.5-2.5-17 0z", "M16.8 25.500q-2-13 9-14 4-2 8 1 7 2 5.2 13l-2-5-3 1.2-3-4-4 3-4-3-3.2 5z"][kieu], toc);
+    if (N.kinh || (!(ten in NET) && (face === "doanhnhan" || at(5, 53) === 0))) o.push(`<g fill="rgba(255,255,255,.12)" stroke="#1a2230" stroke-width="1"><rect x="${28 - d - 3.3}" y="26" width="6.6" height="5" rx="1.6"/><rect x="${28 + d - 3.3}" y="26" width="6.6" height="5" rx="1.6"/><path d="M${28 - d + 3.3} 28h${2 * d - 6.6}"/></g>`);
+    const box = h("div"); box.innerHTML = `<svg viewBox="0 0 56 74" aria-hidden="true">${o.join("")}</svg>`; return box.firstChild;
+  }
+  const matCua = ten => { const e = EVENTS.find(e => e.from && e.from.name === ten && e.from.face); return e ? e.from.face : "nam"; };
 
   /* ----- Cấp Quốc gia: bàn điều hành theo quý ----- */
   let tab = "hs", pick = "hn";
@@ -6903,6 +6983,7 @@ if (typeof document !== "undefined") {
       T.slice(1).filter(Boolean).map(t => h("p", null, t)), h("div.btns", null, h("button.btn", { onclick: step }, "Tiếp tục công tác"))))));
   }
 
+  let moTop = false;   // điện thoại: thanh trên mở đủ hay chỉ còn chức vụ và bốn chỉ số
   function renderTop(diff) {
     const R = RANKS[S.rank];
     const board = onBoard(), w = S.world, nx = nextLevel(S), need = nx && S.post.level ? needOf(nx, CAREER_LADDER[nx].titles[S.post.branch] ? S.post.branch : "staff") : null;
@@ -6915,7 +6996,7 @@ if (typeof document !== "undefined") {
       return [e, c, S.kpi && chip("kpi", "Lời hứa", `${STATS[S.kpi.k].name} ${S.kpi.target}`, S.kpi.text)]; };
     document.body.classList.toggle("crisis", S.phase === "crisis");
     top.replaceChildren(
-      h("div.post", null, h("b", null, titleOf(S.post)),
+      h("div.post", null, h("b", null, titleOf(S.post)), (b => { const ve = () => { top.classList.toggle("mo", moTop); b.textContent = moTop ? "Thu gọn" : "Chi tiết"; b.setAttribute("aria-expanded", String(moTop)); }; b.onclick = () => { moTop = !moTop; ve(); }; ve(); return b; })(h("button.chitiet")),
         h("span", null, w ? `${COUNTRY} · ${when(S)} · ${lifelong(S) ? "ở lại không thời hạn" : S.turnInRank > R.turns ? "hết nhiệm kỳ" : `quý ${Math.max(1, S.turnInRank)}/${R.turns}`}` : `${S.post.level ? "Nhánh " + BRANCHES[S.post.branch].name : ENTRY_PATHS[S.path].name} · ${when(S)}`),
         !w && h("div.chips", null, chip("ngach", "Ngạch", S.post.level ? CIVIL[S.civil] : "chưa có", "Tự nâng theo đánh giá hằng năm"),
           chip("tuoi", "Tuổi", `${Math.floor(ageOf(S))}${nx ? `/${CAREER_LADDER[S.post.level && nx].maxEntryAge}` : ""}`, "Tuổi hiện tại và trần tuổi bổ nhiệm lên nấc kế tiếp"),
@@ -7055,7 +7136,7 @@ if (typeof document !== "undefined") {
     const paper = h("article.paper" + (rieng ? ".rieng" : ""), null, rieng ? h("div.head", null, h("div", null, "Ngoài giờ làm việc"), h("div", null, when(S))) : docHead(`${String(S.turn).padStart(2, "0")}/BC-M`),
       h("h2", null, ev.title), h("p.body", null, spoken(S, ev.text)),
       S.origin && S.origin.choice && h("div.reopen", null, `Hồ sơ cũ mở lại. ${S.origin.when[0].toUpperCase() + S.origin.when.slice(1)}, vụ “${S.origin.title}”, đồng chí đã quyết: “${S.origin.choice}”`),
-      h("div.who", null, face && portrait(face), h("div", null, h("b", null, spoken(S, ev.from.name)), h("span", null, spoken(S, ev.from.role)))),
+      h("div.who", null, face && portrait(face, ev.from.name, ev.from.role), h("div", null, h("b", null, spoken(S, ev.from.name)), h("span", null, spoken(S, ev.from.role)))),
       !done && askBox(), reportMark(done),
       done && !rieng && h("div.stamp", { "aria-hidden": "true" }, S.last.votes ? (S.last.won ? "THÔNG QUA" : "BÁC") : "ĐÃ KÝ"));
 
@@ -7108,13 +7189,14 @@ if (typeof document !== "undefined") {
       coso: "Luân chuyển để rèn luyện thực tiễn. Giữ nguyên bậc, giữ nguyên quy hoạch.", side: "Điều động ngang bậc.", vao: "Vào được rồi. Trong năm năm đầu, tên đồng chí chỉ được đọc đến khi có người đứng sau nó." }[S.move];
     const newStage = !prev || CAREER_LADDER[prev.level].stage !== L.stage || first;
     const brief = S.world ? "Phía trên không còn ai để xin ý kiến. Từ nay đối thủ là những nước khác: họ cũng ngồi quanh bàn, cũng dò ý, cũng để dành con bài. Nhiệm kỳ còn mười hai quý. Ai được lòng cả dân lẫn bộ máy đến quý cuối thì có thể có ngoại lệ." : newStage ? STAGES[L.stage].brief : null;
-    main.replaceChildren(h("div.decree", null, h("div.folder", null, h("article.paper", null,
+    setTimeout(() => S && S.phase === "promo" && sfx("stamp"), 760);
+    main.replaceChildren(le([canh(roomSvg(L.stage, "nhan"), PHONG[L.stage]), thang(prev ? prev.level : 0, S.post.level)], h("div.decree", null, h("div.folder", null, h("article.paper", null,
       docHead(`${S.turn}/QĐ`), h("h2", null, first ? "QUYẾT ĐỊNH TIẾP NHẬN" : S.move === "coso" || S.move === "side" ? "QUYẾT ĐỊNH ĐIỀU ĐỘNG" : "QUYẾT ĐỊNH BỔ NHIỆM"),
       h("p", null, `${first ? "Tiếp nhận" : "Điều động"} đồng chí ${S.name}, ${Math.floor(ageOf(S))} tuổi, giữ chức ${titleOf(S.post)}. Ngạch ${CIVIL[S.civil].toLowerCase()}.`),
       how && h("p", null, how), brief && h("p", null, brief),
       newStage && !first && S.nha.nguyen && h("p", null, `Quyển vở năm hai mươi hai tuổi vẫn ở trong ngăn kéo. Trang đầu ghi: “Tôi vào đây để ${VOWS[S.nha.nguyen].t}”`),
       S.move !== "coso" && S.move !== "side" && h("p.eve", null, homeSay(S)),
-      h("div.btns", null, h("button.btn", { onclick: step }, "Nhận nhiệm vụ"))))));
+      h("div.btns", null, h("button.btn", { onclick: step }, "Nhận nhiệm vụ")), h("div.stamp", { "aria-hidden": "true" }, "BAN HÀNH"))))));
   }
 
   const fill = t => t.replaceAll("{ten}", S.name).replaceAll("{chuc}", titleOf(S.post));
@@ -7122,10 +7204,11 @@ if (typeof document !== "undefined") {
   const verdict = p => p === 1 ? "Các nước lớn hỏi ý ta trước khi mở miệng." : p <= 3 ? "Không ai còn dám quyết chuyện của ta mà không có ta." : p <= 4 ? "Ta giữ được chỗ ngồi, và thỉnh thoảng được nhường lời." : "Ta vẫn ngồi ở bàn, gần cửa ra vào.";
   function renderOver() {
     unlock();
-    const E = ENDINGS[S.ending];
-    main.replaceChildren(h("div.decree", null, h("div.folder", null, h("article.paper", null,
+    const E = ENDINGS[S.ending], xau = ["dan", "kte", "quyen", "toan", "nghiky", "vithe"].includes(S.ending), k = S.ending === "quadoi" ? "den" : xau ? "toi" : "di";
+    const chu = { den: "Cái đèn bàn chưa ai tắt.", toi: "Đèn tắt dần từ hành lang vào. Cái ghế vẫn quay về phía cửa.", di: "Một cái thùng các-tông là vừa đủ. Đồ riêng ít hơn đồng chí tưởng." }[k];
+    main.replaceChildren(le(S.post.level ? canh(roomSvg(CAREER_LADDER[S.post.level].stage, k), chu) : canh(gateSvg("chieu", true), "Đến giờ đóng cổng."), h("div.decree", null, h("div.folder", null, h("article.paper", null,
       docHead(`${S.turn}/QĐ`), h("h2", null, E.doc), (typeof E.text === "function" ? E.text(S) : E.text).map(t => h("p", null, fill(t))), S.world && E.good && h("p", null, `Trên bàn cờ sáu nước, An Hải đứng thứ ${place(S)}. ${verdict(place(S))}`),
-      h("div.btns", null, h("button.btn", { onclick: () => { S.phase = ketOf(S) ? "ket" : "summary"; save(); render(); } }, S.ending === "quadoi" ? "Về sau" : "Rồi sau đó"))))));
+      h("div.btns", null, h("button.btn", { onclick: () => { S.phase = ketOf(S) ? "ket" : "summary"; save(); render(); } }, S.ending === "quadoi" ? "Về sau" : "Rồi sau đó")))))));
   }
 
   /* Hậu chuyện: một cảnh sau khi rời ghế, và câu trả lời cho lời hứa cũ */
@@ -7133,11 +7216,11 @@ if (typeof document !== "undefined") {
   function renderKet() {
     const k = ketOf(S), n = S.nha, [t, c] = HUA[vowState(S)], met = metKet(), moi = !met.includes(k);
     if (moi) write(KETS, [...met, k]);
-    main.replaceChildren(h("div.decree.ket", null, h("div.folder", null, h("article.paper", null,
+    main.replaceChildren(le(canh(gateSvg("chieu", !["quadoi", "toan"].includes(S.ending))), h("div.decree.ket", null, h("div.folder", null, h("article.paper", null,
       h("p.by", null, S.ending === "quadoi" ? "Về sau" : "Rồi sau đó"), h("h2", null, KET[k].ten), ketText(S).map(x => h("p", null, x)),
       h("div.hua", null, h("small", null, "Lời hứa năm hai mươi hai tuổi: ", h("b." + c, null, t)), n.nguyen && h("p", null, `“Tôi vào đây để ${VOWS[n.nguyen].t}”`), h("p", null, vowLine(S))),
       h("div.btns", null, h("button.btn", { onclick: () => { S.phase = "summary"; save(); render(); } }, "Xem tổng kết sự nghiệp")),
-      h("p.k", null, `${moi ? "Hậu chuyện mới. " : ""}Đã gặp ${metKet().length}/${Object.keys(KET).length}.`)))));
+      h("p.k", null, `${moi ? "Hậu chuyện mới. " : ""}Đã gặp ${metKet().length}/${Object.keys(KET).length}.`))))));
   }
 
   function renderSummary() {
@@ -7249,7 +7332,7 @@ if (typeof document !== "undefined") {
       h("p.body", null, "Người giỏi thì khó bảo, người trung thành thì chậm, người nhà cấp trên thì không ai dám bảo. Mỗi chức vụ chỉ nhận thêm được một người."),
       S.crew.length > 0 && h("p.body", null, "Đang theo đồng chí: " + S.crew.map(c => c.name).join(", ") + ".")),
       h("section.side", null, h("h3", null, "Ba ứng viên"), S.picks.map(i => { const p = PROTEGE_POOL[i], K = PROTEGE_KINDS[p.kind];
-        return h("button.choice.opt.cand", { onclick: pick(i) }, portrait(p.face), h("span.t", null, h("b", null, p.name), h("small.g", null, K.name + ". " + K.plus), h("small", null, p.text), h("small.b", null, K.minus))); }),
+        return h("button.choice.opt.cand", { onclick: pick(i) }, portrait(p.face, p.name), h("span.t", null, h("b", null, p.name), h("small.g", null, K.name + ". " + K.plus), h("small", null, p.text), h("small.b", null, K.minus))); }),
         h("button.choice.opt", { onclick: pick(null) }, h("span.t", null, "Chưa nhận ai", h("small", null, "Để trống đến lần nhận chức sau."))))));
   }
 
@@ -7291,7 +7374,7 @@ if (typeof document !== "undefined") {
   function renderHearing() {
     const M = SPECIAL_MODES.hearing, H = S.hear, X = M.scripts[H.i], done = H.done != null, O = done && M.out[H.done];
     const paper = sheet(`${S.turn}/CV`, X.title, h("p.body", null, done ? spoken(S, O.text) : spoken(S, hearQ(S).ask)),
-      h("div.who", null, portrait(X.from.face), h("div", null, h("b", null, X.from.name), h("span", null, X.from.role))), done && h("div.stamp", { "aria-hidden": "true" }, "KẾT THÚC"));
+      h("div.who", null, portrait(X.from.face, X.from.name, X.from.role), h("div", null, h("b", null, X.from.name), h("span", null, X.from.role))), done && h("div.stamp", { "aria-hidden": "true" }, "KẾT THÚC"));
     const past = H.said.map((x, i) => h("p.said", null, h("b", null, `Câu ${i + 1}: `), x.text));
     const side = h("section.side", { "aria-live": "polite" }, gauge("Sức ép của hội trường", H.p, H.p > 60), past,
       done ? [h("p.pen", null, O.name), H.kpi && h("p.txt", null, "Lời hứa đã vào biên bản: " + H.kpi), h("button.btn", { onclick: step }, "Rời hội trường")]
@@ -7304,7 +7387,7 @@ if (typeof document !== "undefined") {
   function renderCrisis() {
     const M = SPECIAL_MODES.crisis, C = S.crisis, X = M.scripts[C.i], done = C.done;
     const paper = sheet(`${S.turn}/HỎA TỐC`, X.title, h("p.body", null, done ? M[done] : X.text[C.n]),
-      h("div.who", null, portrait(X.from.face), h("div", null, h("b", null, X.from.name), h("span", null, X.from.role))), done && h("div.stamp", { "aria-hidden": "true" }, done === "win" ? "ĐÃ DẬP" : "QUÁ HẠN"));
+      h("div.who", null, portrait(X.from.face, X.from.name, X.from.role), h("div", null, h("b", null, X.from.name), h("span", null, X.from.role))), done && h("div.stamp", { "aria-hidden": "true" }, done === "win" ? "ĐÃ DẬP" : "QUÁ HẠN"));
     const side = h("section.side", { "aria-live": "polite" }, gauge("Mức khủng hoảng", C.level, true),
       h("div.rounds", { role: "img", "aria-label": `Lượt ${Math.min(3, C.n + 1)} trên 3` }, [0, 1, 2].map(i => h("i" + (i < C.n ? ".gone" : i === C.n && !done ? ".now" : "")))),
       C.acts.map(a => h("p.said", null, h("b", null, a.text + " "), a.result, h("b.g", null, ` −${a.cut}`))),
@@ -7312,7 +7395,8 @@ if (typeof document !== "undefined") {
         : [h("h3", null, C.n === 2 ? "Lượt cuối cùng. Đưa mức khủng hoảng về 0." : `Còn ${3 - C.n} lượt để đưa mức khủng hoảng về 0.`), crisisActs(S).map((a, i) => { const b = h("button.choice", { onclick: () => { const old = { ...S.stats }; fight(S, a); sfx("stamp"); save(); render(diffOf(S, old)); } }, h("span.n", null, String(i + 1)),
             h("span.t", null, a.text, h("small", null, [`Giảm khoảng ${a.cut[0]} đến ${a.cut[1]}`, a.requiresSkill && skillWord(a.requiresSkill)].filter(Boolean).join(". "))));
             b.onmouseenter = b.onfocus = () => showDots(a); b.onmouseleave = b.onblur = () => showDots(null); return b; })]);
-    main.replaceChildren(...[noteList(), h("div.desk", null, paper, side)].filter(Boolean));
+    const hoa = h("figure.pane.do"), v = h("div.view"); v.innerHTML = windowSvg(S.rank, S.half % 2 ? 2 : 0, "bao", S.turn * 97); hoa.append(v, h("figcaption", null, h("b", null, "Hỏa tốc. "), done ? "Hành lang yên dần. Có người pha ấm trà mới." : "Đèn hành lang bật hết. Ai cũng đi nhanh, và không ai chạy."));
+    main.replaceChildren(...[hoa, noteList(), h("div.desk", null, paper, side)].filter(Boolean));
   }
 
   /* ----- Sổ tay: bản lĩnh và ê-kíp ----- */
@@ -7401,8 +7485,8 @@ if (typeof document !== "undefined") {
     const btn = (key, label, why, f, sub) => { const b = h("button", { disabled: !!why, onclick: () => onDesk(f) }, label, (why || sub) && h("small", null, why || sub)); b.dataset.k2 = key; return b; };
     const noTime = S.time < 1 ? "Hết giờ" : "", left = t => t.due - S.turn <= 1 ? "xong ở lượt sau" : `còn ${t.due - S.turn} lượt`;
     const side = h("section", null, h("h4", null, "Việc chờ"), gioiThieu("viec"), S.sideNote && h("p.g", null, S.sideNote),
-      S.side.length ? S.side.map(x => { const w = sideOf[x.id], n = TIME.wait + 1 - (S.turn - x.at);
-        return h("div.job", null, h("p", null, w.t), btn("side" + x.id, "Xử lý, 1 giờ", noTime, () => doSide(S, x.id), n <= 1 ? "Lượt cuối, bỏ qua là hỏng" : `Để được ${n} lượt nữa`)); })
+      S.side.length ? [...S.side].sort((a, b) => a.at - b.at).map(x => { const w = sideOf[x.id], n = TIME.wait + 1 - (S.turn - x.at);
+        return h("div.job" + (n <= 1 ? ".gap" : ""), null, h("p", null, w.t), btn("side" + x.id, "Xử lý, 1 giờ", noTime, () => doSide(S, x.id), n <= 1 ? "Lượt cuối, bỏ qua là hỏng" : `Để được ${n} lượt nữa`)); })
         : !S.sideNote && h("p.k", null, "Không có việc nào đang chờ."));
     const tasks = S.post.level >= 2 && (daMo(S, "giao") || S.tasks.length > 0) && h("section", null, h("h4", null, `Việc đã giao: ${S.tasks.length}/${TASK_MAX}`), gioiThieu("giao"),
       S.tasks.length ? S.tasks.map((t, i) => { const p = taskOdds(S, t), lock = t.hand === "tu" || t.checked;
@@ -7421,7 +7505,7 @@ if (typeof document !== "undefined") {
       : canCause(S) ? [h("p.k", null, "Việc do đồng chí tự đề ra, theo đến cùng. Mỗi nhiệm kỳ mở được một."), (b => (b.dataset.k2 = "open", b))(h("button", { onclick: openCauseBox }, "Đề ra chủ trương"))]
       : h("p.k", null, "Nhiệm kỳ này đã mở một chủ trương. Nhận chức mới hoặc sang nhiệm kỳ sau thì mở được việc khác."));
     const R = S.rival, G = R && RIVAL_GOALS[R.goal];
-    const rival = R && S.post.level >= 2 && !lifelong(S) && daMo(S, "doithu") && h("section", null, h("h4", null, "Đối thủ"), gioiThieu("doithu"), h("p", null, h("b", null, R.name), h("small", null, R.rest > 0 && !R.step ? "Đang yên, chưa tính gì." : R.known ? `Đang tìm cách ${G.name}.` : `Dạo này ${G.hint}.`), R.name === TRONG && S.tro.hoi.length > 0 && h("small", null, TRO[troKind(S)].ban)),
+    const rival = R && S.post.level >= 2 && !lifelong(S) && daMo(S, "doithu") && h("section", null, h("h4", null, "Đối thủ"), gioiThieu("doithu"), h("div.kem", null, portrait(matCua(R.name), R.name), h("p", null, h("b", null, R.name), h("small", null, R.rest > 0 && !R.step ? "Đang yên, chưa tính gì." : R.known ? `Đang tìm cách ${G.name}.` : `Dạo này ${G.hint}.`), R.name === TRONG && S.tro.hoi.length > 0 && h("small", null, TRO[troKind(S)].ban))),
       R.step > 0 && h("div.pips", { role: "img", "aria-label": `${R.step} trên ${RIVAL_STEPS} nấc` }, Array.from({ length: RIVAL_STEPS }, (_, i) => h("i" + (i < R.step ? ".on" : "")))),
       R.note && h("p.k", null, R.note), S.contest && h("p.b", null, `${S.contest.name} đang tranh ghế. Kỳ xét tới cần Quyền lực ${S.contest.need}.`),
       Object.keys(RIVAL_ACTS).map(k => btn("riv" + k, RIVAL_ACTS[k].name + ", 1 giờ", rivalWhy(S, k), () => rivalAct(S, k), k === "chan" ? `Khoảng ${Math.round(rivalOdds(S) * 100)}% đẩy lùi được hai nấc` : RIVAL_ACTS[k].text)));
@@ -7570,7 +7654,7 @@ if (typeof document !== "undefined") {
       n.con && `${n.con.ten}, ${a < 1 ? "chưa đầy tuổi" : a + " tuổi"}.`, n.meMat ? `Mẹ mất năm ${n.meMat}.` : `Mẹ ${meAge(S)} tuổi, ở quê.`].filter(Boolean).join(" "); };
   function homeStrip(btn) {
     const why = eveWhy(S), [t, c] = warmWord(S);
-    return h("div.home", null, h("section", null, h("h4", null, "Nhà", S.nha.vc && h("b." + c, null, " " + t)), gioiThieu("nha"), h("p.k", null, homeLine()), S.nha.note && h("p.eve", null, S.nha.note)),
+    return h("div.home", null, h("section", null, h("h4", null, "Nhà", S.nha.vc && h("b." + c, null, " " + t)), gioiThieu("nha"), h("div.kem", null, vcOf(S) && (S.nha.vc || S.nha.quen) && portrait(vcOf(S).face, vcOf(S).full), h("p.k", null, homeLine())), S.nha.note && h("p.eve", null, S.nha.note)),
       h("section.acts2", null, Object.keys(EVENINGS).filter(k => EVENINGS[k].ok(S)).map(k => btn("eve" + k, EVENINGS[k].name + ", 1 giờ", why, () => evening(S, k), EVENINGS[k].sub)),
         (b => (b.dataset.k2 = "diary", b))(h("button", { onclick: openDiary }, "Viết nhật ký", h("small", null, S.nha.thu.length ? `Đã viết ${S.nha.thu.length} lần` : "Vài dòng sẽ được chép vào hồi ký")))));
   }
@@ -7595,40 +7679,136 @@ if (typeof document !== "undefined") {
     const M = memoir(S), btn = h("button.btn", { onclick: () => { const t = [M.title, S.name, "", ...M.paras].join("\n\n"); navigator.clipboard ? navigator.clipboard.writeText(t).then(() => btn.textContent = "Đã chép", () => btn.textContent = "Trình duyệt không cho chép") : btn.textContent = "Trình duyệt không cho chép"; } }, "Chép hồi ký");
     return h("div.decree.memoir", null, h("div.folder", null, h("article.paper", null, h("h2", null, M.title), h("p.by", null, S.name), M.paras.map(t => h("p", null, t)), h("div.btns", null, btn))));
   }
-  /* Lai lịch ở màn mở đầu */
-  const lifePick = () => [
-    h("fieldset.paths.four", null, h("legend", null, "Xuất thân"), Object.keys(ORIGINS).map((k, i) => h("label", null, h("input", { type: "radio", name: "goc", value: k, checked: !i }), h("b", null, ORIGINS[k].name), h("small", null, ORIGINS[k].plus), ORIGINS[k].text))),
-    h("div.vow", null, h("label", { htmlFor: "nguyen" }, "Tối nay, viết vào trang đầu một quyển vở"), h("p", null, "“Tôi vào đây để ", h("select", { id: "nguyen" }, Object.keys(VOWS).map(k => h("option", { value: k }, VOWS[k].t.replace(/\.$/, "")))), "”"),
-      h("p", null, "Sau này có con, con gọi đồng chí là ", h("select", { id: "goila", "aria-label": "Con gọi đồng chí là" }, h("option", { value: "bố" }, "bố"), h("option", { value: "mẹ" }, "mẹ")), "."))];
+  /* =====================================================================
+     PHẦN 4E. CẢNH LỚN: cổng trụ sở, phòng làm việc theo cấp, thang mười bảy nấc, dải nhắc
+     ===================================================================== */
+  /* Cổng trụ sở xã. luc: "sang" hoặc "chieu"; nguoi: có người đứng trước cổng */
+  function gateSvg(luc, nguoi, khung = "0 0 1200 600") {
+    const sang = luc === "sang", C = sang ? ["#0c1628", "#22365a", "#8b6470", "#e6a964"] : ["#15142a", "#3a2d54", "#9c4f58", "#dd8450"], o = [], P = (d, f, x = "") => o.push(`<path d="${d}" fill="${f}" ${x}/>`), B = (x, y, a, b, f, z = "") => o.push(`<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="${f}" ${z}/>`);
+    const id = "c" + luc;
+    B(0, 0, 1200, 600, `url(#${id})`); for (let i = 0; i < 40; i++) o.push(`<circle cx="${i * 197 % 1200}" cy="${i * 71 % 230}" r="${0.6 + i % 3 * 0.4}" fill="#e6ebf5" opacity="${(0.55 - (i * 71 % 230) / 500).toFixed(2)}"/>`);
+    o.push(`<circle cx="860" cy="425" r="240" fill="url(#q${id})"/><circle cx="860" cy="425" r="34" fill="#ffe3b0"/>`);
+    P("M0 440Q120 350 260 400T520 380 760 405 960 360 1200 410V600H0Z", "#3a3c56"); P("M0 450Q180 400 380 432T780 425 1200 440V600H0Z", "#272f46");
+    o.push(`<ellipse class="mist" cx="380" cy="438" rx="420" ry="16" fill="#f0d9c0" opacity=".16"/><ellipse class="mist" cx="900" cy="452" rx="360" ry="13" fill="#f0d9c0" opacity=".14"/>`);
+    B(0, 455, 1200, 145, "#1a2a2e"); for (let i = 0; i < 8; i++) B(0, 464 + i * i * 2.3, 1200, 1 + i * 0.2, "rgba(255,214,160,.13)");
+    P("M548 455H652L900 600H300Z", "#5a4e4c"); P("M548 455H652L664 462H536Z", "#7a6a60");
+    // trụ sở
+    B(418, 378, 364, 80, "#2c3346"); P("M404 380L600 346 796 380Z", "#5c2a2e"); for (let i = 0; i < 9; i++) if (i !== 4) B(434 + i * 38, 398, 18, 26, [1, 2, 6].includes(i) === sang ? "#f0c878" : "#1a2234"); B(584, 396, 32, 62, "#171e2c");
+    B(446, 262, 3, 180, "#1a2030"); P("M449 266q17 -7 34 0t30 -2v24q-14 6 -30 1t-34 1z", "#8f2c36", 'class="co"');
+    // cây, cột loa
+    B(330, 372, 12, 92, "#141c24"); o.push('<ellipse cx="336" cy="352" rx="66" ry="40" fill="#16242a"/><ellipse cx="296" cy="374" rx="40" ry="24" fill="#16242a"/><ellipse cx="380" cy="372" rx="38" ry="24" fill="#1a2a30"/>');
+    for (const x of [900, 948]) { B(x, 330, 5, 134, "#141c24"); for (const a of [-70, -35, 0, 35, 70, 180]) o.push(`<ellipse cx="${x + 2}" cy="312" rx="5" ry="24" fill="#16242a" transform="rotate(${a} ${x + 2} 332)"/>`); }
+    B(812, 330, 4, 134, "#141c24"); P("M812 336l-24 -9v24Z M816 344l24 -9v24Z", "#5b6676");
+    // cổng, trạm gác, thanh chắn
+    for (const x of [500, 678]) { B(x, 334, 22, 132, "#a08a70"); B(x, 334, 7, 132, "#c2a988"); B(x - 4, 460, 30, 8, "#6e5f50"); }
+    B(490, 314, 220, 34, "#6e1f2a"); B(490, 314, 220, 3, "#c9a24b"); B(490, 345, 220, 3, "#c9a24b"); o.push('<text x="600" y="338" text-anchor="middle" font-family="Times New Roman,serif" font-weight="700" font-size="19" fill="#f0d9a0" letter-spacing="1">UBND XÃ PHÚ SA</text>');
+    B(716, 402, 44, 64, "#394357"); P("M710 404h56l-8 -12h-40Z", "#252d3d"); B(724, 412, 28, 24, "#f3cd80"); B(733, 420, 9, 16, "#2a2430");
+    B(524, 432, 154, 6, "#e6ddd0", sang ? "" : 'transform="rotate(58 678 435)"'); for (let i = 0; i < 5; i++) B(536 + i * 30, 432, 14, 6, "#a3222f", sang ? "" : 'transform="rotate(58 678 435)"');
+    if (nguoi) { P("M592 548L520 600H590L612 548Z", "rgba(10,14,24,.4)");
+      P(sang ? "M590 505l-3 42h9l4 -34 4 34h9l-3 -42Z" : "M590 505l-6 42h9l7 -34 5 34h9l-4 -42Z", "#1b2130"); P("M586 470q14 -7 28 0l3 38h-34Z", sang ? "#e4e2dc" : "#59606e"); P("M586 471l-6 31 5 2 5 -24Z M614 471l6 31 -5 2 -5 -24Z", sang ? "#d3d0c8" : "#4c5361");
+      o.push(`<circle cx="600" cy="458" r="9.500" fill="#b48d6c"/>`); P("M590 458q-1 -12 10 -12t10 12q-2 5 -10 5t-10 -5Z", sang || ageOf(S) < 50 ? "#1a1a20" : "#c4c6ca");
+      if (sang) { P("M589 474l24 28 -3 3 -23 -27Z", "#6a4a30"); B(606, 496, 20, 15, "#6a4a30", 'rx="2"'); } else B(584, 490, 32, 20, "#a07a4c"); }
+    return `<svg viewBox="${khung}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C[0]}"/><stop offset=".34" stop-color="${C[1]}"/><stop offset=".6" stop-color="${C[2]}"/><stop offset=".78" stop-color="${C[3]}"/></linearGradient><radialGradient id="q${id}"><stop offset="0" stop-color="#ffe3b0" stop-opacity=".6"/><stop offset="1" stop-color="#ffd79a" stop-opacity="0"/></radialGradient></defs>${o.join("")}</svg>`;
+  }
+  /* Phòng làm việc: bàn, ghế, cửa sổ lớn dần theo cấp. kieu: "nhan" ngày nhận chức · "di" ngày dọn đồ · "toi" bị đưa đi · "den" chủ phòng không về nữa */
+  function roomSvg(st, kieu) {
+    const o = [], P = (d, f, x = "") => o.push(`<path d="${d}" fill="${f}" ${x}/>`), B = (x, y, a, b, f, z = "") => o.push(`<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="${f}" ${z}/>`), i = Math.max(0, Math.min(5, st - 1));
+    const tuong = ["#3b4a4b", "#43504a", "#3f4d60", "#45455c", "#523f3c", "#463a40"][i], go = ["#7a6044", "#7d5c3c", "#74492e", "#6b3d28", "#5c3020", "#4b2519"][i];
+    B(0, 0, 600, 290, tuong); if (i > 2) B(0, 222, 600, 68, mauTron(tuong, "#2a1810", 0.5)); B(0, 218, 600, 4, mauTron(tuong, "#ffffff", 0.12)); B(0, 288, 600, 72, mauTron(go, "#0c1522", 0.6)); for (let k = 0; k < 7; k++) P(`M${k * 100 - 30} 360L${k * 60 + 118} 288h2L${k * 100 - 26} 360Z`, "rgba(0,0,0,.2)");
+    if (i > 3) P("M120 360L190 300H560L620 360Z", i === 5 ? "#5e1d27" : "#4b2a33");
+    // cửa sổ nhìn ra đúng cảnh ngoài kia
+    const w = [120, 150, 190, 220, 250, 290][i], c = [92, 98, 104, 112, 120, 132][i], x = 36, y = 58, q = S.half % 2 ? 2 : 0;
+    B(x - 7, y - 7, w + 14, c + 14, mauTron(go, "#000000", 0.25)); o.push(windowSvg(S.rank, q, "quang", S.turn * 97 + 13).replaceAll('id="sky"', 'id="troi"').replaceAll("url(#sky)", "url(#troi)").replace("<svg ", `<svg x="${x}" y="${y}" width="${w}" height="${c}" `));
+    const so = [1, 2, 2, 3, 3, 4][i]; for (let k = 1; k < so; k++) B(x + w / so * k - 2, y, 4, c, mauTron(go, "#000000", 0.25)); B(x - 11, y + c + 7, w + 22, 6, go);
+    if (i > 2) { P(`M${x - 14} ${y - 14}h26q-4 70 -16 ${c + 30}h-10Z M${x + w + 14} ${y - 14}h-26q4 70 16 ${c + 30}h10Z`, i === 5 ? "#6e1f2a" : "#4a3d52"); B(x - 20, y - 17, w + 40, 5, "#a8864a"); }
+    // tường
+    if (i < 2) { P("M400 0h3v34h-3Z", "#22292c"); P("M352 36q48 -9 98 0l-48 5Z", "#8a9490"); o.push('<circle cx="401" cy="38" r="8" fill="#5b6663"/>'); }
+    if (i === 1) { B(520, 92, 34, 44, "#d8d3c4"); B(520, 92, 34, 12, "#8f2c36"); }
+    if (i === 2 || i === 3) { B(372, 66, 130, 78, "#c9b98f"); P("M392 132q14 -40 40 -36t30 -22 24 6 -10 28 -34 14 -20 16Z", "#7d9270"); P("M388 86q30 14 60 4t44 20", "none", 'stroke="#5e86a0" stroke-width="3"'); }
+    if (i === 4) { B(500, 84, 84, 206, "#3a2016"); for (let r = 0; r < 4; r++) for (let k = 0; k < 9; k++) B(507 + k * 8, 94 + r * 48 + k * 5 % 9, 6, 34 - k * 5 % 9, ["#6e1f2a", "#2f4a52", "#8a7440", "#38506e", "#4a3a2c"][(k + r * 2) % 5]); }
+    if (i > 3) for (const f of i === 5 ? [362, 524] : [362]) { B(f, 84, 4, 206, "#b3914f"); P(`M${f + 4} 90q12 30 26 40l-6 74q-12 -8 -20 -4Z`, "#8f2c36"); P(`M${f + 4} 92q12 30 24 40l-2 8q-14 -12 -22 -36Z`, "#c9a24b"); }
+    if (i === 5) o.push('<circle cx="448" cy="98" r="25" fill="#8f2c36" stroke="#c9a24b" stroke-width="4"/><path d="M432 104q16 14 32 0M448 84v22" stroke="#e3c987" stroke-width="3" fill="none"/>');
+    // ghế, bàn
+    const cx = 412, bw = [150, 190, 220, 250, 270, 310][i], gh = [38, 48, 60, 72, 84, 98][i], gw = [34, 42, 50, 56, 62, 70][i], ban = 232;
+    P(`M${cx - gw / 2} ${ban + 6}V${ban - gh + 10}q0 -12 12 -12h${gw - 24}q12 0 12 12V${ban + 6}Z`, i < 2 ? "#5b4632" : "#231c1c"); if (i > 2) B(cx - gw / 2 + 6, ban - gh + 6, gw - 12, gh - 14, "#352a2a", 'rx="6"');
+    B(cx - bw / 2, ban, bw, 9, mauTron(go, "#ffffff", 0.16)); if (i < 2) { B(cx - bw / 2 + 6, ban + 9, 8, 66, go); B(cx + bw / 2 - 14, ban + 9, 8, 66, go); B(cx + bw / 2 - 52, ban + 9, 38, 26, mauTron(go, "#000000", 0.15)); } else { B(cx - bw / 2 + 5, ban + 9, bw - 10, 66, go); for (let k = 0; k < 3; k++) B(cx - bw / 2 + 14 + k * (bw - 20) / 3, ban + 18, (bw - 50) / 3, 48, mauTron(go, "#000000", 0.18)); }
+    // đồ trên bàn
+    const L = cx - bw / 2, R = cx + bw / 2, dt = [0, 1, 1, 1, 2, 3][i];
+    if (kieu === "nhan") for (let k = 0; k < 4; k++) B(L + 16 + k % 2 * 2, ban - 4 - k * 4, 38, 3.4, k % 2 ? "#e6e4dc" : "#cfcdc4");
+    if (kieu === "di") { P(`M${L + 20} ${ban}v-32h54v32Z`, "#a8804e"); P(`M${L + 20} ${ban - 32}l-9 -9h14l8 9Z M${L + 74} ${ban - 32}l9 -9h-14l-8 9Z`, "#8c6839"); P(`M${L + 38} ${ban - 32}q2 -14 12 -14t10 14Z`, "#d8d3c4"); B(L + 60, ban - 46, 6, 14, "#6e1f2a"); }
+    if (kieu === "toi") { for (let k = 0; k < 3; k++) { B(L + 14 + k * 34, ban - 26, 30, 26, "#8a7a5c"); B(L + 14 + k * 34, ban - 16, 30, 4, "#a3222f"); } }
+    for (let k = 0; k < dt; k++) { const a = R - 34 - k * 26; P(`M${a} ${ban}l3 -9h14l3 9Z`, ["#a3222f", "#d8d3c4", "#2a3240"][k]); B(a, ban - 13, 20, 4, ["#7d1822", "#b9b4a6", "#1a2130"][k], 'rx="2"'); }
+    if (i < 3 && kieu !== "di") { B(cx + 6, ban - 30, 36, 25, "#1c232c"); B(cx + 9, ban - 27, 30, 19, kieu === "nhan" ? "#5f8aa3" : "#232c36"); B(cx + 21, ban - 5, 6, 5, "#1c232c"); }
+    if (i > 1) { const a = L + (kieu === "nhan" ? 74 : 98), on = kieu !== "toi"; B(a, ban - 3, 18, 3, "#a8864a"); B(a + 8, ban - 28, 2.4, 26, "#a8864a"); P(`M${a - 6} ${ban - 26}q15 -20 30 0Z`, on ? "#3f7a5a" : "#24382e"); if (on) P(`M${a - 4} ${ban - 25}h26l20 25h-66Z`, "#ffe2a0", 'opacity=".22"'); }
+    const mo = { nhan: 0, di: 0.12, toi: 0.5, den: 0.45 }[kieu]; if (kieu === "di") B(0, 0, 600, 360, "#d8843f", 'opacity=".12"'); if (mo) B(0, 0, 600, 360, "#070b14", `opacity="${mo}"`);
+    if (kieu === "toi") P("M560 360L540 80H600V360Z", "#e9d9a8", 'opacity=".16"');
+    if (kieu === "den" && i > 1) P(`M${L + 94} ${ban - 25}h26l26 25h-78Z`, "#ffe2a0", 'opacity=".35"');
+    return `<svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${o.join("")}</svg>`;
+  }
+  const PHONG = [null, "Cái bàn kê cạnh cửa ra vào. Ai đi qua cũng đặt nhờ một thứ gì đó.", "Phòng có cửa sổ nhìn ra sân. Cái ghế kêu mỗi lần ngả lưng, nên ít ai ngả.", "Muốn gặp đồng chí, từ nay người ta hỏi phòng ngoài trước.",
+    "Tấm bản đồ treo sau lưng ghế. Có những chỗ từng đi bộ cả ngày, giờ dài nửa đốt ngón tay.", "Hai máy điện thoại. Một máy gần như không bao giờ reo.", "Kính dày, không nghe thấy phố. Ba máy điện thoại, không máy nào ghi số."];
+  const canh = (svg, chu, cls = "") => { const f = h("figure.canh" + cls), v = h("div.view"); v.innerHTML = svg; f.append(v); if (chu) f.append(h("figcaption", null, chu)); return f; };
+  /* Mười bảy bậc thang, đi từ nấc cũ đến nấc mới */
+  function thang(tu, den) {
+    const n = 17, W = 34, y = l => 76 - l * 4, x = l => (l - 0.5) * W, box = h("div.thang", { role: "img", "aria-label": `Nấc ${den} trên ${n}` });
+    let o = ""; for (let l = 1; l <= n; l++) o += `<rect x="${(l - 1) * W + 1}" y="${y(l)}" width="${W - 2}" height="${80 - y(l)}" class="${l === den ? "nay" : l < den ? "qua" : ""}"/>`;
+    box.innerHTML = `<svg viewBox="0 -14 578 96" aria-hidden="true">${o}<g class="nguoi" style="--x0:${x(tu || 0.5)}px;--y0:${y(tu || 0)}px;--x1:${x(den)}px;--y1:${y(den)}px"><circle cy="-15" r="4"/><path d="M-4 0v-7q0-4 4-4t4 4v7z"/></g></svg>`;
+    box.append(h("span", null, "Nấc ", h("b", null, String(den)), `/${n}`)); return box;
+  }
+  const le = (hinh, giay) => h("div.le", null, h("div", null, hinh), giay);
 
+  /* Dải nhắc ở mép dưới: lựa chọn còn ở phía dưới, giờ chưa dùng, việc sắp hỏng. Mục nào đã nhìn thấy thì tự ẩn */
+  let rinh = null;
+  function dai() {
+    const old = $("nhac"); if (old) old.remove(); if (rinh) rinh.disconnect(); rinh = null;
+    if (!S || S.ending || !["event", "result"].includes(S.phase) || (onBoard() && tab !== "hs") || !window.IntersectionObserver) return;
+    const toi = el => { scrollTo({ top: el.getBoundingClientRect().top + scrollY - top.offsetHeight - 14, behavior: calm() ? "auto" : "smooth" }); (el.matches("button,h3") ? el : el.querySelector("button") || el).focus({ preventScroll: true }); };
+    const gap = S.side.filter(x => TIME.wait + 1 - (S.turn - x.at) <= 1).length, viec = main.querySelector(".office h3"), chon = S.phase === "event" && main.querySelector(".side"), nuts = [];
+    const nut = (el, cls, ...kids) => { const b = h("button." + cls, { hidden: true, onclick: () => toi(el) }, ...kids, h("i", { "aria-hidden": "true" }, "↓")); nuts.push([el, b]); return b; };
+    const so = chon ? chon.querySelectorAll(".choice").length : 0;
+    const bar = h("nav", { id: "nhac", hidden: true, "aria-label": "Còn ở phía dưới" },
+      viec && S.time > 0 && nut(viec, "gio" + (gap ? ".gap" : ""), h("b", null, `Còn ${S.time} giờ`), h("span", null, gap ? `${gap} việc sắp hỏng` : S.side.length ? `${S.side.length} việc chờ` : "chưa dùng")),
+      chon && nut(chon, "chon", so ? `Xem ${so} cách xử lý` : "Trước giờ họp"));
+    if (!nuts.length) return;
+    bar.style.bottom = foot.classList.contains("board") ? foot.offsetHeight + "px" : "0"; document.body.append(bar);
+    rinh = new IntersectionObserver(l => { for (const e of l) nuts.find(n => n[0] === e.target)[1].hidden = e.isIntersecting || e.boundingClientRect.top < 0; bar.hidden = nuts.every(n => n[1].hidden); }, { rootMargin: "0px 0px -70px 0px" });
+    nuts.forEach(n => rinh.observe(n[0]));
+  }
+
+  /* Màn mở đầu: một tấm bìa, rồi bốn câu hỏi */
   function renderIntro() {
     top.hidden = foot.hidden = true;
-    const old = load();
-    const input = h("input", { id: "ten", value: old ? old.name : "Nguyễn An", maxLength: 30, autocomplete: "off" });
-    const start = () => { S = newGame(input.value.trim(), (main.querySelector("[name=path]:checked") || {}).value, [...main.querySelectorAll("[name=mem]:checked")].map(x => x.value).slice(0, REBIRTH_CARRY), { goc: (main.querySelector("[name=goc]:checked") || {}).value, nguyen: $("nguyen").value, me: $("goila").value, kho: (main.querySelector("[name=kho]:checked") || {}).value }); if ($("modan").checked) S.tap = 0; write("quan-lo-quen", true); tab = "hs"; save(); render(); };
-    input.onkeydown = e => { if (e.key === "Enter") start(); };
-    main.replaceChildren(h("div.intro", null, h("h1", null, "Quan Lộ"),
-      h("p.lead", null, "Hai mươi hai tuổi, có tấm bằng, chưa có biên chế. Phía trên là mười bảy nấc thang, mỗi nấc có người đang ngồi. Việc đầu tiên là bước qua được cổng, và tìm một người chịu đỡ mình lên."),
-      old && h("div.btns.resume", null, h("button.btn", { onclick: () => { S = old; tab = "hs"; render(); } }, `Tiếp tục: ${old.name}, ${low1(titleOf(old.post))}`)),
-      h("label", { htmlFor: "ten" }, "Họ và tên"), input,
-      h("fieldset.paths", null, h("legend", null, "Con đường vào nghề"), Object.keys(ENTRY_PATHS).map((k, i) => { const P = ENTRY_PATHS[k];
-        return h("label", null, h("input", { type: "radio", name: "path", value: k, checked: !i }), h("b", null, P.name), h("small", null, P.tag), P.text); })),
-      h("fieldset.paths", null, h("legend", null, "Thời thế"), Object.keys(KHO).map(k => h("label", null, h("input", { type: "radio", name: "kho", value: k, checked: k === "thuong" }), h("b", null, KHO[k].name), h("small", null, KHO[k].tag), KHO[k].text))),
-      lifePick(), memoryPick(),
-      h("label.tick", null, h("input", { type: "checkbox", id: "modan", checked: !read("quan-lo-quen", false) }), "Mở dần bàn làm việc trong vài lượt đầu, mỗi mục có một câu giới thiệu"),
-      h("div.btns", null,
-        h("button.btn" + (old ? ".ghost" : ""), { onclick: start }, old ? "Chơi ván mới" : "Bắt đầu ở tuổi 22")),
-      h("ul", null,
-        [["Dân tâm", "Về 0 thì bị bãi nhiệm."], ["Kinh tế", "Về 0 thì mất chức vì yếu kém."],
-         ["Quyền lực", "Về 0 thì bị gạt ra. Quá cao thì cấp trên nghi kỵ."], ["An toàn", "Xuống 30 thì khiển trách, 15 thì cảnh cáo, về 0 thì cách chức hoặc khởi tố."]]
-          .map(([a, b]) => h("li", null, h("b", null, a), h("span", null, b)))),
-      metKet().length > 0 && h("p.note", null, `Hậu chuyện đã gặp: ${metKet().length}/${Object.keys(KET).length}. ${metKet().map(k => KET[k].ten).join(" · ")}.`),
-      h("p.note", null, "Mọi nhân vật và sự kiện trong trò chơi đều là hư cấu. Tên chức danh, cơ quan dùng theo mô hình hiện hành để dễ hình dung.")));
+    const old = load(), BUOC = ["Đồng chí là ai?", "Vào bằng cửa nào?", "Vào đây để làm gì?", "Gặp thời thế nào?"]; let i = -1;
+    const input = h("input", { id: "ten", value: old ? old.name : "Nguyễn An", maxLength: 30, autocomplete: "off" }), chon = n => (main.querySelector(`[name=${n}]:checked`) || {}).value;
+    const start = () => { S = newGame(input.value.trim(), chon("path"), [...main.querySelectorAll("[name=mem]:checked")].map(x => x.value).slice(0, REBIRTH_CARRY), { goc: chon("goc"), nguyen: chon("nguyen"), me: $("goila").value, kho: chon("kho") }); if ($("modan").checked) S.tap = 0; write("quan-lo-quen", true); tab = "hs"; save(); render(); };
+    const the = (name, legend, l, dau = 0, cls = "") => h("fieldset.paths" + cls, null, h("legend", null, legend), l.map(([v, b, s, t], k) => h("label", null, h("input", { type: "radio", name, value: v, checked: k === dau }), h("b", null, b), s && h("small", null, s), t)));
+    const di = n => { i = Math.max(-1, Math.min(3, n)); bia.hidden = i >= 0; buoc.hidden = i < 0; tran.forEach((x, k) => x.hidden = k !== i);
+      if (i >= 0) { dem.textContent = `Bước ${i + 1} trên 4`; ten.textContent = BUOC[i]; vach.forEach((x, k) => x.className = k <= i ? "on" : ""); tiep.textContent = i === 3 ? "Bắt đầu ở tuổi 22" : "Tiếp"; ten.focus({ preventScroll: true }); sfx("paper"); } scrollTo(0, 0); };
+    const bia = h("section.bia", null, canh(gateSvg("sang", true), null, ".nen"), h("div.chu", null, h("h1", null, "Quan Lộ"),
+      h("p.lead", null, "Hai mươi hai tuổi, có tấm bằng, chưa có biên chế. Phía trên là mười bảy nấc thang, mỗi nấc có người đang ngồi.")),
+      h("div.vao", null, h("div.btns", null, old && h("button.btn", { onclick: () => { S = old; tab = "hs"; render(); } }, `Tiếp tục: ${old.name}, ${low1(titleOf(old.post))}`),
+        h("button.btn" + (old ? ".ghost" : ""), { onclick: () => di(0) }, old ? "Chơi ván mới" : "Bước tới cổng")),
+        h("p.note", null, "Mọi nhân vật và sự kiện đều là hư cấu.", metKet().length > 0 && ` Hậu chuyện đã gặp: ${metKet().length}/${Object.keys(KET).length}.`)));
+    const tran = [
+      h("div", null, h("div.hang", null, h("p", null, h("label", { htmlFor: "ten" }, "Họ và tên"), input), h("p", null, h("label", { htmlFor: "goila" }, "Sau này con gọi đồng chí là"), h("select", { id: "goila" }, h("option", { value: "bố" }, "bố"), h("option", { value: "mẹ" }, "mẹ")))),
+        the("goc", "Xuất thân", Object.keys(ORIGINS).map(k => [k, ORIGINS[k].name, ORIGINS[k].plus, ORIGINS[k].text]), 0, ".four")),
+      h("div", null, h("p.lead", null, "Việc đầu tiên là bước qua được cổng, và tìm một người chịu đỡ mình lên."), the("path", "Con đường vào nghề", Object.keys(ENTRY_PATHS).map(k => [k, ENTRY_PATHS[k].name, ENTRY_PATHS[k].tag, ENTRY_PATHS[k].text]))),
+      h("div", null, h("p.lead", null, "Tối nay, đồng chí viết một dòng vào trang đầu quyển vở. Ngày rời ghế, sẽ có người hỏi lại dòng ấy."), the("nguyen", "Tôi vào đây để", Object.keys(VOWS).map(k => [k, "", "", h("em", null, cap1(VOWS[k].t))]), 0, ".loi")),
+      h("div", null, the("kho", "Thời thế", Object.keys(KHO).map(k => [k, KHO[k].name, KHO[k].tag, KHO[k].text]), 1), memoryPick(),
+        h("label.tick", null, h("input", { type: "checkbox", id: "modan", checked: !read("quan-lo-quen", false) }), "Mở dần bàn làm việc trong vài lượt đầu, mỗi mục có một câu giới thiệu"),
+        h("ul", null, [["Dân tâm", "Về 0 thì bị bãi nhiệm."], ["Kinh tế", "Về 0 thì mất chức vì yếu kém."], ["Quyền lực", "Về 0 thì bị gạt ra. Quá cao thì cấp trên nghi kỵ."], ["An toàn", "Xuống 30 thì khiển trách, 15 thì cảnh cáo, về 0 thì cách chức hoặc khởi tố."]].map(([a, b]) => h("li", null, h("b", null, a), h("span", null, b)))),
+        old && h("p.note", null, `Ván đang dở của ${old.name} sẽ được thay bằng ván mới.`)),
+    ];
+    const dem = h("span"), ten = h("h2", { tabIndex: -1 }), vach = [0, 1, 2, 3].map(() => h("i")), tiep = h("button.btn", { onclick: () => i === 3 ? start() : di(i + 1) });
+    const buoc = h("section.intro", { hidden: true }, canh(gateSvg("sang", false, "150 262 900 250"), null, ".dai"), h("div.dem", null, dem, h("div", { "aria-hidden": "true" }, vach)), ten, tran, h("div.btns.nut", null, h("button.btn.ghost", { onclick: () => di(i - 1) }, "Quay lại"), tiep));
+    input.onkeydown = e => { if (e.key === "Enter") tiep.click(); };
+    main.replaceChildren(bia, buoc);
   }
 
   function step() { advance(S); sfx("paper"); save(); render(); }
 
-  function render(diff) {
+  function render(diff) { main.classList.toggle("mo", !S); ve(diff); dai(); }
+  function ve(diff) {
     ambience(airOf());
     if (!S) { document.body.classList.remove("crisis"); return renderIntro(); }
     renderTop(diff);
