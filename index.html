@@ -347,7 +347,7 @@ main.mo{max-width:none;padding:0;justify-content:flex-start} main.mo .intro{widt
 .chitiet{display:none}
 @media (max-width:900px){
   .top{gap:4px;padding:8px 16px 10px} .post{flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:12px} .top.mo .post{flex-wrap:wrap} .post>b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .top.mo .post>b{white-space:normal}
-  .chitiet{display:block;flex:none;background:none;border:1px solid var(--line);border-radius:3px;color:var(--mist);font-size:13px;min-height:44px;padding:0 12px;margin:-4px 0} .top.mo .post>span,.top.mo .chips{order:3}
+  .chitiet{display:block;flex:none;background:none;border:1px solid var(--line);border-radius:3px;color:var(--mist);font-size:13px;min-height:44px;padding:0 12px;margin:-4px 0} .top.mo .post>span,.top.mo .chips{order:3} .top.mo .post>span{flex:0 0 100%}
   .top:not(.mo) .post>span{display:none} .top:not(.mo) .post{flex-wrap:wrap} .top:not(.mo) .chips span{display:none} .top:not(.mo) .chips [data-k=pc],.top:not(.mo) .chips [data-k=fund],.top:not(.mo) .chips [data-k=stand],.top:not(.mo) .chips span:not([data-k=sky]):has(b.b){display:inline} .top:not(.mo) .chips{gap:0 14px} .top:not(.mo) .chips:not(:has([data-k=pc],span:not([data-k=sky])>b.b)){display:none}
   .meter{padding-top:9px} .meter .dot{top:0} .meter .row{white-space:nowrap} .top:not(.mo) .meter .row small{display:none} .top.mo .meter .row{flex-wrap:wrap}
   .pane{height:78px;border-width:4px} .pane figcaption{font-size:14.5px;padding:10px 12px 6px} .wire{font-size:15.5px;margin:-6px 0 14px}
@@ -1026,7 +1026,7 @@ const EVENTS = [
       result: "Đến cửa thứ tư, người ta hỏi đồng chí lấy gì làm chứng là cụ còn sống. Cụ Ón ho một tiếng. Hồ sơ ghi: đã xác minh trực tiếp." },
     { text: "Tự soạn một mẫu đơn mới: “Đính chính việc đã mất”.", style: "kytri", exp: { butLuc: 1 }, fx: { dan: 4, toan: 2 },
       result: "Mẫu đơn được huyện khen, rồi được tỉnh in ra. Trong năm có bốn mươi mốt người dùng đến. Hóa ra không chỉ có cụ Ón." },
-    { text: "Trích quỹ thăm hỏi, đưa cụ tiền trước đã.", style: "cohoi", fx: { dan: 3, kte: -2, toan: -3 },
+    { text: "Trích quỹ thăm hỏi, đưa cụ tiền trước đã.", style: "cohoi", fx: { dan: 10, kte: -1, toan: -3 },
       result: "Khoản chi cần ghi lý do. Đồng chí ghi “phúng viếng”, vì mục ấy còn tiền. Cụ cầm tiền, hỏi trong sổ mình mất lần thứ mấy rồi." },
   ] },
 { id: "xd_cho_tha", ranks: [1], lv: [1, 4], weight: 5, tags: ["security", "personnel"],
@@ -1038,7 +1038,7 @@ const EVENTS = [
       result: "Bí thư Phúc đọc, nộp phạt, xin tờ biên lai treo lên tường. Trong một tuần cả xã không còn con chó nào ngoài đường. Con Vện thì vẫn ra." },
     { text: "Dắt con Vện về, bảo Bí thư nên là người nộp đầu tiên.", style: "quyenmuu", exp: { giaoTe: 1 }, fx: { quyen: 5, dan: 2 },
       result: "Loa xã đọc tên Bí thư Phúc hai buổi: người đầu tiên tự giác. Ông hài lòng lắm, và hỏi ai nghĩ ra câu ấy." },
-    { text: "“Chưa rõ chủ.” Thả ở cổng sau.", style: "cohoi", fx: { quyen: 2, dan: -5 },
+    { text: "“Chưa rõ chủ.” Thả ở cổng sau.", style: "cohoi", fx: { quyen: 9, dan: -5 }, patron: 4,
       result: "Con Vện đi thẳng về nhà, cả phố nhìn theo. Từ đó xã có mười bảy con chó chưa rõ chủ, con nào cũng biết đường về." },
   ] },
 { id: "xd_may_photo", ranks: [1], lv: [1, 3], weight: 5, tags: ["personnel", "casual"],
@@ -1614,7 +1614,7 @@ const EVENTS = [
   choices: [
     { text: "Kể lại từ chiều thứ Sáu hôm ấy, giao nộp con dấu thứ hai.", style: "thanhliem", rel: { "Phạm Thị Nhàn": 1 }, fx: { toan: 8, quyen: -9, dan: 2 },
       result: "Người bị lừa lấy lại được tiền cọc. Đồng chí nhận một bản kiểm điểm dài hai trang. Bà Nhàn đọc xong thì gập lại: “Ít người tự nộp. Tôi ghi thêm một dòng ấy.”" },
-    { text: "Cảm ơn ông Hổ, và hỏi xem ông đang cần gì.", style: "cohoi", rel: { "Sầm Văn Hổ": 2 }, fx: { kte: -7, toan: -6, quyen: 2 },
+    { text: "Cảm ơn ông Hổ, và hỏi xem ông đang cần gì.", style: "cohoi", rel: { "Sầm Văn Hổ": 2 }, fx: { kte: -5, toan: -3, quyen: 9 },
       result: "Ông Hổ đang cần sửa trụ sở. Vụ án dừng ở người bán đất. Con dấu thứ hai được niêm phong rất cẩn thận, trong tủ của ông Hổ." },
     { text: "Đề nghị tỉnh thu cả hai, cấp dấu mới cho toàn xã.", style: "quyenmuu", fx: { toan: 2, kte: -4, quyen: 3 },
       result: "Công văn viết rằng mẫu dấu đã cũ và dễ bị làm giả, đúng từng chữ. Mọi giấy tờ phải đổi lại. Người dân xếp hàng hai tuần, không ai biết là vì một quyển vở." },
@@ -1857,7 +1857,7 @@ const EVENTS = [
       result: "Họ Lục thắng ba phiếu, rồi mời họ Hà ăn cơm. Chẳng ai rõ vì sao, chỉ biết đêm trước cả thôn phải ngủ sớm. Hai trăm tám mươi lá, không thừa lá nào." },
     { text: "Đốt cả hòm phiếu trước sân đình, cho hai họ cùng làm nửa nhiệm kỳ.", style: "quyenmuu", fx: { dan: 6, quyen: 5, toan: -6 },
       result: "Không luật nào cho phép, và không ai kiện. Nửa năm một, hai ông trưởng thôn thi nhau làm đường. Thôn Hạ có hai cái cổng chào cách nhau mười mét." },
-    { text: "Công nhận kết quả. Họ Hà thắng thì cứ là thắng.", style: "cohoi", rel: { "Lục Đình Trọng": -2 }, fx: { quyen: -5, dan: -4, toan: -3 },
+    { text: "Công nhận kết quả. Họ Hà thắng thì cứ là thắng.", style: "cohoi", rel: { "Lục Đình Trọng": -2 }, fx: { quyen: 7, dan: -4, toan: -3 },
       result: "Họ Hà ăn mừng. Đêm ấy nước giếng họ Hà có mùi dầu hỏa. Ông Trọng không nói gì về cuộc bầu, chỉ hỏi đồng chí quê gốc ở đâu." },
   ] },
 
@@ -1870,7 +1870,7 @@ const EVENTS = [
       result: "Đúng luật. Hai tuần sau, rác lại trôi. Ông Sáng cất bản hương ước vào tủ, bảo để dành cho đến khi luật biết sợ." },
     { text: "Giữ phạt, nhưng đổi ba con lợn thành ba buổi vớt rác.", style: "quyenmuu", fx: { dan: 8, quyen: 2 }, patron: 3,
       result: "Bà Thêm vớt rác ba buổi, buổi thứ ba có mười bốn người ra vớt cùng. Người vi phạm thứ hai là cháu ông Sáng, và ông vớt thay một buổi." },
-    { text: "Lặng lẽ đưa tiền cho bà Thêm mua lợn nộp phạt.", style: "thanhliem", fx: { dan: 6, kte: -5, toan: -1 },
+    { text: "Lặng lẽ đưa tiền cho bà Thêm mua lợn nộp phạt.", style: "thanhliem", fx: { dan: 11, kte: -4, toan: -1 },
       result: "Thôn làm thịt ba con lợn rồi chia, nhà bà Thêm được phần to nhất. Cả thôn đều biết tiền ở đâu ra, và không ai nói. Sông thì vẫn sạch." },
   ] },
 
@@ -1894,7 +1894,7 @@ const EVENTS = [
   choices: [
     { text: "Đọc hết hai trăm trang, tìm xem họ thật ra giận nhau chuyện gì.", style: "kytri", fx: { dan: 8, quyen: 2, toan: 2 }, patron: 5,
       result: "Trang một trăm bảy mươi: năm ấy đám tang bố nhà này, nhà kia không sang. Hôm đồng chí nói ra câu đó, cả hai ông im rất lâu. Hồ sơ được đóng, còn thiếu một trang về ngỗng." },
-    { text: "Mua hai con ngỗng, chia mỗi nhà một con.", style: "cohoi", fx: { dan: 3, kte: -2 },
+    { text: "Mua hai con ngỗng, chia mỗi nhà một con.", style: "cohoi", fx: { dan: 5, quyen: 5, kte: -2 },
       result: "Hai nhà nhận ngỗng, cảm ơn cán bộ. Tháng sau có đơn mới: con ngỗng nhà bên kia to hơn." },
     { text: "Chuyển hồ sơ lên tòa. Hết phần của xã.", style: "quyenmuu", fx: { toan: 4, dan: -5, quyen: 2 },
       result: "Tòa trả lại sau ba tháng, đề nghị xã hòa giải lần thứ mười hai. Hồ sơ lúc này dày hai trăm sáu mươi trang. Đồng chí bắt đầu mong có người mới về." },
@@ -2331,7 +2331,7 @@ const EVENTS = [
       result: "Ông Tuấn cười thành tiếng. Người kia chuyển sang chạy ghế khác, vì hồ sơ của đồng chí đọc buồn ngủ quá." },
     { text: "Cho người kia thấy ghế này đang gánh khoản nợ nào.", style: "quyenmuu", rel: { "Kiều Anh Tuấn": 1 }, fx: { quyen: 7, kte: -2, toan: -1 },
       result: "Đồng chí cho để hở tập công nợ trên bàn trong một buổi tiếp khách. Hai hôm sau người kia đòi lại tiền, và người nhận không trả." },
-    { text: "Hỏi ông Tuấn muốn gì để quên hẳn.", style: "cohoi", rel: { "Kiều Anh Tuấn": 2 }, fx: { quyen: 6, kte: -4, toan: -6 },
+    { text: "Hỏi ông Tuấn muốn gì để quên hẳn.", style: "cohoi", rel: { "Kiều Anh Tuấn": 2 }, fx: { quyen: 13, kte: -3, toan: -6 },
       result: "Ông muốn hai biên chế và một lần im lặng. Biên chế thì giao ngay. Lần im lặng, ông bảo cứ để đấy, chưa vội." },
   ] },
 { id: "bp_chay_chuc", ranks: [2], lv: [10, 14], weight: 4,
@@ -3479,6 +3479,104 @@ const EVENTS = [
     lose: { stand: -7, fx: { quyen: -5 }, result: "Mã Lâm thắng. Người bỏ phiếu kín, nhưng đoàn nào cũng tìm cách cho ta biết mình đã không bỏ cho ta, một cách rất đau lòng." },
     back: { nat: { ml: 16 }, stand: 1, fx: { quyen: -2 }, result: "Ta rút lui và giới thiệu Mã Lâm. Họ ngỡ ngàng đến mức quên bài phát biểu. Mục thứ nhất trong chương trình của họ là lô 09, theo cách viết của ta." } } },
 
+/* ---------- TIẾNG TĂM: chuyện chỉ đến khi đồng chí đã có tiếng (xem TIENG) ---------- */
+{ id: "tg_sach_1", ranks: [1, 2, 3, 4], lv: [3, 17], if: "tiengSach", weight: 7, tags: ["personnel", "inspect"],
+  from: { name: "Mai Xuân Quý", role: "Kế toán trưởng", face: "nu" },
+  title: "Mượn tên đồng chí một buổi",
+  text: "Bên kia đường có một hội đồng đấu thầu đang bị dư luận nghi ngờ. Họ gửi giấy mời đồng chí làm thành viên thứ bảy, chỉ dự buổi công bố, không cần đọc hồ sơ. Bà Quý xem giấy mời rồi nói: “Sáu người kia không thiếu người biết đấu thầu. Họ thiếu một cái tên để người ta thôi hỏi.”",
+  choices: [
+    { text: "Nhận lời, nhưng đòi đọc hết hồ sơ từ đầu.", style: "thanhliem", exp: { tamNhin: 1 }, fx: { toan: 4, dan: 6, quyen: -3 },
+      result: "Họ gửi sang bốn thùng, vào chiều thứ Sáu. Sáng thứ Hai, giấy mời được thu hồi vì hội đồng “đã đủ người”. Gói thầu thì phải làm lại." },
+    { text: "Từ chối, và nói rõ lý do bằng văn bản.", style: "kytri", exp: { butLuc: 1 }, fx: { toan: 5, dan: 2, quyen: -2 },
+      result: "Công văn dài bốn dòng. Có người chụp lại, đem đi xin chữ ký ở ba hội đồng khác. Cả ba đều xin nghỉ họp hôm ấy." },
+    { text: "Cho mượn tên, đổi lấy một ghế cho người của mình.", style: "quyenmuu", fx: { quyen: 10, toan: -6, dan: -3 },
+      result: "Buổi công bố êm như ru. Báo viết: có đồng chí dự thì yên tâm. Từ hôm ấy, lúc rót trà bà Quý không nhìn đồng chí nữa." },
+  ] },
+{ id: "tg_sach_2", ranks: [1, 2, 3, 4], lv: [3, 17], if: "tiengSach", weight: 7, tags: ["casual", "personnel"],
+  from: { name: "Trần Quốc Hưng", role: "Người giúp việc lâu năm", face: "nam" },
+  title: "Đám cưới không ai mời",
+  text: "Cả cơ quan đi ăn cưới con một người cùng phòng, trừ đồng chí. Không phải họ quên. Ông Hưng kể: gia chủ viết thiệp rồi lại cất đi, vì sợ đồng chí nhìn thấy số mâm, và thấy cả danh sách phong bì. “Người ta không ghét đồng chí đâu. Người ta chỉ không biết ăn trước mặt đồng chí thế nào.”",
+  choices: [
+    { text: "Đến muộn, chúc cặp vợ chồng, ăn một bát xôi rồi về.", style: "thanhliem", exp: { giaoTe: 1 }, fx: { dan: 5, quyen: 2 }, suc: 2,
+      result: "Cả rạp im đi một lúc. Rồi cô dâu gắp thêm cho đồng chí miếng gà. Hôm sau có người sang phòng, kể một chuyện mà lẽ ra họ sẽ không kể." },
+    { text: "Gửi thiệp mừng, không nhắc gì đến chuyện ấy.", style: "kytri", fx: { toan: 2 },
+      result: "Gia chủ dán tấm thiệp ở chỗ dễ thấy nhất trong nhà. Khách nào đến cũng được chỉ cho xem, kèm một lời giải thích hơi dài." },
+    { text: "Hỏi ông Hưng xem có những ai đi, ai ngồi mâm nào.", style: "quyenmuu", exp: { tamNhin: 1 }, fx: { quyen: 6, dan: -3 },
+      result: "Ông Hưng vẽ sơ đồ mười hai mâm. Đồng chí hiểu cơ quan mình hơn trong mười phút ấy so với hai năm họp giao ban." },
+  ] },
+{ id: "tg_gio_1", ranks: [1, 2, 3, 4], lv: [3, 17], if: "tiengGio", weight: 7, tags: ["budget", "personnel"],
+  from: { name: "Tạ Hồng Sơn", role: "Thư ký riêng", face: "nam" },
+  title: "Bảng giá không ai viết ra",
+  text: "Một người ở tỉnh khác đến xin chữ ký, để lại phong bì rồi xin lỗi vì “chưa biết lệ ở đây”. Đồng chí chưa đặt ra lệ nào. Ông Sơn thì vừa biết: ngoài quán nước có một bảng giá, truyền miệng, việc nào của đồng chí bao nhiêu. “Có việc họ định giá thấp quá. Tôi không biết có nên đính chính không.”",
+  choices: [
+    { text: "Để nguyên bảng giá, cho xong việc.", style: "cohoi", von: 1, fx: { quyen: 5, kte: 5, toan: -7 },
+      result: "Việc chạy nhanh hẳn, không ai phải hỏi ai. Cuối tháng, bảng giá tự tăng một phần mười. Không rõ phần ấy về đâu." },
+    { text: "Trả phong bì ngay ở quán nước, trước mặt mọi người.", style: "thanhliem", exp: { dinhLuc: 1 }, fx: { toan: 9, dan: 5, quyen: -7 },
+      result: "Cả quán đứng dậy trả tiền nước. Bà chủ quán xóa miệng bảng giá, và nói từ nay chỉ bán trà. Ba người vốn hay chào thì thôi chào." },
+    { text: "Tìm xem ai là người nghĩ ra bảng giá.", style: "quyenmuu", exp: { tamNhin: 1 }, fx: { quyen: 6, toan: 2, kte: -3 },
+      result: "Là anh lái xe của phòng bên. Anh không ăn đồng nào, chỉ thấy khách hỏi đường mãi nên soạn cho gọn. Đồng chí xin anh về làm bên tổng hợp." },
+  ] },
+{ id: "tg_gio_2", ranks: [1, 2, 3, 4], lv: [3, 17], if: "tiengGio", weight: 7, tags: ["personnel"],
+  from: { name: "Kiều Anh Tuấn", role: "Trưởng ban Tổ chức", face: "nam" },
+  title: "Hai bên cùng tính đồng chí là người nhà",
+  text: "Sắp có một cuộc bỏ phiếu nhỏ. Ông Tuấn cầm hai tờ danh sách, hai phe đối nhau, và tên đồng chí nằm ở cả hai, đều ở cột “chắc chắn”. Ông gấp hai tờ lại, xếp chồng lên nhau, soi lên cửa sổ: “Trùng đúng một người. Mà lại trùng khít, thưa đồng chí.”",
+  choices: [
+    { text: "Đứng về phía sẽ thắng, và báo cho họ biết trước một ngày.", style: "cohoi", fx: { quyen: 9, dan: -2, toan: -4 },
+      result: "Họ cảm ơn rất nồng, và ghi đồng chí vào một danh sách thứ ba. Danh sách ấy không có tên cột." },
+    { text: "Nói thẳng với cả hai bên là mình chưa hứa với ai.", style: "thanhliem", fx: { toan: 7, dan: 2, quyen: -5 },
+      result: "Hai bên cùng giận trong một buổi chiều. Đến tối thì cả hai cùng gọi lại, lần này hỏi đồng chí nghĩ gì. Trước nay chưa ai hỏi thế." },
+    { text: "Ốm đúng hôm bỏ phiếu.", style: "quyenmuu", fx: { quyen: 2, toan: 3 }, suc: 2,
+      result: "Hai giỏ hoa quả đến cùng lúc, cùng một cửa hàng. Bên thắng nghĩ đồng chí ốm vì mừng. Bên thua nghĩ đồng chí ốm vì buồn." },
+  ] },
+{ id: "tg_lam_1", ranks: [1, 2, 3, 4], lv: [3, 17], if: "tiengLam", weight: 7, tags: ["budget", "personnel"],
+  from: { name: "Bùi Văn Thắng", role: "Phó văn phòng, người chia việc", face: "nam" },
+  title: "Việc nào khó thì để đấy",
+  text: "Trên bàn đồng chí có mười bảy hồ sơ. Chỉ ba cái là của mình. Mười bốn cái còn lại do bảy phòng khác gửi sang, kèm một câu giống nhau: “Việc này phải đồng chí mới gỡ được.” Ông Thắng xếp chúng theo chiều cao: “Người ta khen đồng chí thật lòng đấy. Khen xong thì họ về đúng giờ.”",
+  choices: [
+    { text: "Gỡ hết mười bảy cái.", style: "kytri", exp: { butLuc: 1 }, fx: { kte: 9, dan: 3, quyen: -3 }, suc: -6,
+      result: "Mười một ngày, mười bảy hồ sơ. Bảy phòng kia cùng báo cáo hoàn thành vượt mức. Tuần sau trên bàn có hai mươi ba cái." },
+    { text: "Gỡ giúp, nhưng ghi tên phòng gửi lên trang đầu, đọc ở giao ban.", style: "thanhliem", fx: { kte: 5, toan: 3, quyen: -4 }, suc: -3,
+      result: "Đọc đến cái thứ năm thì có người xin rút hồ sơ về làm nốt. Hóa ra họ gỡ được. Họ gỡ xong trước cả giờ cơm." },
+    { text: "Mỗi hồ sơ gỡ xong, phòng ấy nợ đồng chí một việc.", style: "quyenmuu", exp: { giaoTe: 1 }, fx: { quyen: 9, kte: 3, toan: -4 }, suc: -3,
+      result: "Đồng chí không ghi sổ, chỉ nhớ. Người ta cũng nhớ. Cuối năm, đồng chí nhờ bảy phòng cùng một câu, và cả bảy đều gật đầu trước khi nghe hết." },
+  ] },
+{ id: "tg_lam_2", ranks: [1, 2, 3, 4], lv: [3, 17], if: "tiengLam", weight: 7, tags: ["personnel", "media"],
+  from: { name: "Lê Hà Vy", role: "Phóng viên", face: "nu" },
+  title: "Người giỏi không được cất nhắc",
+  text: "Bà Vy đang viết về những người làm được việc mà mãi không lên. Bà cho đồng chí xem một câu bà nghe được trong phòng họp kín: “Để nó ở đấy. Nó đi thì lấy ai làm?” Câu ấy nói về đồng chí. Người nói câu ấy vừa khen đồng chí trước hội nghị tuần trước.",
+  choices: [
+    { text: "Đào tạo người thay mình, xong thì báo cáo là đã có người làm.", style: "kytri", exp: { giaoTe: 1 }, fx: { quyen: 6, kte: -4, dan: 2 },
+      result: "Mất nửa năm. Người thay làm tốt đến mức có hôm đồng chí đến cơ quan mà không ai cần hỏi gì. Hôm ấy đồng chí về sớm, lần đầu tiên." },
+    { text: "Cho bà Vy đăng nguyên câu ấy, không nêu tên ai.", style: "thanhliem", fx: { dan: 8, toan: 2, quyen: -5 },
+      result: "Bài báo có bốn nghìn người nhắn vào: “Cơ quan tôi cũng thế.” Người nói câu ấy cũng chia sẻ, kèm một lời khen bài viết sâu sắc." },
+    { text: "Nghỉ phép ba tuần, không bàn giao gì.", style: "cohoi", fx: { quyen: 10, kte: -8, toan: -2 }, suc: 5,
+      result: "Đến ngày thứ chín họ tìm ra số máy bàn nhà nghỉ. Về đến nơi, trên bàn có một bó hoa và một tờ trình đề bạt, còn thiếu ngày tháng." },
+  ] },
+{ id: "tg_kin_1", ranks: [1, 2, 3, 4], lv: [3, 17], if: "tiengKin", weight: 7, tags: ["personnel", "media"],
+  from: { name: "Phạm Thị Nhàn", role: "Người trong ban kiểm tra", face: "nu" },
+  title: "Người ta sợ cả lúc đồng chí chào",
+  text: "Sáng qua đồng chí chào một trưởng phòng ở cầu thang: “Dạo này khỏe không?” Chiều đến, người ấy nộp bản tự kiểm điểm sáu trang, khai cả những việc chưa ai hỏi. Bà Nhàn mang sang, vẻ băn khoăn: “Tôi đọc hai lần, chưa thấy đồng chí muốn gì ở anh ta. Hay là đồng chí chỉ chào thật?”",
+  choices: [
+    { text: "Trả lại sáu trang, và chào lại anh ta lần nữa.", style: "thanhliem", exp: { giaoTe: 1 }, fx: { dan: 7, toan: 2, quyen: -5 },
+      result: "Lần này anh ta chào trước, giọng hơi run. Đến lần thứ mười thì hết run. Đồng chí đếm, vì chưa bao giờ nghĩ là phải cần đến mười lần." },
+    { text: "Giữ lại sáu trang, không nói gì.", style: "quyenmuu", fx: { quyen: 8, dan: -4 },
+      result: "Trong tuần có thêm ba bản nữa, của những người đồng chí chưa kịp chào. Có bản khai hộ cả người khác." },
+    { text: "Theo sáu trang ấy mà rà lại quy trình.", style: "kytri", exp: { tamNhin: 1 }, fx: { toan: 6, kte: 3, quyen: -2 },
+      result: "Anh ta khai rất đúng chỗ hỏng. Quy trình mới bịt được bốn lỗ, và anh trưởng phòng được giao giữ nó, vì không ai hiểu rõ hơn." },
+  ] },
+{ id: "tg_kin_2", ranks: [1, 2, 3, 4], lv: [3, 17], if: "tiengKin", weight: 7, tags: ["casual", "personnel"],
+  from: { name: "Bùi Văn Thắng", role: "Phó văn phòng", face: "nam" },
+  title: "Bản dịch lời đồng chí",
+  text: "Sau mỗi buổi họp có một nhóm ngồi lại quán bia, để dịch xem đồng chí vừa nói gì. Ông Thắng lỡ có chân trong nhóm ấy. Hôm qua đồng chí bảo “trời nóng nhỉ”. Họ dịch là sắp thay người ở phòng Điện lực. “Anh trưởng phòng Điện lực đã dọn bàn rồi. Tôi thấy phải hỏi lại cho chắc.”",
+  choices: [
+    { text: "“Tôi nói trời nóng.” Mua cho mỗi phòng một cái quạt.", style: "thanhliem", fx: { dan: 6, quyen: -3, kte: -1 }, suc: 2,
+      result: "Nhóm quán bia họp thêm một buổi vì mấy cái quạt. Lần này họ không dịch được, và về sớm. Anh trưởng phòng bày lại bàn, lau luôn mặt kính." },
+    { text: "Từ nay mỗi buổi họp có biên bản, việc gì ra việc ấy.", style: "kytri", exp: { butLuc: 1 }, fx: { kte: 4, toan: 4, quyen: -4 },
+      result: "Quán bia mất một bàn khách quen. Người ta bắt đầu làm đúng điều đồng chí nói, và vài hôm sau đồng chí mới thấy mình đã nói những gì." },
+    { text: "Không đính chính. Hôm sau nói: “Hình như sắp mưa.”", style: "quyenmuu", fx: { quyen: 8, dan: -3, kte: -2 },
+      result: "Ba phòng nộp báo cáo sớm, một người xin nghỉ hưu trước tuổi. Chiều hôm ấy trời mưa thật. Uy tín của nhóm quán bia lên rất cao." },
+  ] },
+
 /* ---------- NẤC 17, chuyện hẹn đúng quý: mỗi quý hẹn (1, 6, 11) có ba bản, mỗi ván chỉ ra một (xem henCho) ---------- */
 { id: "qg_an_phong", ranks: [4], lv: [17, 17], at: 1,
   from: { name: "Hồ Ngọc Diệp", role: "Chủ nhiệm Văn phòng Trung ương", face: "nu" },
@@ -3752,7 +3850,7 @@ const EVENTS = [
   title: "Bữa cơm không có tên đồng chí",
   text: "Tối qua, một cánh trong bộ máy ăn cơm với nhau, mười một người, không ai mang theo thư ký. Tên đồng chí được nhắc đến nhiều lần, mỗi người kể một chuyện cũ. Những chuyện lẻ tẻ, đặt cạnh nhau thì thành một bản cáo trạng. Thư ký Sơn nói: “Từng người thì không đáng lo. Nhưng họ vừa gặp nhau rồi.”",
   choices: [
-    { text: "Nhường cho cánh ấy hai chiếc ghế họ vẫn muốn.", style: "cohoi", rel: { "@low": 4 }, fx: { quyen: -10, toan: -3 },
+    { text: "Nhường cho cánh ấy hai chiếc ghế họ vẫn muốn.", style: "cohoi", rel: { "@low": 4 }, fx: { quyen: -4, toan: -3 },
       result: "Hai người mới nhậm chức, cảm ơn rất đúng mực. Bữa cơm sau có tên đồng chí trong danh sách khách mời, ở mâm cuối." },
     { text: "Tự đến xin lỗi người giận mình nhất.", style: "thanhliem", rel: { "@low": 2 }, fx: { quyen: -6, toan: 3 },
       result: "Người ấy để đồng chí đứng ngoài cửa mười phút rồi mới mở. Mười phút ấy đáng giá hơn mọi lời giải thích." },
@@ -4666,7 +4764,7 @@ const EVENTS = [
       result: "Hai tờ giấy đổi chỗ trên mặt bàn, như hai người trả nhau cái ô. Không ai cảm ơn. Cả hai đều soi lên đèn, xem có phải bản gốc không." },
     { text: "“Ông cứ giữ. Tờ nào tôi ký, tôi tự khai.”", style: "thanhliem", if: "tuCoNo", exp: { dinhLuc: 2 }, tuo: { tra: ["no"] }, rel: { "Đào Vĩnh Tường": -1 }, fx: { toan: -4, quyen: -3, dan: 6 },
       result: "Đồng chí gửi bản giải trình lên Ủy ban Kiểm tra, kê đủ từng tờ. Bị nhắc nhở một lần. Ông Tường nghe tin, mở phong bì ra xem lại: mấy thứ trong ấy vừa hết giá." },
-    { text: "Hứa một phiếu cho người của ông, xin lại phong bì.", style: "cohoi", if: "tuCoNo", rel: { "Đào Vĩnh Tường": 1 }, fx: { quyen: 6, toan: -4 },
+    { text: "Hứa một phiếu cho người của ông, xin lại phong bì.", style: "cohoi", if: "tuCoNo", rel: { "Đào Vĩnh Tường": 1 }, fx: { quyen: 11, toan: -4 },
       result: "Phong bì đổi chủ trong lúc rót trà. Tối về mở ra, giấy tờ đủ cả, tờ nào cũng nét. Nét quá. Là bản photo." },
     { text: "Đặt tờ giấy của ông lên bàn, cạnh cái phong bì.", style: "quyenmuu", if: "tuNam", rel: { "Đào Vĩnh Tường": -2 }, fx: { quyen: 9, toan: -2 },
       result: "Ông Tường nhìn, không chạm vào. “Đồng chí giữ kỹ thật.” Kỳ họp ấy, việc nào đồng chí trình ông cũng giơ tay trước. Ông giơ rất cao, cho cả phòng cùng thấy." },
@@ -5364,10 +5462,11 @@ function appoint(s, p) {
 
 /* ----- Kỳ xét bổ nhiệm ----- */
 const needOf = (l, b) => Object.fromEntries(Object.keys(STATS).map(k => [k, CAREER_LADDER[l].minStatsRequired[k] + (BRANCHES[b].need[k] || 0)]));
-const lackOf = (s, l, b) => { const n = needOf(l, b); return Object.keys(n).filter(k => s.stats[k] < n[k]); };
+const needFor = (s, l, b) => { const n = needOf(l, b), T = tiengOf(s); if (T && T.xet) n.quyen = Math.max(0, n.quyen - T.xet); return n; };   // mức cần có, đã tính tiếng tăm
+const lackOf = (s, l, b) => { const n = needFor(s, l, b); return Object.keys(n).filter(k => s.stats[k] < n[k]); };
 const nextLevel = s => { const n = CAREER_LADDER[s.post.level].nextChoices.map(c => parseInt(c)).filter(x => x); return n.length ? n[0] : null; };
-/* "Trường hợp đặc biệt": quá trần tuổi tối đa ba năm nhưng thành tích vượt ngưỡng */
-const special = s => s.stats.dan > 90 || s.stats.kte > 90 || s.best >= 3;
+/* "Trường hợp đặc biệt": quá trần tuổi tối đa ba năm nhưng thành tích vượt ngưỡng, hoặc có tiếng sạch */
+const special = s => s.stats.dan > 90 || s.stats.kte > 90 || s.best >= 3 || s.tieng === "thanhliem";
 function gates(s, to) {
   const L = CAREER_LADDER[to], age = ageOf(s), out = [];
   out.push({ ok: s.plan >= L.stage, t: s.plan >= L.stage ? "Có tên trong quy hoạch" : "Chưa có tên trong quy hoạch cấp này" });
@@ -5844,10 +5943,11 @@ function finish(s, label, style, parts) {
   const before = { ...s.stats }, loi = spoken(s, byId[s.event].text);   // chốt lời văn trước khi tình trạng đổi
   const rel = parts.flatMap(p => apply(s, p, label)), world = parts.flatMap(p => applyWorld(s, p));
   s.styles[style] = (s.styles[style] || 0) + 1;
-  if (s.patron && s.post.level) { const P = PATRONS[s.patron.id]; bondUp(s, P.likes === style ? 4 : P.hates === style ? -3 : 1); }
+  if (s.patron && s.post.level) { const P = PATRONS[s.patron.id]; bondUp(s, P.likes === style ? 4 : P.hates === style ? -3 : 1); if ((tiengOf(s) || {}).than) bondUp(s, tiengOf(s).than); }
   const diff = diffOf(s, before);
   s.log.push({ title: byId[s.event].title, choice: label, when: when(s), rank: s.rank, st: style, d: diff, w: Object.values(diff).reduce((a, b) => a + Math.abs(b), 0), rieng: PRIVATE(byId[s.event]) });
   s.last = { choice: label, result: parts.filter(p => p.result).pop().result, diff, rel, world, loi };
+  const tieng = s.post.level ? ngheTieng(s) : ""; if (tieng) s.last.tieng = tieng;
   train(s, expOf(parts[0]));
   s.phase = "result";
   watch(s);
@@ -6038,11 +6138,32 @@ const SKY = {
 };
 const nextSky = k => k === "thuong" ? (Math.random() < 0.55 ? "siet" : "mo") : Math.random() < 0.7 ? "thuong" : k === "siet" ? "mo" : "siet";
 
+/* ----- TIẾNG TĂM: mười việc công gần nhất mà quá nửa cùng một lối thì thành tiếng. Đổi lối thì tiếng cũng đổi -----
+   gain / lose: hệ số khi được và khi mất điểm · xet: bớt mức Quyền lực cần có khi xét bổ nhiệm · than: thêm độ thân với người nâng đỡ sau mỗi việc */
+const TIENG = {
+  thanhliem: { name: "sạch", lose: { quyen: 0.45 }, gain: { kte: 0.9 }, xet: 15, len: "Từ nay đồng chí có tiếng là sạch. Kỳ xét bổ nhiệm, người ta cần một cái tên như thế trong danh sách.",
+    text: "Mất Quyền lực ít hơn hẳn, xét bổ nhiệm cần ít Quyền lực hơn 15 điểm, quá trần tuổi ba năm vẫn được xét. Bù lại, Kinh tế tăng chậm: việc cần đi cửa sau thì không ai rủ." },
+  cohoi: { name: "biết điều", lose: { toan: 0.4 }, gain: { kte: 1.15, dan: 0.85, quyen: 0.85 }, than: 5, len: "Từ nay đồng chí có tiếng là biết điều. Có chuyện gì cũng sẽ có người che bớt, vì họ cũng đứng trong ấy.",
+    text: "Mất An toàn ít hơn hẳn, Kinh tế tăng nhanh hơn, người nâng đỡ dễ thân hơn. Bù lại, Dân tâm và Quyền lực tăng chậm: người dễ tính thì không ai sợ." },
+  kytri: { name: "làm được việc", gain: { kte: 1.15 }, lose: { quyen: 1.4 }, len: "Từ nay đồng chí có tiếng là làm được việc. Việc khó sẽ tự tìm đến, còn người khó chịu thì không cần tìm.",
+    text: "Kinh tế tăng nhanh hơn. Bù lại, mất Quyền lực nặng hơn: người giỏi thì hay bị để yên một chỗ." },
+  quyenmuu: { name: "kín", lose: { quyen: 0.85 }, gain: { dan: 0.7 }, len: "Từ nay đồng chí có tiếng là kín. Không ai dám ra tay trước, và cũng không ai kể thật với đồng chí.",
+    text: "Mất Quyền lực ít hơn. Bù lại, Dân tâm tăng chậm: không ai dám chắc mình hiểu đồng chí." },
+};
+const TIENG_XET = { gan: 10, tu: 5, phan: 0.5 };
+const tiengOf = s => TIENG[s.tieng] || null;
+function ngheTieng(s) {   // tính lại sau mỗi việc công; trả về lời kể nếu vừa đổi tiếng
+  const l = s.log.filter(x => x.st && !x.rieng).slice(-TIENG_XET.gan), old = s.tieng || "";
+  const k = l.length < TIENG_XET.tu ? "" : Object.keys(TIENG).find(k => l.filter(x => x.st === k).length > l.length * TIENG_XET.phan) || "";
+  s.tieng = k;
+  return k === old ? "" : k ? TIENG[k].len : `Người ta thôi không gọi đồng chí là người ${TIENG[old].name} nữa. Chưa ai nghĩ ra nên gọi là gì.`;
+}
+
 /* Mọi điểm cộng trừ đều đi qua đây: định lực, thời cuộc, trọng tâm, người giỏi trong ê-kíp */
 function scale(s, k, v) {
-  const sky = SKY[s.sky.k], F = focusOf(s);
-  if (v < 0) return v * khoOf(s).mat * (k === "quyen" || k === "toan" ? 1 - 0.05 * (skillOf(s, "dinhLuc") - 1) : 1) * ((sky.lose || {})[k] || 1);
-  return v * ((sky.gain || {})[k] || 1) * (F && F.up[k] || 1) * (k === "kte" && s.crew.some(c => c.kind === "gioi") ? 1.15 : 1);
+  const sky = SKY[s.sky.k], F = focusOf(s), T = tiengOf(s) || {};
+  if (v < 0) return v * ((T.lose || {})[k] || 1) * khoOf(s).mat * (k === "quyen" || k === "toan" ? 1 - 0.05 * (skillOf(s, "dinhLuc") - 1) : 1) * ((sky.lose || {})[k] || 1);
+  return v * ((T.gain || {})[k] || 1) * ((sky.gain || {})[k] || 1) * (F && F.up[k] || 1) * (k === "kte" && s.crew.some(c => c.kind === "gioi") ? 1.15 : 1);
 }
 
 /* ----- Báo cáo tô hồng: s.report = { isTruth, known, by } gắn với hồ sơ đang mở ----- */
@@ -6719,7 +6840,7 @@ function pickRival(s) {   // người oán đồng chí nhất trong bàn; khôn
   const g = Object.keys(RIVAL_GOALS).filter(k => RIVAL_GOALS[k].ok(s) && !(s.rival && s.rival.goal === k));
   s.rival = { name: l[0] || seat(s, BENCH[s.rank].findIndex(b => b.name === RIVAL_OF[s.rank]), s.rank).name, goal: pickOne(g), step: 0, known: false, rest: randInt(1, 2), rank: s.rank, note: "" };
 }
-const rivalPower = s => needOf(nextLevel(s), CAREER_LADDER[nextLevel(s)].titles[s.post.branch] ? s.post.branch : "staff").quyen + 5;
+const rivalPower = s => needFor(s, nextLevel(s), CAREER_LADDER[nextLevel(s)].titles[s.post.branch] ? s.post.branch : "staff").quyen + 5;
 const RIVAL_ACTS = {
   do: { name: "Dò ý đồ", text: "Biết chắc họ đang tính gì" },
   chan: { name: "Chặn trước", text: "Có thể đẩy họ lùi hai nấc" },
@@ -6911,6 +7032,7 @@ const PRIVATE = e => !e.vote && ["family", "casual"].includes(mainTag(e));
 const homeEvent = id => /^(nha_|ln_)/.test(id);
 
 Object.assign(COND, {
+  tiengSach: s => s.tieng === "thanhliem", tiengGio: s => s.tieng === "cohoi", tiengLam: s => s.tieng === "kytri", tiengKin: s => s.tieng === "quyenmuu",
   gocRuong: s => s.nha.goc === "ruong" && !s.nha.meMat, gocGiao: s => s.nha.goc === "giao" && !s.nha.meMat, gocCho: s => s.nha.goc === "cho" && !s.nha.meMat, gocGac: s => s.nha.goc === "gac" && !s.nha.meMat,
   docThan: s => !s.nha.vc && !s.nha.quen && !s.nha.cu, docThanLau: s => COND.docThan(s) && "nha_ban_thua" in s.seen && s.turn - s.seen.nha_ban_thua >= 6,
   dangQuen: s => !!s.nha.quen && !s.nha.vc, coVC: s => !!s.nha.vc, choCon: s => !!s.nha.vc && !s.nha.con && yearOf(s) > s.nha.cuoi && ageOf(s) < 46,
@@ -7835,14 +7957,14 @@ if (typeof document !== "undefined") {
   let moTop = false;   // điện thoại: thanh trên mở đủ hay chỉ còn chức vụ và bốn chỉ số
   function renderTop(diff) {
     const R = RANKS[S.rank];
-    const board = onBoard(), w = S.world, nx = nextLevel(S), need = nx && S.post.level ? needOf(nx, CAREER_LADDER[nx].titles[S.post.branch] ? S.post.branch : "staff") : null;
+    const board = onBoard(), w = S.world, nx = nextLevel(S), need = nx && S.post.level ? needFor(S, nx, CAREER_LADDER[nx].titles[S.post.branch] ? S.post.branch : "staff") : null;
     top.hidden = foot.hidden = false;
     main.classList.toggle("board", !!board); foot.classList.toggle("board", !!board);
     const chip = (k, t, v, tip) => { const e = h("span", { title: tip }, h("i.dot"), t + " ", h("b", null, v)); e.dataset.k = k; return e; };
     const state = () => { const v = Math.round(healthOf(S)), e = chip("suc", "Sức khỏe", w ? `${v}, ${Math.floor(ageOf(S))} tuổi` : String(v), "Từ 45 tuổi hao dần. Xuống 25 thì phải vào viện, về 0 thì " + (lifelong(S) ? "qua đời" : "nghỉ hưu sớm"));
       if (v <= 40) e.querySelector("b").className = "b";
       const sky = SKY[S.sky.k], c = S.sky.k !== "thuong" && chip("sky", "Thời cuộc", sky.name, sky.text); if (c) c.querySelector("b").className = sky.c;
-      return [e, c, S.kpi && chip("kpi", "Lời hứa", `${STATS[S.kpi.k].name} ${S.kpi.target}`, S.kpi.text)]; };
+      return [e, c, tiengOf(S) && chip("tieng", "Tiếng", tiengOf(S).name, tiengOf(S).text), S.kpi && chip("kpi", "Lời hứa", `${STATS[S.kpi.k].name} ${S.kpi.target}`, S.kpi.text)]; };
     document.body.classList.toggle("crisis", S.phase === "crisis");
     top.replaceChildren(
       h("div.post", null, h("b", null, titleOf(S.post)), (b => { const ve = () => { top.classList.toggle("mo", moTop); b.textContent = moTop ? "Thu gọn" : "Chi tiết"; b.setAttribute("aria-expanded", String(moTop)); }; b.onclick = () => { moTop = !moTop; ve(); }; ve(); return b; })(h("button.chitiet")),
@@ -7998,7 +8120,7 @@ if (typeof document !== "undefined") {
           const li = h("li", null, h("span", null, x.name), h("b." + x.k, null, { yes: "Thuận", no: "Chống", blank: "Trắng" }[x.k]), h("span", null, x.say));
           li.style.animationDelay = i * 0.22 + "s"; return li;
         })),
-        h("p.txt", null, spoken(S, S.last.result)), S.last.tip && h("p.felt", null, S.last.tip),
+        h("p.txt", null, spoken(S, S.last.result)), S.last.tip && h("p.felt", null, S.last.tip), S.last.tieng && h("p.felt", null, S.last.tieng),
         S.last.task != null && S.tasks[S.last.task] && h("p.felt", null, S.tasks[S.last.task].hand === "tu" ? "Việc này đồng chí tự theo đến cùng." : `Việc này giao cho ${handOf(S, S.tasks[S.last.task].hand).name}. Còn phải xem họ làm ra sao.`),
         S.gained.length > 0 && h("p.felt", null, h("b.g", null, [...new Set(S.gained)].map(k => `${SKILL_DEFS[k].name} lên bậc ${skillOf(S, k)}`).join(", ") + ".")), feltLine(S.last.rel), worldLine(S.last.world), S.last.street && h("p.street", null, S.last.street), S.last.votes && afterBox(),
         !S.world || S.ending ? btn : h("button.btn.ghost", { onclick: () => { tab = "nuoc"; render(); } }, S.world.moves ? `Sang bàn các nước, còn ${S.world.moves} nước đi` : "Xem bàn các nước"));
@@ -8253,6 +8375,7 @@ if (typeof document !== "undefined") {
     const loyal = v => v >= 75 ? ["Một lòng", "g"] : v >= 50 ? ["Đáng tin", "g"] : v >= 30 ? ["Có tính toán", "k"] : ["Sắp bỏ đi", "b"], F = focusOf(S);
     return [h("h3", null, "Bản lĩnh"), ...Object.keys(SKILL_DEFS).map(k => { const D = SKILL_DEFS[k], v = skillOf(S, k);
       return h("div.fac", null, h("b", null, D.name), h("b.pips.gold", { role: "img", "aria-label": `bậc ${v} trên 5` }, Array.from({ length: 5 }, (_, i) => h("i" + (i < v ? ".on" : "")))), h("small", null, D.text + (v < 5 ? ` Kinh nghiệm ${S.xp[k] || 0}/${SKILL_XP[v]}.` : ""))); }),
+      h("div.fac", null, h("b", null, "Tiếng tăm: " + (tiengOf(S) ? tiengOf(S).name : "chưa có")), h("span"), h("small", null, tiengOf(S) ? tiengOf(S).text : "Trong mười việc công gần nhất, quá nửa cùng một lối thì người ta mới gọi thành tên.")),
       F && h("div.fac", null, h("b", null, "Trọng tâm: " + F.name), h("span"), h("small", null, F.text)),
       S.kpi && h("div.fac", null, h("b", null, "Lời hứa đang treo"), h("b." + (S.stats[S.kpi.k] >= S.kpi.target ? "g" : "b"), null, `${STATS[S.kpi.k].name} ${S.stats[S.kpi.k]}/${S.kpi.target}`), h("small", null, S.kpi.text)),
       h("h3", null, "Ê-kíp"), ...(S.crew.length ? S.crew.map(c => { const [t, k] = loyal(c.loyal), K = PROTEGE_KINDS[c.kind];
