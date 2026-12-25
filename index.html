@@ -520,6 +520,7 @@ const MOVES = {
   yield: { name: "Nhượng bộ một phần", pc: 3, fund: 9, known: true, text: "Mưu đồ lùi hai nấc, chắc chắn. Vị thế và lòng dân giảm." },
   trade: { name: "Ký hiệp định thương mại", pc: 10, fund: 0, rel: 25, text: "Thêm 4 nghìn tỷ mỗi quý." },
   pact:  { name: "Đối tác an ninh", pc: 14, fund: 0, rel: 50, text: "Mọi nước khác chùn tay hơn. Kình địch của họ nổi giận." },
+  hoa:   { name: "Đứng ra hòa giải", pc: 8, fund: 0, text: "Được thì cuộc xung đột của họ lùi một nấc, và vị thế của ta tăng." },
 };
 
 /* Ngân sách mỗi quý: cost nghìn tỷ ở mức 100% */
@@ -4929,6 +4930,38 @@ const EVENTS = [
     { text: "Gấp sổ lại. Để ở nhà cũ cho đúng chỗ của nó.", style: "quyenmuu", chai: 3, fx: { quyen: 1 }, result: "Cửa khóa lại, chìa để dưới chậu cây như ngày trước. Ngồi vào xe đồng chí nhìn đồng hồ, và thấy đang là giờ được gọi." },
   ] },
 
+/* ---------- CÁC NƯỚC VỚI NHAU: {na} và {nb} là hai nước đang nhắc tới (luật ở PHẦN 3N). co: chon (chọn bên), no (bên ta giúp đến đòi), lien (hai nước liên minh) ---------- */
+{ id: "co_chon", ranks: [4], lv: [17, 17], co: "chon", trigger: { moc: 0.9, tiep: true }, tags: ["foreign", "security"],
+  from: { name: "Khuất Hải Đăng", role: "Bộ trưởng Ngoại giao, cầm hai bức điện", face: "nam" },
+  title: "Hai bức điện cùng một giờ",
+  text: "{na} và {nb} đang đối đầu, và tàu buôn của ta đi đúng ở giữa. Hai bức điện đến cách nhau bốn phút. Bức của {na} hỏi ta đứng về phía nào. Bức của {nb} cũng hỏi thế, thêm chữ “một lần nữa”. Cả hai đều viết rằng họ tôn trọng lựa chọn của ta, và cả hai đều đính kèm một danh sách những thứ ta đang mua của họ.",
+  choices: [
+    { text: "Đứng về phía {na}.", style: "quyenmuu", co: { ta: "a" }, fx: { quyen: 4, kte: -3 }, result: "Đại sứ {na} đến cảm ơn trong vòng một giờ. Đại sứ {nb} không đến, chỉ gửi một bó hoa, loại hoa người ta hay gửi lúc chia tay." },
+    { text: "Đứng về phía {nb}.", style: "cohoi", co: { ta: "b" }, fx: { quyen: 4, kte: -3 }, result: "{nb} cho in lá thư của ta lên trang nhất. {na} đọc báo, và hỏi mua lại những số còn thừa." },
+    { text: "Không đứng về phía nào. Nói rõ như thế với cả hai.", style: "thanhliem", exp: { dinhLuc: 1 }, co: { ta: "giua" }, fx: { dan: 3, quyen: -4 }, stand: 1, result: "Cả hai cùng trả lời rằng họ rất hiểu. Tàu của ta bị giữ ở hai cảng, mỗi cảng đúng ba ngày, công bằng tuyệt đối." },
+    { text: "Mời hai bên ngồi lại, ở nước ta.", style: "kytri", exp: { giaoTe: 2 }, co: { ta: "giua" }, pc: -6, roll: { p: 0.5,
+      win: { co: { buoc: -2 }, stand: 6, fx: { quyen: 4 }, result: "Hai phái đoàn cãi nhau mười một tiếng về cái bàn, rồi ký trong hai mươi phút. Ảnh chụp có ba lá cờ. Lá của ta ở giữa, hơi nhỏ hơn một chút." },
+      lose: { co: { buoc: 1 }, stand: -3, fx: { quyen: -4 }, result: "Một bên đến, một bên cử người đến xem bên kia có đến không. Phòng họp đẹp, hoa tươi, và ai cũng khen hoa." } }, result: "Thư mời gửi đi trong đêm, hai bản giống hệt nhau, kể cả lỗi đánh máy." },
+  ] },
+{ id: "co_no", ranks: [4], lv: [17, 17], co: "no", trigger: { moc: 0.8, tiep: true }, tags: ["foreign", "budget"],
+  from: { name: "Khuất Hải Đăng", role: "Bộ trưởng Ngoại giao, đọc chậm hơn mọi khi", face: "nam" },
+  title: "Hóa đơn của tình bạn",
+  text: "{na} chưa quên rằng ta đã đứng cùng họ. Họ viết điều ấy ở đoạn một, rất ấm áp. Đoạn hai xin ta một căn cứ tiếp tế “tạm thời”. Đoạn ba nhắc lại đoạn một. Ông Đăng đọc xong thì tháo kính: “Tôi đã tra. Chữ ‘tạm thời’ này họ từng dùng với hai nước khác. Lần lâu nhất đến nay là sáu mươi mốt năm.”",
+  choices: [
+    { text: "Cho họ, có thời hạn, có người của ta đếm từng chuyến.", style: "kytri", exp: { butLuc: 1 }, co: { ban: 14, thu: -10, xong: true }, stand: -3, fx: { kte: 4, toan: 2, dan: -4 }, result: "Người đếm của ta ngồi ở cổng, đếm được ba tháng thì được mời vào uống cà phê. Cà phê ngon. Con số trong sổ từ đó tròn trịa hẳn." },
+    { text: "Trả bằng thứ khác: gạo, cá, và một lá phiếu.", style: "quyenmuu", exp: { giaoTe: 1 }, co: { ban: 3, xong: true }, fund: -8, fx: { quyen: 2 }, result: "Họ nhận, và ghi vào sổ là “trả một phần”. Không ai cho ta xem tổng số trong sổ ấy là bao nhiêu." },
+    { text: "Từ chối. Đứng cùng một lần không phải là đứng mãi.", style: "thanhliem", exp: { dinhLuc: 1 }, co: { ban: -22, xong: true }, stand: 5, fx: { dan: 5, quyen: -3 }, result: "Bức điện tiếp theo của {na} chỉ có một đoạn. Ở ngoài phố người ta treo cờ, và ông Đăng đặt mua thêm lúa mì của nước khác, phòng xa." },
+  ] },
+{ id: "co_lien", ranks: [4], lv: [17, 17], co: "lien", trigger: { moc: 0.8 }, tags: ["foreign", "politics"],
+  from: { name: "Khuất Hải Đăng", role: "Bộ trưởng Ngoại giao, mang theo một tấm ảnh", face: "nam" },
+  title: "Hai lá cờ trên một cái bàn",
+  text: "{na} và {nb} vừa ký liên minh. Trong ảnh hai người bắt tay, sau lưng là tấm bản đồ, và nước ta nằm đúng chỗ hai cánh tay gặp nhau. Bản hiệp ước có mười bốn điều. Điều mười hai nói về “các nước thứ ba”, không ghi tên. “Khu vực này có ba nước giáp cả hai bên,” ông Đăng nói. “Hai nước kia vừa gọi cho tôi, hỏi có phải nói về ta không.”",
+  choices: [
+    { text: "Xin làm quan sát viên của liên minh.", style: "quyenmuu", exp: { giaoTe: 1 }, co: { ban: 8, thu: 8 }, stand: -4, fx: { kte: 5, dan: -3 }, result: "Ta được một cái ghế ở hàng sau, có tai nghe, không có micro. Ngồi đấy nghe được nhiều điều. Điều mười hai thì họ chỉ bàn trong giờ nghỉ." },
+    { text: "Họp với hai nước kia, lập một nhóm của những nước thứ ba.", style: "kytri", exp: { tamNhin: 1 }, co: { ban: -7, thu: -7 }, nat: { nk: 14, td: 10, vs: 10 }, stand: 6, fund: -4, result: "Nhóm ấy nhỏ, nghèo, và có ba lá phiếu. Điều mười hai được sửa thành “các nước láng giềng thân thiện”. Chữ thêm vào thì không mất tiền, nhưng họ đã phải thêm." },
+    { text: "Tìm cách làm cho hai bên nghi nhau.", style: "cohoi", chai: 4, co: { ruot: true }, pc: -5, fx: { toan: -6, quyen: 3 }, result: "Một bản ghi chép bị bỏ quên trên taxi, đúng chiếc taxi cần bỏ quên. Hai tháng sau hai bên hoãn cuộc tập trận chung, vì lý do thời tiết. Hôm ấy trời rất đẹp." },
+  ] },
+
 /* ---------- SỨC KHỎE ---------- */
 { id: "sk_canh_bao_2", ranks: [4], lv: [17, 17], if: "chuaCaDoi", trigger: { suc: 25 }, tags: ["family"],
   from: { name: "Bác sĩ Trưởng khoa", role: "Ban Bảo vệ sức khỏe cán bộ", face: "nu" },
@@ -6253,6 +6286,7 @@ function applyWorld(s, p) {
   if (!w) return out;
   for (const k in p.nat || {}) for (const id of k === "all" ? Object.keys(NATIONS) : [k]) { const d = warm(s, id, p.nat[k]); if (d) out.push({ id, d }); }
   for (const id in p.plot || {}) if (shovePlot(s, id, p.plot[id]) === "foiled") out.push({ id, foiled: true });
+  if (p.co) out.push(...applyCo(s, p.co));
   if (p.stand) addStand(s, p.stand);
   if (p.pc) w.pc = bounded(w.pc + p.pc, 0, 100);
   if (p.fund) w.fund = Math.round(w.fund + p.fund);
@@ -6267,6 +6301,7 @@ const pressOdds = s => bounded(0.4 + friends(s) * 0.06 + deter(s) + (s.world.sta
 function blocked(s, id, kind) {
   const w = s.world, n = w.nat[id], M = MOVES[kind];
   if (s.ending) return "Nhiệm kỳ đã kết thúc.";
+  if (kind === "hoa") { const X = coXdCua(s, id); if (!X) return "Họ không xung đột với ai."; if (X.ta && X.ta !== "giua") return "Ta đã đứng về một bên."; }
   if (kind === "scout" && (!n.plot || n.plot.known)) return n.plot ? "Đã rõ ý đồ." : "Họ đang yên.";
   if (M.known && !(n.plot && n.plot.known)) return "Chưa biết họ định làm gì.";
   if ((kind === "trade" || kind === "pact") && n[kind]) return "Đã ký.";
@@ -6297,6 +6332,8 @@ function move(s, id, kind) {
   } else if (kind === "yield") {
     const r = shovePlot(s, id, -2); warm(s, id, 8); addStand(s, -4); bump(s, "dan", -3);
     t = r === "foiled" ? `${name} hài lòng với phần đã nhận và khép hồ sơ lại.` : `${name} nhận phần của mình rồi chậm lại. Họ biết ta có thể nhường.`;
+  } else if (kind === "hoa") {
+    t = coHoa(s);
   } else if (kind === "trade") {
     n.trade = true; warm(s, id, 6); if (riv) warm(s, riv, -6); bump(s, "kte", 3);
     t = `Hiệp định với ${name} dày bốn trăm trang. Hàng đi từ quý sau.`;
@@ -6346,7 +6383,7 @@ function endQuarter(s) {
     if (N.minor) continue;
     n.power = bounded(n.power + randInt(-1, 1), 5, 100);
     if (n.plot) {
-      if (Math.random() < bounded(0.5 - n.rel / 200 - deter(s), 0.1, 0.85)) {
+      if (Math.random() < bounded(0.5 - n.rel / 200 - deter(s) + coDay(s, id), 0.1, 0.85)) {
         n.plot.step++;
         const P = plotOf(s, id);
         if (n.plot.step >= PLOT_MAX) {
@@ -6361,6 +6398,7 @@ function endQuarter(s) {
     } else if (n.rest > 0) n.rest--;
     else if (N.plots[n.next]) { n.plot = { i: n.next, step: N.plots[n.next].start, known: false }; }
   }
+  coTurn(s, news);
   w.news = news; w.note = null; w.moves = 2;
 }
 /* Bảng vị thế: ta và năm nước lớn, cao xuống thấp */
@@ -8659,6 +8697,86 @@ const cuaMemo = s => { const l = (s.cua || []).filter(c => ["ghe", "tuoi", "nguo
   return [`Người ta hay hỏi tôi đã được những gì. Tôi giữ thêm một danh sách khác, ngắn hơn: ${c.t}, năm ${c.nam}${d !== c ? `; ${d.t}, năm ${d.nam}` : ""}. Không ai lấy đi cả. Tôi chỉ đi ngang qua, nghĩ là còn quay lại.`]; };
 
 /* =====================================================================
+   PHẦN 3N. CÁC NƯỚC VỚI NHAU: năm nước lớn tự thân, tự ghét, tự liên minh, tự xung đột; ta bị hỏi đứng về phía nào
+   ---------------------------------------------------------------------
+   s.world.co = { qh: { "hn-au": -3..3 }, lm: [{ a, b }], xd: { a, b, buoc: 1..4, ta: null | a | b | giua } | null, nghi, no: { n, thu, due }, su: [{ when, k, t }] }
+   Xung đột đi từng nấc, nấc nào cũng có tin. Bên thắng là bên mạnh hơn, tính cả đồng minh và ta; không bốc thăm.
+   ===================================================================== */
+const CO_NAC = ["", "Khẩu chiến", "Cấm vận", "Tàu chiến ra khơi", "Ngã ngũ"];
+const CO_DAU = { "au-hn": -2, "dl-ml": -1, "hn-ls": 1, "au-dl": 1 };
+const coCap = (a, b) => [a, b].sort().join("-");
+const tenN = k => NATIONS[k].name;
+function coOf(s) {
+  const w = s.world; if (w.co) return w.co; const qh = {};
+  MAJORS.forEach((a, i) => MAJORS.slice(i + 1).forEach(b => { const k = coCap(a, b); qh[k] = CO_DAU[k] || 0; }));
+  return w.co = { qh, lm: [], xd: null, nghi: 1, no: null, su: [] };
+}
+const coBan = (s, k) => coOf(s).lm.filter(l => l.a === k || l.b === k).map(l => l.a === k ? l.b : l.a);
+const coSuc = (s, k, kia) => s.world.nat[k].power + coBan(s, k).filter(x => x !== kia).reduce((t, x) => t + s.world.nat[x].power / 4, 0) + (coOf(s).xd && coOf(s).xd.ta === k ? s.world.stand / 4 : 0);
+function coGhi(s, k, t, c, news) { const C = coOf(s); C.su.push({ when: when(s), k, t }); if (C.su.length > 12) C.su.shift(); if (news) news.push({ t, c: c || "k" }); }
+/* Mưu đồ của một nước nhanh thêm khi đồng minh của họ cũng ghét ta, chậm lại khi đồng minh ấy là bạn ta, hoặc khi họ đang bận xung đột */
+const coDay = (s, id) => { const C = coOf(s); return bounded(coBan(s, id).reduce((t, x) => t + (s.world.nat[x].rel <= -10 ? 0.07 : s.world.nat[x].rel >= 30 ? -0.07 : 0), 0) - (C.xd && [C.xd.a, C.xd.b].includes(id) ? 0.12 : 0), -0.18, 0.14); };
+function coHet(s, news, hoa) {   // xung đột kết thúc
+  const C = coOf(s), X = C.xd, w = s.world; C.xd = null; C.nghi = 3;
+  if (hoa) { C.qh[coCap(X.a, X.b)] = 0; return coGhi(s, "hoa", `${tenN(X.a)} và ${tenN(X.b)} rút tàu về. Cả hai cùng tuyên bố thắng.`, "g", news); }
+  C.xd = X; const pa = coSuc(s, X.a, X.b), pb = coSuc(s, X.b, X.a); C.xd = null;
+  const [thang, thua] = pa >= pb ? [X.a, X.b] : [X.b, X.a];
+  w.nat[thang].power = bounded(w.nat[thang].power + 5, 5, 100); w.nat[thua].power = bounded(w.nat[thua].power - 8, 5, 100); C.qh[coCap(X.a, X.b)] = -1;
+  let duoi = "";
+  if (X.ta === thang) { addStand(s, 7); warm(s, thang, 14); warm(s, thua, -22); duoi = " Ta đứng đúng bên, và ai cũng nhìn thấy."; C.no = { n: thang, thu: thua, due: s.turn + 2 }; }
+  else if (X.ta === thua) { addStand(s, -7); warm(s, thang, -22); warm(s, thua, 14); bump(s, "kte", -4); duoi = " Ta đứng về bên thua. Bên thắng gửi hóa đơn cho cả hai."; }
+  else { bump(s, "kte", -2); duoi = " Ta không đứng về bên nào, và mất hai tháng tiền hàng."; }
+  coGhi(s, "xong", `${tenN(thang)} ép được ${tenN(thua)}.${duoi}`, X.ta === thua ? "b" : X.ta === thang ? "g" : "k", news);
+}
+function coTurn(s, news) {   // cuối mỗi quý
+  const C = coOf(s), X = C.xd, w = s.world;
+  if (X) {
+    if (Math.random() >= 0.55) return;
+    X.buoc++;
+    if (X.buoc >= 4) return coHet(s, news);
+    if (X.buoc === 3) bump(s, "kte", -2);
+    return coGhi(s, "nac", `${tenN(X.a)} và ${tenN(X.b)}: ${low1(CO_NAC[X.buoc])}. ${X.buoc === 2 ? "Hàng của ta đi qua cả hai nước." : "Tàu cá của ta được khuyên ở nhà. Bên yếu hơn đang là " + tenN(coSuc(s, X.a, X.b) >= coSuc(s, X.b, X.a) ? X.b : X.a) + "."}`, X.buoc === 3 ? "b" : "k", news);
+  }
+  if (C.nghi-- > 0) return; C.nghi = randInt(0, 1);
+  const nong = Object.keys(C.qh).filter(k => C.qh[k] <= -2), k = nong.length && Math.random() < 0.55 ? pickOne(nong) : pickOne(Object.keys(C.qh)), [a, b] = k.split("-");
+  const lm = C.lm.find(l => coCap(l.a, l.b) === k), d = Math.random() < 0.5 + (C.qh[k] > 0 ? 0.15 : C.qh[k] < 0 ? -0.2 : 0) ? 1 : -1, cu = C.qh[k];
+  C.qh[k] = bounded(cu + d, -3, 3);
+  if (d < 0 && lm) { C.lm = C.lm.filter(l => l !== lm); return coGhi(s, "vo", `Liên minh ${tenN(a)}, ${tenN(b)} tan. Thông cáo dài hai trang, trang nào cũng có chữ “tạm”.`, "k", news); }
+  if (d < 0 && C.qh[k] <= -3) { C.xd = { a, b, buoc: 1, ta: null }; return coGhi(s, "xd", `${tenN(a)} và ${tenN(b)} bắt đầu khẩu chiến. Mỗi bên có một tấm bản đồ, và hai tấm không khớp.`, "k", news); }
+  if (d > 0 && cu >= 1 && !lm && C.lm.length < 2) { C.lm.push({ a, b }); return coGhi(s, "lm", `${tenN(a)} và ${tenN(b)} ký liên minh. Tiệc có hai lá cờ và một thực đơn.`, "k", news); }
+  coGhi(s, d > 0 ? "am" : "lanh", d > 0 ? pickOne([`${tenN(a)} cho ${tenN(b)} vay một con tàu bảo tàng. Đấy là cách họ nói đã bớt giận.`, `Hai ngoại trưởng ${tenN(a)}, ${tenN(b)} đi câu cá cùng nhau. Không ai câu được gì, và cả hai đều vui.`])
+    : pickOne([`${tenN(a)} trục xuất ba người của ${tenN(b)}. ${tenN(b)} trục xuất lại đúng ba người.`, `${tenN(b)} đổi tên một con phố, đúng con phố có sứ quán ${tenN(a)}.`]), "k", news);
+}
+/* Cảnh nào nhắc tới hai nước nào */
+function coTim(s, e) {
+  if (!s.world) return null; const C = coOf(s), X = C.xd, w = (a, b) => ({ w: { na: tenN(a), nb: tenN(b) }, a, b });
+  if (e.co === "chon") return X && X.buoc >= 2 && !X.ta ? w(X.a, X.b) : null;
+  if (e.co === "no") return C.no && s.turn >= C.no.due ? w(C.no.n, C.no.thu) : null;
+  const l = C.lm.find(l => s.world.nat[l.a].rel < 25 || s.world.nat[l.b].rel < 25); return l ? w(l.a, l.b) : null;
+}
+MV.co = coTim;
+function applyCo(s, p) {
+  const v = s.mv, C = s.world && s.world.co, out = [], am = (id, d) => { const x = warm(s, id, d); if (x) out.push({ id, d: x }); }; if (!p || !C || !v || !v.a) return out;
+  if (p.ta && C.xd) { C.xd.ta = p.ta === "giua" ? "giua" : v[p.ta]; if (p.ta !== "giua") { am(v[p.ta], 14); am(p.ta === "a" ? v.b : v.a, -16); } else { am(v.a, -3); am(v.b, -3); } }
+  if (p.buoc && C.xd) { C.xd.buoc = Math.max(0, C.xd.buoc + p.buoc); if (!C.xd.buoc) coHet(s, null, true); else if (C.xd.buoc > 3) C.xd.buoc = 3; }
+  if (p.ban) am(v.a, p.ban); if (p.thu) am(v.b, p.thu);
+  if (p.ruot) { const k = coCap(v.a, v.b); C.qh[k] = 0; C.lm = C.lm.filter(l => coCap(l.a, l.b) !== k); coGhi(s, "vo", `Liên minh ${v.w.na}, ${v.w.nb} nguội đi mà không ai nói vì sao.`); }
+  if (p.xong) C.no = null;
+  return out;
+}
+/* Nước đi "Đứng ra hòa giải" */
+const coXdCua = (s, id) => { const X = s.world && coOf(s).xd; return X && [X.a, X.b].includes(id) ? X : null; };
+const hoaOdds = s => { const X = coOf(s).xd; return X ? bounded(0.4 + (s.world.nat[X.a].rel + s.world.nat[X.b].rel) / 300 + (s.world.stand - 45) / 200, 0.1, 0.85) : 0; };
+function coHoa(s) {
+  const X = coOf(s).xd, kia = `${tenN(X.a)} và ${tenN(X.b)}`;
+  if (Math.random() >= hoaOdds(s)) { warm(s, X.a, -2); warm(s, X.b, -2); return `${kia} cảm ơn thiện chí của ta, và đề nghị ta ngồi xa ra một chút.`; }
+  X.buoc--; addStand(s, 2); warm(s, X.a, 4); warm(s, X.b, 4);
+  if (X.buoc <= 0) { addStand(s, 4); coHet(s, null, true); return `${kia} cùng ký. Người ta nhớ tên thành phố nơi ký, và thành phố ấy là của ta.`; }
+  return `${kia} lùi một nấc. Bản ghi nhớ dài nửa trang, và nửa trang ấy mất ba đêm.`;
+}
+const coDong = (s, id) => { const C = coOf(s), l = coBan(s, id), X = coXdCua(s, id); return [l.length && `Đồng minh của ${l.map(tenN).join(", ")}.`, X && `Đang xung đột với ${tenN(X.a === id ? X.b : X.a)}: ${low1(CO_NAC[X.buoc])}, nấc ${X.buoc}/4.${X.ta ? X.ta === id ? " Ta đứng về phía họ." : X.ta === "giua" ? " Ta đứng giữa." : " Ta đứng về phía bên kia." : ""}`].filter(Boolean).join(" "); };
+
+/* =====================================================================
    PHẦN 3H. ĐỘ KHÓ, NGƯỜI CŨ, HẬU CHUYỆN, MỞ DẦN BÀN LÀM VIỆC
    ===================================================================== */
 /* ----- Độ khó: mat nhân vào mọi điểm bị trừ, doi cộng vào nhịp ra tay của đối thủ ----- */
@@ -8949,7 +9067,7 @@ if (typeof document !== "undefined") {
         h("b." + c, null, t), h("small", null, NATIONS[k].minor ? "" : !pl ? "Đang yên" : pl.known ? `Mưu đồ ${pl.step}/${PLOT_MAX}` : "Chưa rõ ý đồ"));
     }));
     const pin = h("i"); pin.style.left = (n.rel + 100) / 2 + "%";
-    const kinds = Object.keys(MOVES).filter(k => !N.minor || MOVES[k].minor);
+    const kinds = Object.keys(MOVES).filter(k => (!N.minor || MOVES[k].minor) && (k !== "hoa" || coXdCua(S, pick)));
     const cards = held(S).filter(f => CARDS[f].nat === pick);
     const detail = h("section.nation", null,
       h("h2", null, banner(N.flag), N.name), h("p", null, N.text),
@@ -8957,18 +9075,19 @@ if (typeof document !== "undefined") {
       !N.minor && h("div.plot", null, P ? (n.plot.known
         ? [h("span", null, P.name + "."), h("div.pips", { role: "img", "aria-label": `${n.plot.step} trên ${PLOT_MAX} nấc` }, Array.from({ length: PLOT_MAX }, (_, i) => h("i" + (i < n.plot.step ? ".on" : ""))))]
         : h("span.k", null, "Chưa rõ họ đang tính gì. Dò ý đồ để biết.")) : h("span.k", null, "Hiện không có mưu đồ nào.")),
+      !N.minor && coDong(S, pick) && h("p.k", null, coDong(S, pick)),
       (n.trade || n.pact) && h("p.k", null, [n.trade && "Có hiệp định thương mại.", n.pact && "Là đối tác an ninh."].filter(Boolean).join(" ")),
       w.note && w.note.id === pick && h("p.note", { "aria-live": "polite" }, w.note.t),
       h("p.k.left", null, `${lifelong(S) ? "Năm" : "Quý"} này còn ${w.moves} nước đi.`),
       h("div.moves", null, kinds.map(k => { const M = MOVES[k], why = blocked(S, pick, k);
         return h("button", { disabled: !!why, onclick: () => act(() => move(S, pick, k)) },
           h("b", null, M.name), h("em", null, [M.pc && `${M.pc} vốn`, M.fund && `${M.fund} nghìn tỷ`].filter(Boolean).join(", ")),
-          h("small", null, why || perOf(M.text) + (k === "press" ? ` Khả năng khoảng ${Math.round(pressOdds(S) * 100)}%.` : ""))); }),
+          h("small", null, why || perOf(M.text) + (k === "press" ? ` Khả năng khoảng ${Math.round(pressOdds(S) * 100)}%.` : k === "hoa" ? ` Khả năng khoảng ${Math.round(hoaOdds(S) * 100)}%.` : ""))); }),
         cards.map(cardButtons)));
     const T = table(S);
     const ranks = h("ol.ranks", { "aria-label": "Bảng vị thế" }, T.map(x => { const i = h("i"); i.style.width = x.power + "%";
       return h("li" + (x.id ? "" : ".us"), null, h("span", null, x.name), h("div", null, i), h("b", null, String(x.power))); }));
-    main.replaceChildren(tabs(), h("div.world", null, h("div", null, worldMap(), list), h("div", null, detail, h("h3.rk", null, "Vị thế trên bàn cờ"), ranks)));
+    main.replaceChildren(tabs(), h("div.world", null, h("div", null, worldMap(), list), h("div", null, detail, h("h3.rk", null, "Vị thế trên bàn cờ"), ranks, coOf(S).su.length > 0 && [h("h3.rk", null, "Các nước với nhau"), h("ul.log", null, coOf(S).su.slice(-4).reverse().map(x => h("li", null, h("b.k", null, x.when), h("span", null, x.t))))])));
   }
   function cardButtons(f) {
     const off = !S.world.moves || !!S.ending, go = how => () => act(() => { pick = CARDS[f].nat; playCard(S, f, how); tab = "nuoc"; });
