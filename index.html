@@ -179,7 +179,7 @@ footer li.done{text-decoration:line-through;text-decoration-color:var(--line)}
 .chips span{position:relative;color:var(--mist)} .chips b{display:inline;font:600 15px/1.3 var(--ui);color:var(--white)}
 .chips .dot{position:absolute;top:-7px;left:50%;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:var(--gold-soft);transform:scale(0);transition:transform .15s}
 .chips .dot.s{transform:scale(1)} .chips .dot.l{transform:scale(1.8)}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);margin-bottom:22px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line);margin-bottom:22px}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:9px 6px 8px;color:var(--mist);font-size:16px}
 .tabs button:hover{color:var(--white)}
 .tabs [aria-current=true]{color:var(--gold-soft);border-color:var(--gold);font-weight:600}
@@ -220,6 +220,9 @@ footer.board{position:sticky;bottom:0;z-index:4;background:var(--navy-800);align
 .panel{max-width:860px;width:100%;margin:0 auto}
 .total{display:flex;flex-wrap:wrap;gap:4px 28px;padding:12px 0;margin:12px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .nq{display:block;color:var(--mist);padding-left:12px;border-left:2px solid var(--line);margin-top:3px}
+.linh{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px} .linh button{background:var(--navy-600);border:1px solid var(--line);color:inherit;padding:8px 14px;font:inherit;cursor:pointer} .linh button[aria-pressed=true]{border-color:var(--gold);color:var(--gold-soft)}
+.panel small{display:block;color:var(--mist);font-weight:400} .panel .job p b{display:block} .panel .fac select{width:100%;min-width:0;grid-column:1/-1}
+.panel .acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px} .panel .acts button,.job .acts button{flex:1 1 150px} .panel select{max-width:100%;margin-top:6px}
 .bud{display:grid;grid-template-columns:200px minmax(0,1fr) 56px;gap:2px 20px;align-items:center;padding:7px 0;border-bottom:1px solid var(--navy-600)}
 .bud label{font-weight:600} .bud label small{display:block;font-weight:400;color:var(--mist);font-size:13px} .bud>small{grid-column:2/-1;font-size:14px} .bud>b{text-align:right}
 .bud input{accent-color:var(--gold);width:100%;height:24px} .bud+.k{margin-top:14px}
@@ -3150,7 +3153,7 @@ const EVENTS = [
     back: { fx: { quyen: -5, toan: 2 }, result: "Đồng chí xin rút, đề nghị kiểm toán quỹ trước. Kiểm toán thì ai cũng tán thành, miễn là không ghi ngày." } } },
 
 /* ---------- CẤP 3-4: GIA ĐÌNH ---------- */
-{ id: "con_cai", ranks: [3, 4], lv: [12, 17], if: "conLon",
+{ id: "con_cai", ranks: [3, 4], lv: [12, 17], if: "conLon", weight: 4,
   from: { name: "Tạ Hồng Sơn", role: "Thư ký riêng", face: "nam" },
   title: "Bốn đối thủ rút thầu cùng một sáng",
   text: "Công ty mà con đồng chí nắm bốn phần trăm vừa trúng gói thầu quốc gia. Cháu bảo mình tự làm, và cháu nói thật. Nhưng Sơn tra ra bốn đối thủ rút hồ sơ trong cùng một buổi sáng. “Có người dọn đường cho cháu mà không báo với ai. Chưa ai đến kể công. Em sợ nhất là chỗ ấy.”",
@@ -4374,7 +4377,7 @@ const EVENTS = [
     { text: "Nhận hai phong bì, hứa sẽ xem.", style: "cohoi", exp: { giaoTe: 1 }, fx: { quyen: 3, toan: -5 }, result: "Năm sau họp lớp có bốn mươi người, trong đó chín người không học lớp này. Phong bì để đầy một ghế." },
     { text: "Ngồi cạnh anh lái xe ôm suốt buổi.", style: "thanhliem", exp: { tamNhin: 1 }, fx: { dan: 5, quyen: -1 }, suc: 3, result: "Anh kể chỗ nào ngập, chỗ nào hay bị thổi phạt, thổi bao nhiêu. Đồng chí ghi vào khăn giấy. Anh chở về, nhất định lấy đủ tiền." },
   ] },
-{ id: "nt_bai_van", ranks: [1, 2, 3], lv: [3, 14], if: "conNho", weight: 2, tags: ["family", "casual"],
+{ id: "nt_bai_van", ranks: [1, 2, 3], lv: [3, 14], if: "conNho", weight: 7, tags: ["family", "casual"],
   from: { name: "Cô giáo chủ nhiệm", role: "Lớp bốn, trường của con", face: "nu" },
   title: "Bài văn tả người thân",
   text: "Đề bài: tả một người thân trong gia đình. {con} tả anh lái xe của cơ quan: tay chú to, chú biết gấp ếch, chú hay cho con mượn điện thoại. Đoạn cuối viết: “Nhà em còn một người nữa nhưng em chưa quan sát được.” Cô giáo cho chín điểm, phê là quan sát tinh tế, rồi mời phụ huynh lên trường.",
@@ -5046,6 +5049,26 @@ const EVENTS = [
     { text: "Đến cửa hàng ấy mua một bao gạo, giữa ban ngày.", style: "thanhliem", exp: { dinhLuc: 1 }, bc: 0.6, tang: { buon: 5, chu: 4 }, fx: { dan: 2, quyen: -3, toan: 2 }, result: "Người bán run tay, cân thừa nửa cân. Có ba người đi đường dừng lại nhìn, rồi vào mua theo. Đến chiều cửa kính được thay." },
     { text: "Mở kho muối, kho xăng, niêm yết giá ở mọi ngã tư.", style: "kytri", exp: { butLuc: 1 }, bc: 0.65, fx: { kte: -4, dan: 4 }, result: "Thấy muối còn nhiều thì người ta thôi mua muối. Trong nhà nhiều người từ đó có muối đủ dùng mười năm." },
     { text: "Tổ chức mít tinh.", style: "quyenmuu", bc: 1.15, tang: { buon: -7 }, fx: { quyen: 6, dan: 2, toan: -4 }, result: "Mít tinh rất đông, khẩu hiệu rất đều. Trên đường về có thêm hai cửa hàng vỡ kính. Trong biên bản ghi là do gió." },
+  ] },
+
+/* ---------- CHÍNH SÁCH VÀ NGƯỜI THI HÀNH: {cs} là chính sách, {csbt} là người đứng đầu bộ đang làm (luật ở PHẦN 3T) ---------- */
+{ id: "cs_ket", ranks: [4], lv: [17, 17], cs: "ket", trigger: { moc: 0.8, tiep: true }, tags: ["politics", "personnel"],
+  from: { name: "Tạ Hồng Sơn", role: "Thư ký riêng", face: "nam" },
+  title: "Đã triển khai, chưa thực hiện",
+  text: "“{cs}” được duyệt đã lâu. Có ba văn bản hướng dẫn, một văn bản hướng dẫn cách đọc ba văn bản kia, và chưa có gì khác. {csbt} nói mọi thứ đang đúng tiến độ, và không nói tiến độ nào. Sơn bảo: “Không ai chống cả. Họ chỉ đợi xem đồng chí có quên không.”",
+  choices: [
+    { text: "Xuống tận nơi họp tại chỗ, ai vướng thì nói ngay.", style: "kytri", exp: { dinhLuc: 1 }, cs: { chong: -30, don: 3 }, fx: { quyen: -2 }, suc: -3, result: "Vướng thật có hai chỗ, gỡ trong một buổi. Chỗ vướng thứ ba là người, và người ấy hôm đó xin nghỉ ốm." },
+    { text: "Cho họ phần họ muốn, đổi lấy việc chạy.", style: "quyenmuu", exp: { giaoTe: 1 }, cs: { chong: -40, cat: 12 }, fx: { toan: -4 }, result: "Việc chạy từ thứ Hai. Một phần của nó chạy sang hướng khác, đúng như đã thỏa thuận, và không ghi ở đâu." },
+    { text: "Dừng hẳn. Thà không có còn hơn có trên giấy.", style: "thanhliem", cs: { bo: true }, fx: { toan: 3, quyen: -4 }, result: "Ba văn bản được thu hồi bằng văn bản thứ tư. Những người đang chờ nó thì biết tin sau cùng, qua báo." },
+  ] },
+{ id: "cs_lo", ranks: [4], lv: [17, 17], cs: "lo", trigger: { moc: 1, tiep: true }, tags: ["inspect", "media"],
+  from: { name: "Tạ Hồng Sơn", role: "Thư ký riêng", face: "nam" },
+  title: "Đã hoàn thành, theo báo cáo",
+  text: "“{cs}” từng được báo là xong, có tổng kết, có khen thưởng. Hôm nay một người dân gửi lên mười hai tấm ảnh, chụp mười hai nơi trong báo cáo. Bảy nơi không có gì. {csbt} đã ký bản báo cáo ấy, và đồng chí đã ký bằng khen.",
+  choices: [
+    { text: "Công bố cả mười hai tấm ảnh, kể cả bằng khen có chữ ký mình.", style: "thanhliem", exp: { dinhLuc: 1 }, cs: { noi: true }, tang: { chu: 8, nong: 3 }, fx: { toan: 7, quyen: -7, dan: 2 }, result: "Tuần đầu ai cũng cười. Tuần thứ hai có bốn bộ tự xin sửa lại báo cáo của mình. Không ai cười nữa." },
+    { text: "Cách chức người ký, và làm lại cho xong.", style: "kytri", cs: { thay: true, lam: true }, fx: { kte: -4, toan: 3 }, result: "Người mới nhận bàn giao một cái tủ, trong tủ có báo cáo của người trước nữa. Bảy nơi còn thiếu bắt đầu có người đến đo đất." },
+    { text: "Cảm ơn người dân, và cất ảnh đi.", style: "cohoi", chai: 5, cs: { cat2: true }, tang: { chu: -6 }, fx: { quyen: 3, toan: -6 }, result: "Người ấy được cảm ơn bằng một lá thư rất đẹp. Mười hai tấm ảnh vẫn còn trong máy của người ấy, và người ấy có nhiều bạn." },
   ] },
 
 /* ---------- SỨC KHỎE ---------- */
@@ -6347,6 +6370,7 @@ function startWorld(s) {
     nat[k] = { rel: N.rel, power: N.power || 0, plot: p ? { i: 0, step: p.start, known: !!p.known } : null, rest: 0, trade: false, pact: false };
   }
   s.world = { pc: 24, fund: 30, stand: 42, moves: 2, budget: Object.fromEntries(Object.keys(BUDGET).map(k => [k, 100])), nat, news: [], done: [], note: null, no: 0, siet: false };
+  boVao(s);
 }
 const low1 = t => t[0].toLowerCase() + t.slice(1);
 const bounded = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -6541,7 +6565,7 @@ function apply(s, p, label, who) {
   applyHome(s, p.nha); applyTro(s, p.tro, label); applyTu(s, p.tuo); applyHoa(s, p.hoa);
   if (p.crew) { const c = s.crew.find(c => c.name === s.who); if (c) { c.loyal = bounded(c.loyal + (p.crew.loyal || 0), 0, 100); if (p.crew.out) roiEk(s, c, p.crew.di); } }
   if (p.ve) veEk(s);
-  applyPhe(s, p.phe); applyHd(s, p.hd); applyGd(s, p.gd); felt.push(...applyCanh(s, p.canh)); applyGioi(s, p.gioi); if (p.bc && s.bc && s.bc.dang) { s.bc.dang.ct = p.bc; const r = soCua(s, s.soNay); if (r && s.bc.dang.so) r.vi.unshift(s.bc.dang.so); s.bc.dang.so = s.soNay || s.bc.dang.so; } if (p.xau) addPlace(s, { name: p.xau, state: "xau", so: s.soNay });
+  applyPhe(s, p.phe); applyHd(s, p.hd); applyGd(s, p.gd); felt.push(...applyCanh(s, p.canh)); applyGioi(s, p.gioi); applyCs(s, p.cs); if (p.bc && s.bc && s.bc.dang) { s.bc.dang.ct = p.bc; const r = soCua(s, s.soNay); if (r && s.bc.dang.so) r.vi.unshift(s.bc.dang.so); s.bc.dang.so = s.soNay || s.bc.dang.so; } if (p.xau) addPlace(s, { name: p.xau, state: "xau", so: s.soNay });
   for (const l of [].concat(p.later || [])) {
     if (Math.random() >= (l.chance ?? 1) * (s.crew.some(c => c.kind === "trung") ? 0.85 : 1) || s.queue.some(q => q.id === l.id) || l.id in s.seen) continue;
     s.queue.push({ id: l.id, due: s.turn + randInt(...l.after),
@@ -7766,7 +7790,7 @@ function work(s) {
   rivalTurn(s);
   pheTurn(s);
   if (s.post.level >= 2) tgBan(s); cuaTurn(s); hdTurn(s);
-  chayNhip(s, s => { gioiTurn(s); bcTurn(s); keTurn(s); canhTurn(s); });
+  chayNhip(s, s => { gioiTurn(s); bcTurn(s); keTurn(s); canhTurn(s); csTurn(s); });
   while (s.notes.length > 8) { const i = s.notes.findIndex(n => n.nen); if (i < 0) break; s.notes.splice(i, 1); }   // đầu lượt không quá tám tin: chỉ bớt tin nền, không bao giờ bớt lời báo trước
   giauTurn(s); if (s.post.level >= SPECIAL_MODES.crisis.from) mamTurn(s);
   if (s.notes.length > 9) s.hoan = s.notes.splice(9);   // nhiều tin quá thì phần còn lại đến ở lượt sau, không mất
@@ -7789,7 +7813,8 @@ function equip(s) {
   if (!s.den) s.den = den0(s);
   if (!s.cua) s.cua = [];
   if (!s.so) { s.so = []; s.soId = 0; }
-  if (s.world && s.world.no === undefined) { s.world.no = Math.min(120, Math.max(0, -s.world.fund)); s.world.fund = Math.max(0, s.world.fund); s.world.siet = false; }   // ván lưu cũ: quỹ âm thành nợ, phần quá lớn được xóa
+  if (s.world && s.world.no === undefined) { s.world.no = Math.min(120, Math.max(0, -s.world.fund)); s.world.fund = Math.max(0, s.world.fund); s.world.siet = false; }
+  if (s.world) boVao(s);   // ván lưu cũ: quỹ âm thành nợ, phần quá lớn được xóa
   gioiVao(s); bcVao(s); if (!s.tg) s.tg = { k: "cu", chia: CHIA_KTE, nhip: {}, xet: 0, lean: {}, ban: {} };
   if (!s.hd) s.hd = { rank: 0, nghi: 2, ng: {} };
   return s;
@@ -9179,6 +9204,142 @@ const nhipLuot = s => lifelong(s) ? 2 : s.world && !s.world.moi ? 0.5 : 1;
 function chayNhip(s, f) { s.nhip = (s.nhip || 0) + nhipLuot(s); while (s.nhip >= 1) { s.nhip -= 1; f(s); } }
 
 /* =====================================================================
+   PHẦN 3T. CHÍNH SÁCH VÀ BỘ MÁY THI HÀNH (cấp Quốc gia)
+   ---------------------------------------------------------------------
+   Duyệt không phải là làm. Mỗi chính sách đi qua: lam (đang làm) → xong → về sau. Mức làm được thật (that) do năm thứ quyết định:
+   năng lực người đứng đầu bộ, tiền của bộ, họ có muốn làm không, sức cản, và đồng chí có để ý không.
+   s.world.cs = [{ id, k, b: "trinh"|"lam"|"xong"|"bo", that, lech: báo cáo lệch bao nhiêu, chong: sức cản 0..100, don: còn mấy nhịp được đôn đốc, ket: mấy nhịp giậm chân, at, xem: { t, v }, so, gia: lượt sẽ lộ, sau: nhịp còn lại tới hậu quả xa }]
+   s.world.bo = { kt|as|tt|qp|ng: { ten, moi: còn mấy nhịp bỡ ngỡ } }
+   mat, duoc: giới nào chịu, giới nào được. phu: tác dụng phụ khi xong. sau: hậu quả xa, sau `n` nhịp nửa năm.
+   ===================================================================== */
+const LOI_BO = {
+  viec: { h: 1.15, l: [-3, 4], t: "Muốn việc chạy, và muốn được để yên cho việc chạy." },
+  dep:  { h: 0.95, l: [14, 26], t: "Muốn báo cáo đẹp. Việc đẹp thì càng tốt." },
+  yen:  { h: 0.75, l: [6, 14], t: "Muốn yên. Việc nào chưa làm thì chưa sai." },
+  nguoi: { h: 0.9, l: [4, 12], t: "Muốn người của mình ngồi đúng chỗ, rồi việc tính sau." },
+};
+const BO_NGUOI = {
+  "Thân Đức Lộc": { nl: 78, loi: "viec", t: "Từng làm công trường, tính nhẩm nhanh hơn máy." }, "Quách Minh Triết": { nl: 60, loi: "dep", t: "Bản trình bày nào cũng có nhạc nền." },
+  "Lưu Ngọc Hạnh": { nl: 72, loi: "viec", t: "Đọc hết phụ lục, và hỏi về phụ lục." }, "Tô Hiến Vinh": { nl: 52, loi: "yen", t: "Mười hai năm không có một quyết định nào bị khiếu nại." },
+  "Âu Dương Tín": { nl: 66, loi: "nguoi", t: "Nhớ tên con của mọi vụ trưởng, vì phần lớn là cháu." }, "Mạc Thị Yên": { nl: 74, loi: "dep", t: "Giỏi thật, và rất sợ người khác không biết." },
+  "Hứa Gia Khiêm": { nl: 58, loi: "nguoi", t: "Phòng nào cũng có một người cùng quê." }, "Cao Bá Thuận": { nl: 81, loi: "viec", t: "Khó chịu, đúng giờ, và thường đúng." },
+  "Diệp Thanh Tùng": { nl: 63, loi: "yen", t: "Câu trả lời quen thuộc là để xem đã." }, "Ngụy Khắc Trường": { nl: 69, loi: "dep", t: "Đi thực tế luôn có hai thợ ảnh đi trước." },
+  "Bàng Thu Cúc": { nl: 70, loi: "viec", t: "Mang cơm đi họp để khỏi phải dừng." }, "Vi Quốc Bảo": { nl: 55, loi: "yen", t: "Rất lịch sự với mọi đề xuất." },
+};
+const LINH = { kt: "Kinh tế", xh: "Xã hội", gd: "Giáo dục", yt: "Y tế", hc: "Hành chính", mt: "Môi trường" };
+const CS = {
+  dien: { ten: "Điện không cắt giờ cơm", linh: "kt", bo: "kt", pc: 10, chi: 4, lau: 6, can: 20, duoc: { tho: 8, buon: 6 }, mat: { nong: 4 }, fx: { kte: 8, dan: 2 }, vung: { pho: 3, dong: 2 }, phe: { kt: 2, dp: -1 }, phu: { t: "Tiền điện tăng một phần tám, và đến tay người thuê trọ thì thành một phần ba.", tang: { tho: -3 } }, sau: { n: 8, t: "Nhà máy thứ hai đến vì điện, nhà máy thứ ba đến vì nhà máy thứ hai.", fx: { kte: 5 } } },
+  vay: { ten: "Xưởng nhỏ vay không cần quen", linh: "kt", bo: "kt", pc: 8, chi: 3, lau: 4, can: 25, duoc: { buon: 8, tho: 4 }, mat: {}, fx: { kte: 6 }, vung: { dong: 2, bien: 2 }, phe: { kt: 1, dp: 1, nc: -1 }, phu: { t: "Một phần mười người vay không trả được. Một nửa trong số ấy là không trả.", fund: -8 }, sau: { n: 7, t: "Trong những xưởng ngày ấy vay tiền, có ba xưởng giờ thuê hơn nghìn người. Không ai đoán được là ba xưởng nào.", fx: { kte: 4 }, tang: { tho: 4 } } },
+  khu: { ten: "Khu công nghiệp trên đất lúa", linh: "kt", bo: "kt", pc: 9, chi: 2, lau: 5, can: 40, duoc: { buon: 10, tho: 8 }, mat: { nong: 12 }, fx: { kte: 11, dan: -3 }, vung: { dong: -4, pho: 2 }, phe: { kt: 3, dp: -2 }, phu: { t: "Ba nghìn hộ nhận tiền đền bù cùng một tháng. Cửa hàng xe máy trong vùng hết xe.", tang: { nong: -3 } }, sau: { n: 9, t: "Nước giếng quanh khu công nghiệp đổi màu. Những con số tăng trưởng năm ấy vẫn đúng.", fx: { dan: -7, toan: -3 }, tang: { nong: -7 } } },
+  huu: { ten: "Lương hưu cho người chưa từng có lương", linh: "xh", bo: "as", pc: 9, chi: 6, lau: 4, can: 20, duoc: { nong: 10, tho: 5 }, mat: { buon: 3 }, fx: { dan: 9, kte: -2 }, vung: { nui: 3, dong: 2 }, phe: { dp: 3, kt: -2 }, phu: { t: "Có bốn nghìn người trong danh sách đã mất. Họ vẫn lĩnh đều.", fx: { toan: -3 } }, sau: { n: 8, t: "Người già sống lâu hơn dự tính, nên quỹ hụt. Đó là tin tốt, và phải trả bằng tiền.", fund: -14, fx: { dan: 3 } } },
+  nha: { ten: "Nhà ở cho người làm thuê", linh: "xh", bo: "as", pc: 10, chi: 5, lau: 6, can: 30, duoc: { tho: 12 }, mat: { buon: 5 }, fx: { dan: 7, kte: 2 }, vung: { pho: 4 }, phe: { kt: -1, dp: 1 }, phu: { t: "Một phần tư số căn về tay người đã có nhà. Họ cũng làm thuê, theo giấy tờ.", tang: { chu: -3 } }, sau: { n: 8, t: "Trẻ con sinh ra ở khu nhà ấy giờ đi học đúng tuyến. Lần đầu tiên ở đó người ta hỏi hàng xóm tên gì.", fx: { dan: 5 }, tang: { tho: 5 } } },
+  truong: { ten: "Mỗi xã một trường đủ thầy", linh: "gd", bo: "as", pc: 9, chi: 4, lau: 7, can: 20, duoc: { nong: 8, chu: 4 }, mat: {}, fx: { dan: 6 }, vung: { nui: 4, dong: 1 }, phe: { dp: 2, kt: -1 }, phu: { t: "Thầy giỏi ở phố bị điều đi. Phụ huynh ở phố viết đơn, chữ rất đẹp.", tang: { chu: -3 } }, sau: { n: 12, t: "Lứa học trò đầu tiên của những trường ấy bắt đầu đi làm. Không ai trong số họ biết tên người ký.", fx: { kte: 9, dan: 3 }, tang: { nong: 5 } } },
+  thi: { ten: "Bỏ các kỳ thi lấy thành tích", linh: "gd", bo: "as", pc: 7, chi: 1, lau: 3, can: 45, duoc: { chu: 7 }, mat: { tho: 2 }, fx: { toan: 4, dan: 2 }, vung: {}, phe: { nc: 1, dp: -1 }, phu: { t: "Các trường đổi tên kỳ thi thành “hoạt động trải nghiệm”. Trải nghiệm có chấm điểm.", tang: { chu: -2 } }, sau: { n: 9, t: "Một báo cáo quốc tế xếp học trò ta tụt bảy bậc, vì lần này số liệu là thật.", fx: { quyen: -3, toan: 4 }, tang: { chu: 4 } } },
+  bacsi: { ten: "Bác sĩ về xã, ở lại ba năm", linh: "yt", bo: "as", pc: 9, chi: 4, lau: 5, can: 30, duoc: { nong: 9 }, mat: { chu: 5 }, fx: { dan: 8 }, vung: { nui: 4, bien: 2 }, phe: { dp: 2 }, phu: { t: "Bệnh viện lớn thiếu người. Hàng chờ khám dài thêm một dãy ghế.", tang: { tho: -3 } }, sau: { n: 7, t: "Hết ba năm, một nửa về phố. Nửa kia lấy chồng, lấy vợ ở xã, và vùng ấy từ đó có bác sĩ.", fx: { dan: 5 }, tang: { nong: 4 } } },
+  the: { ten: "Một thẻ khám cho mọi người", linh: "yt", bo: "as", pc: 11, chi: 6, lau: 6, can: 25, duoc: { tho: 7, nong: 7 }, mat: { buon: 4 }, fx: { dan: 9, kte: -2 }, vung: { nui: 2, dong: 2, bien: 2 }, phe: { dp: 2, kt: -2 }, phu: { t: "Có người khám mười một lần một tháng, để có người hỏi chuyện.", fund: -5 }, sau: { n: 9, t: "Bệnh được chữa sớm hơn, quỹ bệnh viện nhẹ đi. Con số này nằm ở trang 90, không ai đọc.", fund: 12, fx: { dan: 4 } } },
+  trang: { ten: "Mọi đơn từ chỉ một trang", linh: "hc", bo: "tt", pc: 8, chi: 1, lau: 4, can: 50, duoc: { buon: 7, tho: 3 }, mat: {}, fx: { kte: 5, toan: 3, quyen: -3 }, vung: { pho: 2 }, phe: { kt: 2, nc: -2 }, phu: { t: "Đơn còn một trang. Phụ lục đính kèm thì chưa ai quy định.", tang: { buon: -2 } }, sau: { n: 7, t: "Mẫu đơn một trang vẫn còn, đã dài thành ba. Trước đây là mười bốn.", fx: { kte: 3 } } },
+  nhap: { ten: "Nhập ba trăm phòng thành một trăm", linh: "hc", bo: "tt", pc: 11, chi: 1, lau: 5, can: 60, duoc: { buon: 3, nong: 3 }, mat: { chu: 8 }, fx: { kte: 5, toan: 4, quyen: -5 }, vung: {}, phe: { kt: 2, dp: -3 }, phu: { t: "Người giỏi nghỉ trước, vì họ có chỗ để đi.", tang: { chu: -3 } }, sau: { n: 8, t: "Còn một trăm phòng, và hai trăm “tổ công tác”. Dù sao cũng bớt được một trăm cái biển.", fx: { kte: 3, toan: -1 } } },
+  khai: { ten: "Kê khai tài sản có người đọc", linh: "hc", bo: "tt", pc: 11, chi: 2, lau: 5, can: 65, duoc: { chu: 9, nong: 3 }, mat: { buon: 4 }, fx: { toan: 9, dan: 3, quyen: -6 }, vung: {}, phe: { nc: 3, kt: -3, dp: -1 }, phu: { t: "Mẹ vợ, em vợ, cháu vợ của nhiều người bỗng giàu lên trong cùng một quý.", tang: { chu: -2 } }, sau: { n: 9, t: "Một người từ chối nhận chức vì không muốn kê khai. Đấy là lần đầu tiên tờ khai ấy có tác dụng.", fx: { toan: 6 }, tang: { chu: 4 } } },
+  rung: { ten: "Đóng cửa rừng đầu nguồn", linh: "mt", bo: "kt", pc: 8, chi: 2, lau: 5, can: 40, duoc: { chu: 4, nong: 2 }, mat: { buon: 6 }, fx: { dan: 3, kte: -3 }, vung: { nui: -3, dong: 2 }, phe: { kt: -2, dp: -1, nc: 1 }, phu: { t: "Người sống nhờ rừng xuống phố làm thuê. Trong báo cáo ghi là chuyển đổi nghề.", tang: { nong: -3 } }, sau: { n: 9, t: "Trận mưa năm nay bằng trận mưa năm ấy, mà nước lên chậm hơn hai ngày. Hai ngày là đủ để dắt trâu.", fx: { dan: 6 }, ap: { lut: -45 }, tang: { nong: 5 } } },
+  song: { ten: "Nước sông uống được", linh: "mt", bo: "kt", pc: 10, chi: 4, lau: 7, can: 45, duoc: { nong: 6, tho: 4 }, mat: { buon: 9 }, fx: { dan: 7, kte: -4 }, vung: { dong: 3, bien: 2 }, phe: { kt: -3, dp: 2 }, phu: { t: "Bốn nhà máy dời sang nước bên cạnh, ở thượng nguồn.", fx: { kte: -2 } }, sau: { n: 10, t: "Có người câu được cá ở đoạn sông chảy qua thành phố. Ảnh con cá lên trang nhất.", fx: { dan: 7, kte: 2 }, tang: { nong: 4, tho: 3 } } },
+};
+const CS_MAX = 3;
+const boMoi = s => { const co = new Set(Object.values(s.world.bo || {}).map(b => b.ten)); return Object.keys(BO_NGUOI).filter(n => !co.has(n) && !(s.world.cuu || []).includes(n)); };
+function boVao(s) {   // dựng nội các lần đầu, cho cả ván lưu cũ
+  const w = s.world; if (!w || w.bo) return; w.cs = []; w.csId = 0; w.cuu = []; w.bo = {}; for (const k in BUDGET) w.bo[k] = { ten: pickOne(boMoi(s)), moi: 0 };
+}
+const boCua = (s, k) => Object.assign({ ten: s.world.bo[k].ten }, BO_NGUOI[s.world.bo[k].ten]);
+const boY = (s, k) => (s.people[s.world.bo[k].ten] || { v: 0 }).v;
+const csDang = s => (s.world.cs || []).filter(c => c.b === "lam" || c.b === "trinh");
+/* Tốc độ một nhịp, và vì sao: dùng chung cho luật và cho lời giải thích */
+function csToc(s, c) {
+  const D = CS[c.k], B = boCua(s, D.bo), w = s.world, m = { nl: (B.nl - (w.bo[D.bo].moi > 0 ? 14 : 0)) / 65, tien: bounded(w.budget[D.bo] / 100, 0.5, 1.2), loi: LOI_BO[B.loi].h, y: 1 + boY(s, D.bo) / 12 + thucLech(s) * 1.5, can: 1 - c.chong / 150, don: c.don > 0 ? 1.35 : 1 };
+  return Object.assign(m, { tong: 100 / D.lau * m.nl * m.tien * m.loi * m.y * m.can * m.don });
+}
+function csVi(s, c) {   // điều gì đang kéo, điều gì đang đẩy, nói bằng chữ
+  const m = csToc(s, c), D = CS[c.k], B = boCua(s, D.bo), l = [];
+  if (m.can < 0.72) l.push(`bên dưới đang cản`); if (m.tien < 0.95) l.push(`${low1(BUDGET[D.bo].name)} thiếu tiền`); if (m.nl < 0.9) l.push(s.world.bo[D.bo].moi > 0 ? `${B.ten} mới nhận việc` : `việc quá sức ${B.ten}`); if (m.y < 0.9) l.push(`${B.ten} không muốn làm cho đồng chí`); if (m.loi < 0.8) l.push(`${B.ten} thích yên`);
+  if (!l.length) { if (m.don > 1) l.push("đang được đôn đốc"); if (m.nl > 1.1) l.push(`${B.ten} làm được việc`); if (m.tien > 1.05) l.push("đủ tiền"); }
+  return l.join(", ") || "đang chạy bình thường";
+}
+const csBao = c => Math.round(bounded(c.that + c.lech, 0, 100));
+const csWhy = (s, k) => { const w = s.world; return s.ending ? "Nhiệm kỳ đã kết thúc." : w.cs.some(c => c.k === k && c.b !== "bo") ? "Đã có." : csDang(s).length >= CS_MAX ? `Bộ máy chỉ kham nổi ${CS_MAX} chính sách lớn một lúc.` : !w.moves ? "Hết nước đi." : w.pc < CS[k].pc ? "Thiếu vốn chính trị." : ""; };
+function csTrinh(s, k) {
+  if (csWhy(s, k)) return; const w = s.world, D = CS[k], L = LOI_BO[boCua(s, D.bo).loi].l; w.moves--; w.pc -= D.pc;
+  w.cs.push({ id: ++w.csId, k, b: "lam", that: 0, lech: randInt(...L), chong: D.can, don: 0, ket: 0, at: s.turn, xem: null, so: ghiSo(s, "qd", D.ten, "được duyệt") });
+}
+const csLam = (s, c, pc) => !s.world.moves ? "Hết nước đi." : s.world.pc < pc ? "Thiếu vốn chính trị." : c.b !== "lam" ? "Không còn đang làm." : "";
+function csDon(s, c) { if (csLam(s, c, 3)) return; const w = s.world; w.moves--; w.pc -= 3; c.don = 3; c.chong = Math.max(0, c.chong - 12); c.ket = 0; if (BO_NGUOI[boCua(s, CS[c.k].bo).ten].loi === "yen") remember(s, boCua(s, CS[c.k].bo).ten, -0.4, "bị gọi điện mỗi sáng"); }
+function csXem(s, c) {   // cử người đi xem tận nơi: biết mức thật vào đúng hôm ấy
+  if (csLam(s, c, 2) && c.b !== "xong") return; const w = s.world; if (!w.moves || w.pc < 2) return; w.moves--; w.pc -= 2; c.xem = { t: s.turn, v: Math.round(c.that) };
+  if (c.lech >= 10) { c.lech = Math.round(c.lech * 0.4); remember(s, boCua(s, CS[c.k].bo).ten, -0.5, "bị kiểm tra sau lưng"); }
+  if (c.gia) csLo(s, c);
+}
+function csBo(s, c) { if (c.b !== "lam") return; c.b = "bo"; const so = ghiSo(s, "cs", CS[c.k].ten, "bị dừng giữa chừng", c.so); if (c.that >= 20) addPlace(s, { name: CS[c.k].ten, state: "do", big: true, so }); tangDoi(s, Object.fromEntries(Object.keys(CS[c.k].duoc).map(k => [k, -3]))); }
+function boThay(s, k, ten) {
+  const w = s.world; if (!w.moves || w.pc < 8 || !BO_NGUOI[ten] || !boMoi(s).includes(ten)) return; w.moves--; w.pc -= 8; boDoi(s, k, ten);
+}
+function boDoi(s, k, ten) { const w = s.world, cu = w.bo[k].ten; remember(s, cu, -2, "bị cho thôi giữa nhiệm kỳ"); w.cuu.push(cu); w.bo[k] = { ten, moi: 2 }; for (const c of csDang(s)) if (CS[c.k].bo === k) { c.lech = randInt(...LOI_BO[BO_NGUOI[ten].loi].l); } ghiSo(s, "cs", BUDGET[k].name, `${ten} thay ${cu}`); }
+/* Báo xong mà chưa xong: lộ ra sau nhiều năm */
+function csLo(s, c) {
+  const D = CS[c.k]; c.gia = 0; c.lo = s.turn; const so = c.so = ghiSo(s, "giau", D.ten, `chỉ làm được ${Math.round(c.that)} phần trăm, dù từng báo là xong`, c.so), p = s.places.find(p => p.name === D.ten); if (p) { p.state = "xau"; p.so = so; }
+  nudge(s, { toan: -4, dan: -3 }); s.den.lo = 6; s.den.soLo = so; s.notes.push({ c: "b", t: `“${D.ten}” từng được báo là xong. Có người đến tận nơi xem, và chỉ thấy ${c.that < 45 ? "tấm biển" : "một nửa"}.` });
+}
+function csXong(s, c) {
+  const D = CS[c.k], h = bounded(c.that / 100, 0.2, 1), p = Object.fromEntries(Object.entries(D.fx).map(([k, v]) => [k, Math.round(v * (v > 0 ? h : 1))])); c.b = "xong"; c.xong = s.turn; c.sau = D.sau.n;
+  if (c.that < 78) c.gia = s.turn + randInt(3, 12);
+  c.so = ghiSo(s, "cs", D.ten, c.gia ? "được báo là xong" : "đã xong", c.so, p); nudge(s, p); tangDoi(s, Object.fromEntries(Object.entries(D.duoc).map(([k, v]) => [k, v * h]))); for (const k in D.duoc) gioiNho(s, k, D.duoc[k] * h, "cs", D.ten);
+  addPlace(s, { name: D.ten, state: "tot", big: true, so: c.so });
+  s.notes.push({ c: "g", t: `“${D.ten}” đã xong, theo báo cáo của ${boCua(s, D.bo).ten}.` });
+  c.phu = 1;
+}
+const csGoi = (s, p, so, ten, x) => { nudge(s, p.fx); tangDoi(s, p.tang); if (p.fund) quyNo(s, p.fund); if (p.ap) for (const k in p.ap) s.bc.ap[k] = Math.max(0, s.bc.ap[k] + p.ap[k]); s.notes.push({ c: "k", t: p.t }); return ghiSo(s, "cs", ten, x, so, p.fx); };
+function csTurn(s) {   // mỗi nhịp nửa năm
+  const w = s.world; if (!w) return; boVao(s); for (const k in w.bo) if (w.bo[k].moi > 0) w.bo[k].moi--;
+  for (const c of w.cs) {
+    const D = CS[c.k], T = s.den.tang;
+    if (c.b === "lam") {
+      const m = csToc(s, c); c.that = Math.min(100, c.that + m.tong); if (c.don > 0) c.don--;
+      const dau = Object.keys(D.mat).reduce((t, k) => t + (T[k] < 40 ? 7 : T[k] > 62 ? -4 : 1), Object.keys(D.duoc).some(k => T[k] > 55) ? -3 : 0); c.chong = bounded(c.chong + dau, 0, 90);
+      if (c.that < 60) { const n = Object.fromEntries(Object.entries(D.mat).map(([k, v]) => [k, -v * 1.6 / D.lau])); tangDoi(s, n); }   // người thiệt thì thiệt ngay, người được thì phải đợi
+      if (!c.nhoMat && c.that >= 30) { c.nhoMat = true; for (const k in D.mat) gioiNho(s, k, -D.mat[k], "cs", D.ten); }
+      quyNo(s, -D.chi);
+      if (m.tong < 100 / D.lau * 0.5) c.ket++; else c.ket = Math.max(0, c.ket - 1);
+      if (c.that >= 100 || csBao(c) >= 100 && c.that >= 40) csXong(s, c);
+      else if (c.ket >= 7) { c.b = "bo"; const so = ghiSo(s, "cs", D.ten, "chết dần vì không ai làm", c.so); addPlace(s, { name: D.ten, state: "xau", big: true, so }); nudge(s, { quyen: -4 }); s.notes.push({ c: "b", t: `“${D.ten}” không bị ai bác bỏ. Nó chỉ không còn được nhắc đến nữa.` }); }
+    } else if (c.b === "xong") {
+      if (c.phu && s.turn > c.xong) { c.phu = 0; csGoi(s, D.phu, c.so, D.ten, "tác dụng phụ"); }
+      if (c.sau > 0 && --c.sau === 0 && c.that >= 55) { c.gat = true; csGoi(s, D.sau, c.so, D.ten, "nhiều năm sau"); }
+      if (c.gia && s.turn >= c.gia) csLo(s, c);
+    }
+  }
+  boTurn(s);
+}
+/* Người đứng đầu các bộ tự làm việc của họ; việc gì cũng do lợi ích của chính người ấy mà ra */
+function boTurn(s) {
+  const w = s.world; if (w.boNghi-- > 0) return; w.boNghi = randInt(2, 3);
+  const di = Object.keys(w.bo).find(k => boY(s, k) <= -2.5);
+  if (di) { const cu = w.bo[di].ten, ten = pickOne(boMoi(s)); if (!ten) return; w.cuu.push(cu); w.bo[di] = { ten, moi: 2 }; ghiSo(s, "cs", BUDGET[di].name, `${cu} xin thôi, ${ten} lên thay`); nudge(s, { quyen: -3 }); return void s.notes.push({ c: "b", t: `${cu} nộp đơn xin thôi, lý do sức khỏe, và khỏe hẳn ngay chiều hôm ấy. ${ten} lên thay.` }); }
+  const k = pickOne(Object.keys(w.bo)), B = boCua(s, k), viec = csDang(s).filter(c => c.b === "lam" && CS[c.k].bo === k)[0];
+  if (B.loi === "nguoi") { nudge(s, { toan: -2 }); if (viec) viec.chong = Math.min(90, viec.chong + 6); ghiSo(s, "cs", B.ten, "đưa người nhà vào bộ", null, { toan: -2 }); return tinNen(s, `${B.ten} vừa bổ nhiệm bốn vụ phó. Bốn người ấy hay về quê cùng một chuyến xe.`); }
+  if (B.loi === "viec" && viec) { viec.that = Math.min(100, viec.that + 5); viec.chong = Math.max(0, viec.chong - 5); return tinNen(s, `${B.ten} ở lại bộ ba đêm liền vì “${CS[viec.k].ten}”. Người gác cổng kể lại, không phải người của bộ.`); }
+  if (B.loi === "yen" && viec) { viec.chong = Math.min(90, viec.chong + 8); return tinNen(s, `${B.ten} xin thêm ý kiến của sáu bộ khác về “${CS[viec.k].ten}”. Có bộ không liên quan gì.`); }
+  if (B.loi === "dep" && viec) { viec.lech = Math.min(35, viec.lech + 5); return tinNen(s, `${B.ten} mở một buổi triển lãm ảnh về “${CS[viec.k].ten}”. Ảnh rất rõ. Nơi chụp thì không ghi.`); }
+}
+MV.cs = (s, e) => {
+  const w = s.world; if (!w || !w.cs) return null; const c = e.cs === "ket" ? w.cs.find(c => c.b === "lam" && c.ket >= 3) : w.cs.find(c => c.lo && s.turn - c.lo <= 4 && !c.daLo && c.so);
+  return c ? { w: { cs: CS[c.k].ten, csbt: boCua(s, CS[c.k].bo).ten }, id: c.id, so: c.so } : null;
+};
+function applyCs(s, p) {
+  const w = s.world, c = p && w && s.mv && w.cs && w.cs.find(c => c.id === s.mv.id); if (!c) return; const k = CS[c.k].bo;
+  c.daLo = true; c.ket = 0; if (p.chong) c.chong = Math.max(0, c.chong + p.chong); if (p.don) c.don = p.don; if (p.cat) c.lech += p.cat; if (p.bo) csBo(s, c);
+  if (p.thay) { const n = boMoi(s).sort((a, b) => BO_NGUOI[b].nl - BO_NGUOI[a].nl)[0]; if (n) boDoi(s, k, n); }
+  if (p.lam) { c.b = "lam"; c.gia = 0; c.lech = 0; c.sau = 0; s.places = s.places.filter(x => x.name !== CS[c.k].ten); }
+  if (p.noi) for (const x of w.cs) x.lech = Math.round(x.lech * 0.3);
+  if (p.cat2) s.den.mam[3] = Math.max(s.den.mam[3], 2);
+}
+
+/* =====================================================================
    PHẦN 3H. ĐỘ KHÓ, NGƯỜI CŨ, HẬU CHUYỆN, MỞ DẦN BÀN LÀM VIỆC
    ===================================================================== */
 /* ----- Độ khó: mat nhân vào mọi điểm bị trừ, doi cộng vào nhịp ra tay của đối thủ ----- */
@@ -9422,7 +9583,7 @@ if (typeof document !== "undefined") {
   }
   const onBoard = () => S.world && (S.phase === "event" || S.phase === "result");
   function tabs() {
-    const w = S.world, cards = held(S).length, T = [["hs", "Hồ sơ", S.phase === "event" ? "1" : ""], ["nuoc", "Các nước", w.moves ? `còn ${w.moves}` : ""], ["ns", "Ngân sách", ""], ["bai", "Con bài", cards || ""]];
+    const w = S.world, cards = held(S).length, T = [["hs", "Hồ sơ", S.phase === "event" ? "1" : ""], ["nuoc", "Các nước", w.moves ? `còn ${w.moves}` : ""], ["dn", "Đất nước", csDang(S).length || ""], ["ns", "Ngân sách", ""], ["bai", "Con bài", cards || ""]];
     return h("nav.tabs", { "aria-label": "Bàn điều hành" }, T.map(([k, t, n]) =>
       h("button", { "aria-current": String(tab === k), onclick: () => { tab = k; render(); } }, t, n && h("small", null, String(n)))));
   }
@@ -9514,6 +9675,28 @@ if (typeof document !== "undefined") {
       return h("div.card", null, h("b", null, C.name), h("p", null, C.text),
         h("p.k", null, [on && `Đặt lên bàn trước cuộc biểu quyết có ${C.on}.`, C.nat && `Đánh được vào ${NATIONS[C.nat].name}${S.world ? "" : " khi lên cấp Quốc gia"}.`, wait && "Mở thêm lựa chọn khi đúng hồ sơ quay lại.", !on && !C.nat && !wait && "Hết chỗ dùng: chuyện ấy đã khép lại, hoặc người ấy không còn ngồi bàn này.", on && C.keep && "Dùng rồi vẫn còn."].filter(Boolean).join(" ")),
         full && C.nat && S.world && cardButtons(f)); }));
+  }
+  let moCs = null;   // lĩnh vực đang mở trong danh mục chính sách
+  function csNhom(m) { return Object.keys(m || {}).filter(k => m[k] > 0).map(k => low1(TANG[k].name)).join(", "); }
+  function csRow(c) {
+    const D = CS[c.k], B = boCua(S, D.bo), lam = c.b === "lam", nut = (t, why, f, sub) => h("button", { disabled: !!why || !!S.ending, onclick: () => act(f) }, t, h("small", null, why || sub));
+    return h("div.job", null, h("p", null, h("b", null, D.ten), h("small", null, lam ? `${B.ten} báo đã làm được ${csBao(c)}%.${c.xem ? ` Người đồng chí cử đi thấy ${c.xem.v}%, cách đây ${S.turn - c.xem.t || "chưa đầy một"} lượt.` : " Chưa ai đi xem."} ${cap1(csVi(S, c))}.` : c.b === "xong" ? c.lo ? "Từng báo là xong. Hóa ra chưa." : "Đã xong, theo báo cáo." : "Đã dừng.")),
+      lam && h("div.acts", null, nut("Đôn đốc", csLam(S, c, 3), () => csDon(S, c), "3 vốn. Nhanh hơn ba nhịp"), nut("Cử người đi xem", csLam(S, c, 2), () => csXem(S, c), "2 vốn. Biết mức thật"), nut("Dừng lại", "", () => csBo(S, c), "Người đang chờ sẽ thất vọng")));
+  }
+  function renderDat() {
+    const w = S.world, L = w.cs || [], dang = L.filter(c => c.b === "lam" || c.b === "trinh"), xong = L.filter(c => c.b === "xong" || c.b === "bo").slice(-5).reverse();
+    const muc = h("div.linh", null, Object.keys(LINH).map(k => h("button", { "aria-pressed": String(moCs === k), onclick: () => { moCs = moCs === k ? null : k; render(); } }, LINH[k])));
+    const ds = moCs && Object.keys(CS).filter(k => CS[k].linh === moCs).map(k => { const D = CS[k], why = csWhy(S, k);
+      return h("div.job", null, h("p", null, h("b", null, D.ten), h("small", null, `Được: ${csNhom(D.duoc) || "không rõ"}. Chịu: ${csNhom(D.mat) || "người trong bộ máy"}. Khoảng ${D.lau} nhịp nửa năm nếu suôn sẻ, mỗi nhịp ${D.chi} nghìn tỷ, do ${BUDGET[D.bo].name} làm. ${D.can >= 50 ? "Bộ máy sẽ cản mạnh." : D.can >= 30 ? "Sẽ có người cản." : "Ít người cản."}`)),
+        h("div.acts", null, h("button", { disabled: !!why, onclick: () => act(() => csTrinh(S, k)) }, "Duyệt", h("small", null, why || `${D.pc} vốn, 1 nước đi`)))); });
+    const bo = Object.keys(BUDGET).map(k => { const B = boCua(S, k), v = boY(S, k), [t, c] = v >= 1 ? ["Quý đồng chí", "g"] : v <= -1 ? ["Không ưa đồng chí", "b"] : ["Giữ lễ", "k"], sel = h("select", { "aria-label": `Thay người đứng đầu ${BUDGET[k].name}` }, h("option", { value: "" }, "Thay bằng"), boMoi(S).slice(0, 4).map(n => h("option", { value: n }, `${n}. ${BO_NGUOI[n].t}`)));
+      sel.disabled = !w.moves || w.pc < 8 || !!S.ending; sel.onchange = () => sel.value && act(() => boThay(S, k, sel.value));
+      return h("div.fac", null, h("b", null, `${B.ten}, ${BUDGET[k].name}`), h("b." + c, null, t), h("small", null, `${B.t} ${LOI_BO[B.loi].t}${w.bo[k].moi > 0 ? " Mới nhận việc, còn bỡ ngỡ." : ""}`), sel); });
+    main.replaceChildren(tabs(), h("section.panel", null, h("h2", null, "Đất nước"), h("p.k", null, "Duyệt không phải là làm. Người làm có tính của họ, và báo cáo là của họ viết."),
+      h("h3.rk", null, `Đang làm: ${dang.length}/${CS_MAX}`), dang.length ? dang.map(csRow) : h("p.k", null, "Chưa có chính sách lớn nào."),
+      h("h3.rk", null, "Có thể duyệt"), muc, ds || h("p.k", null, "Chọn một lĩnh vực."),
+      h("h3.rk", null, "Người đứng đầu các bộ"), h("p.k", null, "Thay một người tốn 8 vốn và 1 nước đi. Người mới cần một năm để quen việc, người cũ thì nhớ lâu."), bo,
+      xong.length ? [h("h3.rk", null, "Đã qua"), xong.map(csRow)] : null));
   }
   function renderBudget() {
     const w = S.world, F = forecast(S);
@@ -10499,7 +10682,7 @@ if (typeof document !== "undefined") {
     ambience(airOf());
     if (!S) { document.body.classList.remove("crisis"); return renderIntro(); }
     renderTop(diff);
-    if (onBoard() && tab !== "hs") return ({ nuoc: renderNations, ns: renderBudget, bai: renderCards })[tab]();
+    if (onBoard() && tab !== "hs") return ({ nuoc: renderNations, dn: renderDat, ns: renderBudget, bai: renderCards })[tab]();
     ({ event: renderDesk, result: renderDesk, promo: renderPromo, review: renderReview, notice: renderNotice, over: renderOver, ket: renderKet, summary: renderSummary, focus: renderFocus, recruit: renderRecruit, ballot: renderBallot, hearing: renderHearing, crisis: renderCrisis })[S.phase]();
     if (S.phase !== "result") scrollTo(0, 0);
     else if (innerWidth <= 900) main.querySelector(".side").scrollIntoView({ block: "center" });

@@ -9,7 +9,7 @@ function mo(file) {
   const src = fs.readFileSync(file, "utf8").match(/<script>([\s\S]*)<\/script>/)[1];
   let S0 = 1; const goc = Math.random;
   Math.random = () => { S0 = S0 + 0x6D2B79F5 | 0; let t = Math.imul(S0 ^ S0 >>> 15, 1 | S0); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const G = new Function(src + ";return {" + "EVENTS byId newGame choose visibleChoices holdVote options decide ballotNeeded openBallot ballotCount ballotClose hearAnswers answer crisisActs fight hire setFocus advance TERM_FOCUS_OPTIONS titleOf mood FAC_OF fits seat BENCH evening mvOf canhVao gioiVao bcVao EVENINGS FACTIONS spoken deepen memoir ketOf ketText keNhiem canDo danhGia appoint CAREER_LADDER gates startWorld endQuarter TG BC GIOI HD openEvent equip songChu gioiGhi canhGhi hdGhi thucText ageOf doSide canStand RANKS PRIVATE scale seats BRANCHES lifelong lobby CAUSES canCause openCause pushCause causeWhy".split(" ").map(n => `${n}: typeof ${n} === "undefined" ? undefined : ${n}`).join(",") + "}")();
+  const G = new Function(src + ";return {" + "EVENTS byId newGame choose visibleChoices holdVote options decide ballotNeeded openBallot ballotCount ballotClose hearAnswers answer crisisActs fight hire setFocus advance TERM_FOCUS_OPTIONS titleOf mood FAC_OF fits seat BENCH evening mvOf canhVao gioiVao bcVao EVENINGS FACTIONS spoken deepen memoir ketOf ketText keNhiem canDo danhGia appoint CAREER_LADDER gates startWorld endQuarter TG BC GIOI HD openEvent equip songChu gioiGhi canhGhi hdGhi thucText ageOf doSide canStand RANKS PRIVATE scale seats BRANCHES lifelong CS csTrinh csDon csXem csBo csToc csVi boThay boMoi boCua lobby CAUSES canCause openCause pushCause causeWhy".split(" ").map(n => `${n}: typeof ${n} === "undefined" ? undefined : ${n}`).join(",") + "}")();
   return { G, gieo: n => { S0 = Math.imul(n, 7919) + 13 | 0; }, dau: () => S0, dat: v => { S0 = v; }, goc };
 }
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -28,6 +28,7 @@ function buoc(G, s, loi) {
   if (s.phase === "event") {
     if (loi !== "luonolai" && s.time > 0) { const E = Object.keys(G.EVENINGS).filter(x => G.EVENINGS[x].ok(s)); if (E.length && (loi === "chinha" || s.nha.am < 55 && Math.random() < 0.5)) G.evening(s, pick(E)); while (loi !== "toithieu" && s.time > 0 && s.side[0]) G.doSide(s, s.side[0].id); }
     if (loi !== "luonolai" && loi !== "toithieu") { if (!s.cause && G.canCause(s) && Math.random() < 0.3) G.openCause(s, pick(Object.keys(G.CAUSES))); if (s.cause && !G.causeWhy(s) && Math.random() < 0.8) G.pushCause(s); if (s.vote) for (let i = 0; i < s.vote.members.length; i++) if (Math.random() < 0.5) G.lobby(s, i, pick(["probe", "talk", "deal"])); }
+    if (s.world && G.CS && !["luonolai", "toithieu"].includes(loi)) quocGiaDi(G, s);
     if (G.byId[s.event].vote) return G.holdVote(s, true); return G.choose(s, chon(G, s, loi));
   }
   if (s.phase === "review") { const o = G.options(s).filter(o => !o.why), u = o.filter(x => ["up", "leap"].includes(x.act)), n = o.filter(x => ["side", "coso"].includes(x.act)), c = loi === "luonolai" ? { act: "stay" } : u.length ? pick(u) : n.length && Math.random() < 0.15 ? pick(n) : { act: "stay" }; return c.act !== "stay" && G.ballotNeeded(s, c) ? G.openBallot(s, c) : G.decide(s, c); }
@@ -37,6 +38,12 @@ function buoc(G, s, loi) {
   if (s.phase === "focus") { G.setFocus(s, pick(Object.keys(G.TERM_FOCUS_OPTIONS))); return G.advance(s); }
   if (s.phase === "recruit") { G.hire(s, pick(s.picks)); return G.advance(s); }
   G.advance(s);
+}
+/* Nước đi ở cấp quốc gia: chính sách, đôn đốc, đi xem, thay người */
+function quocGiaDi(G, s) {
+  const w = s.world, L = w.cs.filter(c => c.b === "lam");
+  for (let i = 0; i < 2 && w.moves; i++) { const r = Math.random();
+    if (r < 0.4) { const k = pick(Object.keys(G.CS)); G.csTrinh(s, k); } else if (r < 0.6 && L.length) G.csDon(s, pick(L)); else if (r < 0.75 && L.length) G.csXem(s, pick(L)); else if (r < 0.8) { const n = G.boMoi(s); if (n.length) G.boThay(s, pick(Object.keys(w.bo)), pick(n)); } }
 }
 const moi = (G, kho) => G.newGame("Nguyễn An", pick(["thi", "coso", "ngoai"]), [], { goc: pick(["ruong", "giao", "cho", "gac"]), nguyen: pick(["chu", "nha", "ghe", "sach", "dau"]), me: pick(["bố", "mẹ"]), kho });
 
@@ -68,7 +75,7 @@ function motDoi(T, seed, loi, kho) {
   if (s.phase !== "over") bao("ván không kết thúc", s.phase + " " + s.event);
   else for (const t of [...G.memoir(s).paras, ...G.ketText(s), G.canDo(s), ...(G.keNhiem ? [G.keNhiem(s).ai, ...G.keNhiem(s).out.map(x => x.t)] : []), ...G.danhGia(s).map(x => x.t), ...(s.tg ? [G.songChu(s), ...Object.keys(G.GIOI).map(k => G.gioiGhi(s, k)), ...Object.keys(G.FACTIONS).map(f => G.canhGhi(s, f)), ...Object.keys(s.hd.ng).map(n => G.hdGhi(s, n))] : [])]) if (banChu(t) && t !== "") bao("chữ hỏng ở tổng kết", String(t).slice(0, 90));
   const nac = Math.max(...s.career.map(c => c.level)), K = s.phase === "over" && s.tg ? G.keNhiem(s) : null;
-  return { seed, loi, kho, nac, ket: s.ending, luot: s.turn, loiRa: [...loiRa], gap: [...gap], cao: cao / Math.max(1, dai), kh: kh.length ? new Set(kh).size : 0, tg: s.tg && s.tg.k, bc: s.bc ? s.bc.xong.map(x => x.k) : [], st: s.stats, tang: s.den.tang, song: s.gioi && Object.fromEntries(Object.keys(s.gioi).map(k => [k, Math.round(s.gioi[k].song)])), ke: K && K.ai, di: K ? K.out.map(x => x.k) : [], dau: s.canh ? Object.keys(G.FACTIONS).map(f => s.canh[f].dau).join("/") : "", sua: s.canh ? s.phe.su.length : 0, doiDau: s.phe.su.filter(x => /lên đứng đầu/.test(x.t)).length, xet: s.places.filter(p => p.xet).length, vi: coVi.size, mat: mat.size };
+  return { seed, loi, kho, nac, ket: s.ending, luot: s.turn, loiRa: [...loiRa], gap: [...gap], cao: cao / Math.max(1, dai), kh: kh.length ? new Set(kh).size : 0, tg: s.tg && s.tg.k, bc: s.bc ? s.bc.xong.map(x => x.k) : [], st: s.stats, tang: s.den.tang, song: s.gioi && Object.fromEntries(Object.keys(s.gioi).map(k => [k, Math.round(s.gioi[k].song)])), ke: K && K.ai, di: K ? K.out.map(x => x.k) : [], dau: s.canh ? Object.keys(G.FACTIONS).map(f => s.canh[f].dau).join("/") : "", sua: s.canh ? s.phe.su.length : 0, doiDau: s.phe.su.filter(x => /lên đứng đầu/.test(x.t)).length, xet: s.places.filter(p => p.xet).length, vi: coVi.size, mat: mat.size, cs: s.world && s.world.cs ? s.world.cs.map(c => c.lo ? "lo" : c.b) : [] };
 }
 
 /* Lưu rồi mở lại ở giữa chừng: cùng seed thì phải ra đúng cùng một kết cục */
@@ -107,7 +114,7 @@ function dungLoi(T) {
       if ((e.if || "").startsWith("bc")) s.bc.dang = { k: e.id.slice(3), nac: 1, at: s.turn, ct: null }; s.mv = G.mvOf(s, e) || null; if ((e.canh || e.gioi) && !s.mv) return out.push(e.id + ": không dựng được bối cảnh");
       if (banChu(G.spoken(s, e.text)) || banChu(G.spoken(s, c.text)) || banChu(G.spoken(s, c.result))) out.push(e.id + ": chữ hỏng");
     }
-    try { G.choose(s, cc); } catch (x) { if (e.hd || e.gd || e.mat || e.co || e.roi || e.nc || e.eg) return boQua.push(e.id); out.push(`${e.id} lựa chọn ${i + 1}: ${x.message}`); return; }
+    try { G.choose(s, cc); } catch (x) { if (e.cs || e.hd || e.gd || e.mat || e.co || e.roi || e.nc || e.eg) return boQua.push(e.id); out.push(`${e.id} lựa chọn ${i + 1}: ${x.message}`); return; }
     n++; if (c.bc && s.bc.dang.ct !== c.bc) out.push(e.id + ": cách đỡ biến cố không được ghi nhận");
     for (const k in c.fx || {}) { const d = s.last.diff[k] || 0; if (Math.abs(c.fx[k]) >= 3 && Math.sign(d) !== Math.sign(c.fx[k])) out.push(`${e.id} lựa chọn ${i + 1}: ${k} ghi ${c.fx[k]}, thực tế ${d}`); }
     if (c.suc && Math.sign(c.suc) < 0 && s.health > 100) out.push(e.id + " sức khỏe"); });
@@ -149,7 +156,7 @@ else (async () => {
   const ids = [...fs.readFileSync(file, "utf8").matchAll(/^\{ id: "([a-z0-9_]+)"/gm)].map(m => m[1]), gapHet = new Set(); let them = 0;
   const lay = () => i < viec.length ? viec[i++] : them < 12000 && ids.some(x => !gapHet.has(x)) ? { k: "hiem", seed: 100001 + them, loi: LOI[them % 5], kho: "thuan", n: them++ } : null;   // hết phần chính mà còn sự kiện hiếm chưa gặp thì đi tìm tiếp
   const t0 = Date.now(), R = { doi: [], ns: [], hiem: [], luu: [], cu: [], qg: [] }, so = Math.min(8, Math.max(2, require("os").cpus().length - 4)); let i = 0;
-  await Promise.all(Array.from({ length: so }, () => new Promise((xong, hong) => { const w = new Worker(__filename, { workerData: { file } }), dua = () => { const v = lay(); v ? w.postMessage(v) : (w.terminate(), xong()); }; w.on("error", hong); w.on("message", ({ v, kq }) => { if (kq && kq.gap) kq.gap.forEach(x => gapHet.add(x)); Array.isArray(R[v.k]) ? R[v.k].push(kq) : R[v.k] = kq; dua(); }); dua(); })));
+  await Promise.all(Array.from({ length: so }, () => new Promise((xong, hong) => { const w = new Worker(__filename, { workerData: { file } }), dua = () => { const v = lay(); v ? w.postMessage(v) : (w.terminate(), xong()); }; w.on("error", hong); w.on("message", ({ v, kq }) => { if (kq && kq.gap) kq.gap.forEach(x => { if (v.k === "hiem" && !gapHet.has(x)) (R.lau = R.lau || []).push(`${x} (đời thứ ${v.n + 1})`); gapHet.add(x); }); Array.isArray(R[v.k]) ? R[v.k].push(kq) : R[v.k] = kq; dua(); }); dua(); })));
   baoCao(R, N, file, Date.now() - t0);
 })();
 
@@ -160,7 +167,7 @@ function baoCao(R, N, file, ms) {
   const nhom = D.filter(d => LOI.includes(d.loi)), meo = D.filter(d => MEO.includes(d.loi)), P = [];
   const muc = (t, ok, x) => P.push({ t, ok, x });
   muc("Không có nhân vật bị treo", !loi["nhân vật bị treo"], (loi["nhân vật bị treo"] || []).slice(0, 3).join("; "));
-  muc("Không có sự kiện không thể kích hoạt", chua.length === 0, chua.length ? `Chưa gặp ${chua.length}/${ids.length}: ${chua.slice(0, 40).join(", ")}` : `Cả ${ids.length} sự kiện đều đã tự xuất hiện (tính cả các đời bắt đầu sẵn ở nấc 13, 14, 17)${R.hiem.length ? `; vài sự kiện hiếm cần thêm ${R.hiem.length} đời (seed 100001–${100000 + R.hiem.length})` : ""}`);
+  muc("Không có sự kiện không thể kích hoạt", chua.length === 0, chua.length ? `Chưa gặp ${chua.length}/${ids.length}: ${chua.slice(0, 40).join(", ")}` : `Cả ${ids.length} sự kiện đều đã tự xuất hiện (tính cả các đời bắt đầu sẵn ở nấc 13, 14, 17)${R.hiem.length ? `; vài sự kiện hiếm cần thêm ${R.hiem.length} đời (seed 100001–${100000 + R.hiem.length}); đến sau cùng: ${(R.lau || []).slice(-4).join(", ")}` : ""}`);
   muc("Không có con đường sự nghiệp bị khóa vô lý", !R.duong.out.length, R.duong.out.slice(0, 6).join("; ") || `${R.duong.n} tổ hợp nấc và nhánh đều có lối lên`);
   const kt = [...new Set(D.map(d => d.loi))].map(l => { const x = D.filter(d => d.loi === l && d.kho === "thuong"); return { l, p: pt(x, d => d.nac === 17), c: Math.max(...x.map(d => d.cao)) }; });
   muc("Không có chiến thuật khai thác chỉ số", kt.every(x => x.p <= 62) && !D.some(d => d.cao > 0.3 && d.luot > 25), kt.map(x => `${x.l} ${x.p}%`).join(", ") + ` lên nấc 17 ở mức thường; nhiều nhất ${Math.round(Math.max(...D.map(d => d.cao)) * 100)}% số lượt cả bốn chỉ số từ 88 trở lên`);
@@ -173,6 +180,8 @@ function baoCao(R, N, file, ms) {
   muc("Lựa chọn có tác động đúng như mô tả", !R.dung.out.length, R.dung.out.slice(0, 8).join("; ") || `${R.dung.n} lựa chọn. Không thử được ở phép này: ${R.dung.boQua.length} lựa chọn có may rủi hoặc cần bối cảnh riêng; các lựa chọn này chưa được đối chiếu dấu của từng con số`);
   const viT = D.reduce((t, d) => t + d.vi, 0), matT = D.reduce((t, d) => t + d.mat, 0);
   muc("Hậu quả truy được về nguyên nhân", viT > 0 && matT / Math.max(1, viT) < 0.1, `${tb(D, d => d.vi)} hậu quả có nguyên nhân mỗi đời; ${(matT / Math.max(1, viT) * 100).toFixed(1)}% mất dấu gốc vì sổ đầy`);
+  const cs = dem(D.flatMap(d => d.cs), x => x), csN = Object.values(cs).reduce((a, b) => a + b, 0);
+  muc("Duyệt không đồng nghĩa với làm xong", csN > 0 && cs.xong / csN < 0.75 && cs.xong > 0 && cs.lo > 0 && cs.bo > 0, `${csN} chính sách được duyệt: ${pt(D.flatMap(d => d.cs), x => x === "xong")}% xong, ${pt(D.flatMap(d => d.cs), x => x === "lo")}% báo xong rồi lộ ra là chưa, ${pt(D.flatMap(d => d.cs), x => x === "bo")}% chết giữa chừng, còn lại dở dang khi hết ván`);
   const khac = Object.keys(loi).filter(k => !["nhân vật bị treo", "khủng hoảng dồn dập", "biến cố không kết thúc"].includes(k)); muc("Không có lỗi khác trong lúc chạy", !khac.length, khac.map(k => `${k} (${loi[k].length}): ${loi[k].slice(0, 2).join("; ")}`).join(" · "));
   const chu = nhom.map(d => [d.tg, d.dau, d.bc.join(","), d.di.join(","), d.ke].join("|"));
   const bang = LOI.map(l => `| ${l} | ${KHO.map(k => pt(nhom.filter(d => d.loi === l && d.kho === k), d => d.nac === 17) + "%").join(" | ")} | ${tb(nhom.filter(d => d.loi === l), d => d.nac)} |`).join("\n");
