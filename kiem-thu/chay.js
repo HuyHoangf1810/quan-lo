@@ -43,7 +43,7 @@ const moi = (G, kho) => G.newGame("Nguyễn An", pick(["thi", "coso", "ngoai"]),
 /* Đi hết một đời, vừa đi vừa soi */
 function motDoi(T, seed, loi, kho) {
   const { G } = T, loiRa = new Set(), bao = (k, x) => loiRa.add(k + " | " + x); T.gieo(seed);
-  const s = moi(G, kho), treo = {}, day = {}, kh = [], gap = new Set(), tq = {}; let k = 0, bcTreo = 0, cao = 0, dai = 0, luotCu = -1;
+  const s = moi(G, kho), treo = {}, day = {}, kh = [], gap = new Set(), tq = {}; let k = 0, bcTreo = 0, cao = 0, dai = 0, luotCu = -1; const mat = new Set(), coVi = new Set();
   while (s.phase !== "over" && k++ < 3000) {
     if (s.phase === "event") gap.add(s.event); if (s.phase === "crisis" && !s.crisis.done) kh.push(s.turn);
     const truoc = s.phase === "event" ? G.spoken(s, G.byId[s.event].text) : ""; if (truoc && banChu(truoc)) bao("chữ hỏng", s.event);
@@ -60,6 +60,7 @@ function motDoi(T, seed, loi, kho) {
       for (const q in s.phe.qh) { day[q] = s.phe.qh[q] <= -3 ? (day[q] || 0) + 1 : 0; if (day[q] === 15) bao("cặp cánh kẹt ở đáy", q); }
       for (const f in G.FACTIONS) if (s.canh && s.canh[f].dau && ban.length && !ban.includes(s.canh[f].dau) && s.canh.nghi < 0) bao("người đứng đầu không có ở bàn", s.canh[f].dau);
     }
+    if (s.so) { if (s.so.length > 150) bao("sổ nhân quả quá dài", String(s.so.length)); const co = new Set(s.so.map(r => r.id)); for (const r of s.so) { if (r.vi.some(v => v >= r.id)) bao("nguyên nhân đến sau kết quả", r.ai); if (banChu(r.ai) || banChu(r.x) && r.x) bao("chữ hỏng trong sổ", r.ai + ": " + r.x); if (r.vi.some(v => !co.has(v))) mat.add(r.id); if (r.vi.length) coVi.add(r.id); } }
     if (s.bc) { bcTreo = s.bc.dang ? bcTreo + 1 : 0; if (bcTreo === 8) bao("biến cố không kết thúc", s.bc.dang.k); }
     if (kh.length >= 4 && kh[kh.length - 1] - kh[kh.length - 4] <= 16) bao("khủng hoảng dồn dập", "lượt " + s.turn);
     for (const c of s.cua || []) if (["ghe", "tuoi"].includes(c.k) && !c.lai && c.t === "ghế " + G.titleOf(s.post)) bao("cửa đã khép mà vẫn ngồi vào", c.t);
@@ -67,7 +68,7 @@ function motDoi(T, seed, loi, kho) {
   if (s.phase !== "over") bao("ván không kết thúc", s.phase + " " + s.event);
   else for (const t of [...G.memoir(s).paras, ...G.ketText(s), G.canDo(s), ...(G.keNhiem ? [G.keNhiem(s).ai, ...G.keNhiem(s).out.map(x => x.t)] : []), ...G.danhGia(s).map(x => x.t), ...(s.tg ? [G.songChu(s), ...Object.keys(G.GIOI).map(k => G.gioiGhi(s, k)), ...Object.keys(G.FACTIONS).map(f => G.canhGhi(s, f)), ...Object.keys(s.hd.ng).map(n => G.hdGhi(s, n))] : [])]) if (banChu(t) && t !== "") bao("chữ hỏng ở tổng kết", String(t).slice(0, 90));
   const nac = Math.max(...s.career.map(c => c.level)), K = s.phase === "over" && s.tg ? G.keNhiem(s) : null;
-  return { seed, loi, kho, nac, ket: s.ending, luot: s.turn, loiRa: [...loiRa], gap: [...gap], cao: cao / Math.max(1, dai), kh: kh.length ? new Set(kh).size : 0, tg: s.tg && s.tg.k, bc: s.bc ? s.bc.xong.map(x => x.k) : [], st: s.stats, tang: s.den.tang, song: s.gioi && Object.fromEntries(Object.keys(s.gioi).map(k => [k, Math.round(s.gioi[k].song)])), ke: K && K.ai, di: K ? K.out.map(x => x.k) : [], dau: s.canh ? Object.keys(G.FACTIONS).map(f => s.canh[f].dau).join("/") : "", sua: s.canh ? s.phe.su.length : 0, doiDau: s.phe.su.filter(x => /lên đứng đầu/.test(x.t)).length, xet: s.places.filter(p => p.xet).length };
+  return { seed, loi, kho, nac, ket: s.ending, luot: s.turn, loiRa: [...loiRa], gap: [...gap], cao: cao / Math.max(1, dai), kh: kh.length ? new Set(kh).size : 0, tg: s.tg && s.tg.k, bc: s.bc ? s.bc.xong.map(x => x.k) : [], st: s.stats, tang: s.den.tang, song: s.gioi && Object.fromEntries(Object.keys(s.gioi).map(k => [k, Math.round(s.gioi[k].song)])), ke: K && K.ai, di: K ? K.out.map(x => x.k) : [], dau: s.canh ? Object.keys(G.FACTIONS).map(f => s.canh[f].dau).join("/") : "", sua: s.canh ? s.phe.su.length : 0, doiDau: s.phe.su.filter(x => /lên đứng đầu/.test(x.t)).length, xet: s.places.filter(p => p.xet).length, vi: coVi.size, mat: mat.size };
 }
 
 /* Lưu rồi mở lại ở giữa chừng: cùng seed thì phải ra đúng cùng một kết cục */
@@ -135,7 +136,7 @@ function timHiem(T, seed) {
   return { seed, loi, kho: "bắt đầu muộn", gap: [...gap], loiRa };
 }
 
-if (!isMainThread) { const T = mo(workerData.file); parentPort.on("message", v => { let kq; if (v.k === "hiem" && v.n % 2) kq = timHiem(T, v.seed); else if (v.k === "doi" || v.k === "hiem") kq = motDoi(T, v.seed, v.loi, v.kho); else if (v.k === "ns") kq = nganSach(T, v.seed, v.lo); else if (v.k === "luu") kq = luuMo(T, v.seed); else if (v.k === "cu") kq = vanCu(T, v.x, v.i); else if (v.k === "duong") kq = duongDi(T); else if (v.k === "dung") kq = dungLoi(T); else kq = quocGia(T, v.seed); parentPort.postMessage({ v, kq }); }); }
+if (!isMainThread) { const T = mo(workerData.file); parentPort.on("message", v => { let kq; if (v.k === "hiem" && v.n % 4) kq = timHiem(T, v.seed); else if (v.k === "doi" || v.k === "hiem") kq = motDoi(T, v.seed, v.loi, v.kho); else if (v.k === "ns") kq = nganSach(T, v.seed, v.lo); else if (v.k === "luu") kq = luuMo(T, v.seed); else if (v.k === "cu") kq = vanCu(T, v.x, v.i); else if (v.k === "duong") kq = duongDi(T); else if (v.k === "dung") kq = dungLoi(T); else kq = quocGia(T, v.seed); parentPort.postMessage({ v, kq }); }); }
 else (async () => {
   const a = process.argv.slice(2), goc = path.join(__dirname, "..", "index.html");
   if (a[0] === "--seed") { const T = mo(a[4] || goc); return console.log(JSON.stringify(motDoi(T, +a[1], a[2] || "ngau", a[3] || "thuong"), null, 1)); }
@@ -170,6 +171,8 @@ function baoCao(R, N, file, ms) {
   const hl = R.luu.filter(Boolean); muc("Lưu giữa chừng rồi mở lại không đổi kết cục", !hl.length, hl.slice(0, 3).join("; ") || `${R.luu.length} seed`);
   const hq = R.qg.map(x => x.e).filter(Boolean); muc("Không có lỗi khi sang giai đoạn quốc gia", !hq.length, hq.slice(0, 3).join("; ") || `${R.qg.length} seed`);
   muc("Lựa chọn có tác động đúng như mô tả", !R.dung.out.length, R.dung.out.slice(0, 8).join("; ") || `${R.dung.n} lựa chọn. Không thử được ở phép này: ${R.dung.boQua.length} lựa chọn có may rủi hoặc cần bối cảnh riêng; các lựa chọn này chưa được đối chiếu dấu của từng con số`);
+  const viT = D.reduce((t, d) => t + d.vi, 0), matT = D.reduce((t, d) => t + d.mat, 0);
+  muc("Hậu quả truy được về nguyên nhân", viT > 0 && matT / Math.max(1, viT) < 0.1, `${tb(D, d => d.vi)} hậu quả có nguyên nhân mỗi đời; ${(matT / Math.max(1, viT) * 100).toFixed(1)}% mất dấu gốc vì sổ đầy`);
   const khac = Object.keys(loi).filter(k => !["nhân vật bị treo", "khủng hoảng dồn dập", "biến cố không kết thúc"].includes(k)); muc("Không có lỗi khác trong lúc chạy", !khac.length, khac.map(k => `${k} (${loi[k].length}): ${loi[k].slice(0, 2).join("; ")}`).join(" · "));
   const chu = nhom.map(d => [d.tg, d.dau, d.bc.join(","), d.di.join(","), d.ke].join("|"));
   const bang = LOI.map(l => `| ${l} | ${KHO.map(k => pt(nhom.filter(d => d.loi === l && d.kho === k), d => d.nac === 17) + "%").join(" | ")} | ${tb(nhom.filter(d => d.loi === l), d => d.nac)} |`).join("\n");

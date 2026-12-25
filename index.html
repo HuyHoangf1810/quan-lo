@@ -219,6 +219,7 @@ footer.board{position:sticky;bottom:0;z-index:4;background:var(--navy-800);align
 .ranks div{height:7px;background:var(--navy-700)} .ranks i{display:block;height:100%;background:#61758f} .ranks .us{color:var(--gold-soft);font-weight:600} .ranks .us i{background:var(--gold)} .ranks b{text-align:right;font-variant-numeric:tabular-nums}
 .panel{max-width:860px;width:100%;margin:0 auto}
 .total{display:flex;flex-wrap:wrap;gap:4px 28px;padding:12px 0;margin:12px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nq{display:block;color:var(--mist);padding-left:12px;border-left:2px solid var(--line);margin-top:3px}
 .bud{display:grid;grid-template-columns:200px minmax(0,1fr) 56px;gap:2px 20px;align-items:center;padding:7px 0;border-bottom:1px solid var(--navy-600)}
 .bud label{font-weight:600} .bud label small{display:block;font-weight:400;color:var(--mist);font-size:13px} .bud>small{grid-column:2/-1;font-size:14px} .bud>b{text-align:right}
 .bud input{accent-color:var(--gold);width:100%;height:24px} .bud+.k{margin-top:14px}
@@ -6451,7 +6452,7 @@ function playCard(s, f, how) {
 }
 
 /* Ngân khố: quỹ không âm được. Thiếu thì thành nợ, nợ có lãi, và có một mức mà người cho vay ngồi vào bàn thay ta */
-const NO = { lai: 0.025, tran: 150, thoat: 110, du: 20, muc: 75, hut: 2 };   // hut: từ bộ thứ ba được rót thêm trở đi thì không đủ người làm, hiệu quả giảm một nửa
+const NO = { lai: 0.025, tran: 100, thoat: 70, du: 20, muc: 75, hut: 2 };   // hut: từ bộ thứ ba được rót thêm trở đi thì không đủ người làm, hiệu quả giảm một nửa
 function quyNo(s, d) {   // cộng d vào quỹ; thiếu thì vay, dư nhiều thì trả bớt
   const w = s.world; w.fund = Math.round(w.fund + d); let vay = 0;
   if (w.fund < 0) { vay = -w.fund; w.no += vay; w.fund = 0; }
@@ -6540,11 +6541,11 @@ function apply(s, p, label, who) {
   applyHome(s, p.nha); applyTro(s, p.tro, label); applyTu(s, p.tuo); applyHoa(s, p.hoa);
   if (p.crew) { const c = s.crew.find(c => c.name === s.who); if (c) { c.loyal = bounded(c.loyal + (p.crew.loyal || 0), 0, 100); if (p.crew.out) roiEk(s, c, p.crew.di); } }
   if (p.ve) veEk(s);
-  applyPhe(s, p.phe); applyHd(s, p.hd); applyGd(s, p.gd); felt.push(...applyCanh(s, p.canh)); applyGioi(s, p.gioi); if (p.bc && s.bc && s.bc.dang) s.bc.dang.ct = p.bc; if (p.xau) addPlace(s, { name: p.xau, state: "xau" });
+  applyPhe(s, p.phe); applyHd(s, p.hd); applyGd(s, p.gd); felt.push(...applyCanh(s, p.canh)); applyGioi(s, p.gioi); if (p.bc && s.bc && s.bc.dang) { s.bc.dang.ct = p.bc; const r = soCua(s, s.soNay); if (r && s.bc.dang.so) r.vi.unshift(s.bc.dang.so); s.bc.dang.so = s.soNay || s.bc.dang.so; } if (p.xau) addPlace(s, { name: p.xau, state: "xau", so: s.soNay });
   for (const l of [].concat(p.later || [])) {
     if (Math.random() >= (l.chance ?? 1) * (s.crew.some(c => c.kind === "trung") ? 0.85 : 1) || s.queue.some(q => q.id === l.id) || l.id in s.seen) continue;
     s.queue.push({ id: l.id, due: s.turn + randInt(...l.after),
-      origin: { title: byId[s.event].title, choice: label, when: when(s), who } });
+      origin: { title: byId[s.event].title, choice: label, when: when(s), who, so: s.soNay } });
   }
   return felt;
 }
@@ -6556,10 +6557,11 @@ function diffOf(s, before) {
 
 function finish(s, label, style, parts) {
   const before = { ...s.stats }, loi = spoken(s, byId[s.event].text);   // chốt lời văn trước khi tình trạng đổi
+  s.soNay = PRIVATE(byId[s.event]) ? null : ghiSo(s, "qd", byId[s.event].title, label, [s.origin && s.origin.so, s.mv && s.mv.so]);
   const rel = parts.flatMap(p => apply(s, p, label)), world = parts.flatMap(p => applyWorld(s, p));
   s.styles[style] = (s.styles[style] || 0) + 1;
   if (s.patron && s.post.level) { const P = PATRONS[s.patron.id]; bondUp(s, P.likes === style ? 4 : P.hates === style ? -3 : 1); if ((tiengOf(s) || {}).than) bondUp(s, tiengOf(s).than); }
-  const diff = diffOf(s, before);
+  const diff = diffOf(s, before); { const r = soCua(s, s.soNay); if (r) r.d = diff; }
   s.log.push({ title: byId[s.event].title, choice: label, when: when(s), rank: s.rank, st: style, d: diff, w: Object.values(diff).reduce((a, b) => a + Math.abs(b), 0), rieng: PRIVATE(byId[s.event]) });
   s.last = { choice: label, result: parts.filter(p => p.result).pop().result, diff, rel, world, loi };
   if (s.post.level) {
@@ -7191,7 +7193,7 @@ function carry(s) {   // áp các mảnh ký ức mang theo
 
 /* Việc xảy ra ở đầu mỗi lượt: sức khỏe, thời cuộc, ê-kíp, điềm báo */
 function tick(s) {
-  const age = ageOf(s); s.notes = []; s.gained = [];
+  const age = ageOf(s); s.notes = s.hoan || []; s.hoan = null; s.gained = [];
   if (s.post.level && !lifelong(s)) {
     if (age < HEALTH.from) s.health = Math.min(100, healthOf(s) + 1);
     else s.health = Math.max(0, Math.round((healthOf(s) - (HEALTH.base + (age - HEALTH.from) * HEALTH.age) * (0.6 + Math.random() * 0.8) * (s.world ? 0.5 : 1) * (s.mem.includes("thantho") ? 0.75 : 1)) * 10) / 10);
@@ -7448,7 +7450,7 @@ function moiNoi(s, l) {
 const taskOdds = (s, t) => { const H = handOf(s, t.hand); return bounded(0.36 + H.q + PACE[t.pace].q + (t.checked ? 0.24 : 0) + (s.stats.quyen - 50) / 300 + thucLech(s), 0.08, 0.95); };
 function addTask(s, title, tag, D) {
   if (s.tasks.length >= TASK_MAX) return null;
-  const t = { title, tag, hand: D && D.hand || "chuyen", pace: D && D.pace || "vua", checked: false, set: !!(D && D.hand), at: s.turn, level: s.post.level };
+  const t = { title, tag, hand: D && D.hand || "chuyen", pace: D && D.pace || "vua", checked: false, set: !!(D && D.hand), at: s.turn, level: s.post.level, so: s.soNay };
   if (t.hand === "tu") { t.pace = t.pace === "ky" ? "vua" : t.pace; s.time = Math.max(0, s.time - 1); }
   due(s, t); s.tasks.push(t); return t;
 }
@@ -7463,13 +7465,13 @@ function check(s, t) { if (t.checked || s.time < 1) return; s.time--; t.checked 
 function finishTask(s, t) {
   const p = taskOdds(s, t), r = Math.random();
   if (r >= p + (1 - p) * 0.5 && t.hand !== "tu" && !t.checked && s.den.giau.length < 3 && Math.random() < 0.7) {   // hỏng, và được báo là xong
-    s.den.giau.push({ t: t.title, k: topicStat(t.tag), due: s.turn + randInt(3, 6), when: when(s) });
+    s.den.giau.push({ t: t.title, k: topicStat(t.tag), due: s.turn + (Math.random() < 0.25 ? randInt(9, 18) : randInt(3, 6)), when: when(s), so: t.so });   // có việc nhiều năm sau mới lộ
     s.notes.push({ c: "k", t: `Việc đã giao, “${t.title}”, người làm: ${handOf(s, t.hand).name}. ${moiNoi(s, GIAU_SAY)}` }); return;
   }
   const k = r < p ? "good" : r < p + (1 - p) * 0.5 ? "meh" : "bad", x = topicStat(t.tag), H = handOf(s, t.hand);
   nudge(s, k === "good" ? { [x]: 3 } : k === "meh" ? { [x]: -1 } : { [x]: -5, toan: -2 });
   s.notes.push({ c: { good: "g", meh: "k", bad: "b" }[k], t: `Việc đã giao, “${t.title}”, người làm: ${t.hand === "tu" ? "chính đồng chí" : H.name}. ${moiNoi(s, TASK_SAY[k])}` });
-  if (k === "bad" && ["land", "budget", "service"].includes(t.tag)) addPlace(s, { name: t.title, state: "xau" });
+  if (k === "bad" && ["land", "budget", "service"].includes(t.tag)) addPlace(s, { name: t.title, state: "xau", so: ghiSo(s, "giau", t.title, "làm hỏng", t.so) });
 }
 
 /* ----- CAUSES: chủ trương riêng. Mỗi lượt đẩy được một nấc; rời cấp khi chưa xong thì thành công trình dở dang -----
@@ -7498,14 +7500,14 @@ function pushCause(s) {
   if (Math.random() < 0.2) return C.note = moiNoi(s, CAUSE_SNAG);
   if (++C.step < C.need) return C.note = moiNoi(s, CAUSE_STEP);
   nudge(s, K.done); s.credit++; s.causes.push({ name: C.name, k: C.k, done: true, when: String(Math.floor(s.half / 2)) });
-  addPlace(s, { name: C.name, state: "tot", big: true }); s.cause = null;
+  addPlace(s, { name: C.name, state: "tot", big: true, so: ghiSo(s, "qd", C.name, `theo đến cùng từ năm ${C.since}`, null, K.done) }); s.cause = null;
   const t = `“${C.name}” đã xong. Hôm khánh thành trời mưa, dải băng ướt, cắt mãi mới đứt. Không ai về sớm.`;
   s.notes.push({ c: "g", t }); return t;
 }
 function dropCause(s, moved) {
   const C = s.cause; if (!C) return;
   s.cause = null; s.causes.push({ name: C.name, k: C.k, done: false, when: String(Math.floor(s.half / 2)) });
-  if (C.step) { addPlace(s, { name: C.name, state: "do", big: true }); if (!moved) nudge(s, { dan: -3 }); }
+  if (C.step) { addPlace(s, { name: C.name, state: "do", big: true, so: ghiSo(s, "qd", C.name, "bỏ dở giữa chừng") }); if (!moved) nudge(s, { dan: -3 }); }
 }
 
 /* ----- RIVALS: đối thủ của từng bàn. Mỗi lượt họ tiến một chút tới mục tiêu của họ, dù đồng chí có để ý hay không ----- */
@@ -7763,9 +7765,11 @@ function work(s) {
   if (s.cause && s.cause.rank !== s.rank) dropCause(s, true);
   rivalTurn(s);
   pheTurn(s);
-  gioiTurn(s); bcTurn(s); keTurn(s); if (s.post.level >= 2) tgBan(s); cuaTurn(s); hdTurn(s); canhTurn(s);
+  if (s.post.level >= 2) tgBan(s); cuaTurn(s); hdTurn(s);
+  chayNhip(s, s => { gioiTurn(s); bcTurn(s); keTurn(s); canhTurn(s); });
   while (s.notes.length > 8) { const i = s.notes.findIndex(n => n.nen); if (i < 0) break; s.notes.splice(i, 1); }   // đầu lượt không quá tám tin: chỉ bớt tin nền, không bao giờ bớt lời báo trước
   giauTurn(s); if (s.post.level >= SPECIAL_MODES.crisis.from) mamTurn(s);
+  if (s.notes.length > 9) s.hoan = s.notes.splice(9);   // nhiều tin quá thì phần còn lại đến ở lượt sau, không mất
 }
 /* Sau khi ký: hồ sơ nào cần người đi làm thì thành việc đang giao */
 function follow(s, choice) {
@@ -7784,6 +7788,7 @@ function equip(s) {
   if (!s.nha) s.nha = newHome(s);   // ván lưu từ bản trước khi có gia đình
   if (!s.den) s.den = den0(s);
   if (!s.cua) s.cua = [];
+  if (!s.so) { s.so = []; s.soId = 0; }
   if (s.world && s.world.no === undefined) { s.world.no = Math.min(120, Math.max(0, -s.world.fund)); s.world.fund = Math.max(0, s.world.fund); s.world.siet = false; }   // ván lưu cũ: quỹ âm thành nợ, phần quá lớn được xóa
   gioiVao(s); bcVao(s); if (!s.tg) s.tg = { k: "cu", chia: CHIA_KTE, nhip: {}, xet: 0, lean: {}, ban: {} };
   if (!s.hd) s.hd = { rank: 0, nghi: 2, ng: {} };
@@ -8586,6 +8591,7 @@ const mamNo = s => { const l = s.den.mam.map((v, i) => ({ v, i })).filter(x => x
 function mamXong(s) {   // gọi khi một khủng hoảng kết thúc: thua thì kéo sang chuyện khác, thắng thì được yên một thời gian
   const C = s.crisis, M = MAM[C.i], D = s.den;
   D.mam[C.i] = 0; D.nghi = 4;
+  const goc = [D.soKh, [null, D.soLo, D.soMam, null][C.i]].filter(Boolean); D.soKh = ghiSo(s, "kh", SPECIAL_MODES.crisis.scripts[C.i].title, C.done === "lose" ? "thua, và kéo theo chuyện khác" : "qua được", goc.reverse()); if (C.done !== "lose") D.soKh = null;
   if (C.done === "lose") { D.mam[M.sang] = Math.max(D.mam[M.sang], 2); D.nghi = 2; C.keo = M.keo; }
 }
 
@@ -8622,7 +8628,7 @@ const GIAU_SAY = ["Báo cáo dài bốn trang, rất đẹp, không có tấm �
 const LO_SAY = ["Hóa ra chưa hề làm. Người ký báo cáo năm ấy đã chuyển công tác.", "Có người dân dẫn cháu đi xem, và chỉ thấy bãi cỏ. Báo cáo thì đã được khen.", "Mưa một trận là lộ ra hết. Dưới lớp xi măng là báo cũ."];
 function giauTurn(s) {
   for (const x of s.den.giau.filter(x => x.due <= s.turn)) {
-    s.den.giau.splice(s.den.giau.indexOf(x), 1); nudge(s, { [x.k]: -5, toan: -4 }); s.den.lo = 6; addPlace(s, { name: x.t, state: "xau" });
+    s.den.giau.splice(s.den.giau.indexOf(x), 1); nudge(s, { [x.k]: -5, toan: -4 }); s.den.lo = 6; const so = s.den.soLo = ghiSo(s, "giau", x.t, "lộ ra là chưa hề làm", x.so, { [x.k]: -5, toan: -4 }); addPlace(s, { name: x.t, state: "xau", so });
     s.notes.push({ c: "b", t: `“${x.t}”, việc từng được báo là xong ${x.when}. ${moiNoi(s, LO_SAY)} Hồi ấy đồng chí không cho kiểm tra.` });
   }
 }
@@ -8932,6 +8938,7 @@ function tinNen(s, t, c) { if (s.notes.length < 4) s.notes.push({ c: c || "k", t
 function canhThay(s, f) {   // người kế lên thay; tình cảm riêng của người mới kéo cả cánh theo
   const C = s.canh[f], cu = C.dau, moi = C.kn, v = n => (s.people[n] || { v: 0 }).v; if (!moi) return;
   s.fac[f] = limit(s.fac[f] + limit((v(moi) - v(cu)) / 2, 1.5), 6);
+  C.so = ghiSo(s, "canh", pheTen(f), `${moi} thay ${cu}`, s.event === "ca_dau" && s.phase !== "result" && s.soNay);
   Object.assign(C, { dau: moi, kn: null, doan: 58, doi: s.turn, bm: { n: cu, at: s.turn }, v: 0, md: (C.md + 1) % 3 }); canhVao(s);
   const t = `${moi} lên đứng đầu ${pheTen(f)} thay ${cu}, và đổi luôn việc phải làm: ${CANH[f][C.md].muon}.`; suPhe(s, t); tinNen(s, t);
 }
@@ -8951,7 +8958,7 @@ function canhTurn(s) {
   if (loan && !K[loan].cho) { K[loan].cho = s.turn; const t = `${pheTen(loan)} họp ba lần trong một tuần. Lần thứ ba ${K[loan].kn} ngồi ghế của ${K[loan].dau}.`; suPhe(s, t); return tinNen(s, t); }
   const f = L.sort((a, b) => s.phe.ql[b] + randInt(0, 40) - s.phe.ql[a] - randInt(0, 40))[0], C = K[f], M = CANH[f][C.md];
   if (++C.v < 3) return;
-  C.v = 0; C.md = (C.md + randInt(1, 2)) % 3; C.doan = Math.min(100, C.doan + 8); doiQl(s, f, 3); nudge(s, M.fx); tangDoi(s, M.tang);
+  C.v = 0; C.md = (C.md + randInt(1, 2)) % 3; C.doan = Math.min(100, C.doan + 8); doiQl(s, f, 3); nudge(s, M.fx); tangDoi(s, M.tang); ghiSo(s, "canh", pheTen(f), M.muon, C.so, M.fx); C.so = null;   // chỉ ghi nguyên nhân khi việc này là do vừa đổi người đứng đầu
   const t = M.xong.replaceAll("{c}", pheTen(f)); suPhe(s, t); s.notes.push({ c: "k", t, nen: true });
 }
 MV.canh = (s, e) => { if (!s.canh) return null; const f = Object.keys(FACTIONS).find(f => s.canh[f].doan <= CANH_DOI && s.canh[f].kn && nguoiPhe(s, f).some(b => b.name === s.canh[f].dau)); return f ? { w: canhChu(s, f), f } : null; };
@@ -8982,7 +8989,7 @@ function gioiVao(s) { if (!s.gioi) { s.gioi = {}; for (const k in GIOI) s.gioi[k
 const chiaKte = (s, k) => (s.tg && s.tg.chia || CHIA_KTE)[k];
 /* Nhớ một chính sách: cùng loại việc đã từng làm họ thiệt thì lần sau đau hơn, từng làm họ được thì lần sau họ chờ thêm */
 const nhoHeSo = (s, k, d, tag) => { if (d >= 0) return 1; const m = gioiVao(s)[k].nho.filter(x => x.tag === tag).pop(); return !m ? 1 : m.d < 0 ? 1.25 : 0.8; };
-function gioiNho(s, k, d, tag, t) { const g = gioiVao(s)[k]; g.cs = bounded(g.cs + d * 0.7, -22, 22); if (Math.abs(d) >= 5) { g.nho.push({ t, tag, nam: String(yearOf(s)), d }); if (g.nho.length > 5) g.nho.splice(g.nho.findIndex(x => Math.abs(x.d) === Math.min(...g.nho.map(x => Math.abs(x.d)))), 1); } }
+function gioiNho(s, k, d, tag, t) { const g = gioiVao(s)[k]; g.cs = bounded(g.cs + d * 0.7, -22, 22); if (Math.abs(d) >= 5) { g.nho.push({ t, tag, nam: String(yearOf(s)), d, so: s.soNay }); if (g.nho.length > 5) g.nho.splice(g.nho.findIndex(x => Math.abs(x.d) === Math.min(...g.nho.map(x => Math.abs(x.d)))), 1); } }
 function gioiTurn(s) {
   if (!s.post.level) return; const G = gioiVao(s);
   for (const k in GIOI) {
@@ -8993,13 +9000,13 @@ function gioiTurn(s) {
     if (T[k] <= GI_CHAM) {
       g.vui = 0; g.dot++;
       if (g.dot === Math.ceil(D.chiu / 2)) s.notes.push({ c: "b", t: `${TANG[k].name} sắp hết chịu. Họ cần ${D.loi}.` });
-      if (g.dot >= D.chiu + 2) { g.dot = 0; g.nghi = 9; nudge(s, D.fx); T[k] += 7; if (k === "nong" || k === "tho") s.den.mam[2] = Math.max(s.den.mam[2], 1); s.notes.push({ c: "b", t: D.lam }); }
-    } else if (T[k] >= GI_QUY) { g.dot = 0; if (++g.vui >= 6) { g.vui = 0; g.nghi = 9; nudge(s, D.on); s.notes.push({ c: "g", t: D.giup }); } }
+      if (g.dot >= D.chiu + 2) { g.dot = 0; g.nghi = 9; nudge(s, D.fx); T[k] += 7; if (k === "nong" || k === "tho") s.den.mam[2] = Math.max(s.den.mam[2], 1); s.notes.push({ c: "b", t: D.lam }); g.so = ghiSo(s, "gioi", TANG[k].name, "hết chịu", g.nho.filter(x => x.d < 0).map(x => x.so).slice(-2).reverse(), D.fx); if (k === "nong" || k === "tho") s.den.soMam = g.so; }
+    } else if (T[k] >= GI_QUY) { g.dot = 0; if (++g.vui >= 6) { g.vui = 0; g.nghi = 9; nudge(s, D.on); s.notes.push({ c: "g", t: D.giup }); g.so = ghiSo(s, "gioi", TANG[k].name, "tự đứng ra giúp", g.nho.filter(x => x.d > 0).map(x => x.so).slice(-2).reverse(), D.on); } }
     else { g.dot = Math.max(0, g.dot - 1); g.vui = 0; }
   }
 }
 MV.gioi = s => { if (!s.gioi) return null; const k = Object.keys(GIOI).filter(k => s.gioi[k].dot >= Math.ceil(GIOI[k].chiu / 2)).sort((a, b) => s.den.tang[a] - s.den.tang[b])[0]; if (!k) return null; const m = s.gioi[k].nho.filter(x => x.d < 0).pop();
-  return { w: { gi: low1(TANG[k].name), giloi: GIOI[k].loi, ginho: m ? `Họ nhắc đúng tên một việc cũ: “${m.t}”, năm ${m.nam}.` : "Họ không nhắc việc cũ nào, chỉ bảo là lâu rồi." }, k }; };
+  return { w: { gi: low1(TANG[k].name), giloi: GIOI[k].loi, ginho: m ? `Họ nhắc đúng tên một việc cũ: “${m.t}”, năm ${m.nam}.` : "Họ không nhắc việc cũ nào, chỉ bảo là lâu rồi." }, k, so: m && m.so }; };
 function applyGioi(s, p) {
   const k = p && p.duoc != null && s.mv && s.mv.k; if (!k) return; const v = bounded(s.den.tang[k] + p.duoc, 0, 100); s.den.tang[k] = v; gioiNho(s, k, p.duoc, "gap", byId[s.event].title);
   if (p.duoc > 0) s.gioi[k].dot = 0; else s.gioi[k].dot++;
@@ -9041,7 +9048,7 @@ function bcTurn(s) {
   if (!s.post.level) return; const B = bcVao(s), X = B.dang;
   if (X) {
     const D = BC[X.k]; X.nac++;
-    if (X.nac === 2) { bcGay(s, D.pha[1], bcDo(s, X)); return s.notes.push({ c: "b", t: `${D.ten}, chặng hai. ${D.pha[1].t}` }); }
+    if (X.nac === 2) { X.so = ghiSo(s, "bc", D.ten, bcDo(s, X) < 0.8 ? "chặng hai, nhẹ đi nhờ cách đỡ" : "chặng hai, nặng", X.so); bcGay(s, D.pha[1], bcDo(s, X)); return s.notes.push({ c: "b", t: `${D.ten}, chặng hai. ${D.pha[1].t}` }); }
     if (X.nac >= 4) { bcGay(s, D.hoi, 1); B.xong.push({ k: X.k, nam: String(yearOf(s)), ct: X.ct }); B.dang = null; B.at = s.turn; s.notes.push({ c: "g", t: `${D.ten} qua rồi. ${D.hoi.t}` }); }
     return;
   }
@@ -9051,7 +9058,7 @@ function bcTurn(s) {
   }
   if (s.post.level < 3 || s.turn - B.at < BC_NGHI || s.turn - s.crisisAt < 2) return;
   const k = Object.keys(BC).filter(k => B.ap[k] >= 100 && B.bao[k] && s.turn - B.bao[k] >= 1).sort((a, b) => B.ap[b] - B.ap[a])[0]; if (!k) return;
-  B.ap[k] = randInt(0, 15); B.bao[k] = 0; B.dang = { k, nac: 1, at: s.turn, ct: null }; delete s.seen["bc_" + k];
+  B.ap[k] = randInt(0, 15); B.bao[k] = 0; B.dang = { k, nac: 1, at: s.turn, ct: null, so: ghiSo(s, "bc", BC[k].ten, "đến từ bên ngoài, không do ai ở đây") }; delete s.seen["bc_" + k];
   bcGay(s, BC[k].pha[0], bounded(1.12 - (s.stats.toan - 40) / 300, 0.8, 1.2)); s.notes.push({ c: "b", t: `${BC[k].ten}. ${BC[k].pha[0].t}` });
 }
 
@@ -9103,10 +9110,11 @@ const KE_NOI = {
   noi: ["Người đến sau ở {c} công bố thẳng là “{p}” đã làm sai từ đầu, có số liệu, có ngày. Tên đồng chí nằm ở trang ba. Chỗ sai thì họ bắt tay vào sửa."],
   cat: ["“{p}” ở {c} vẫn hỏng, và người đến sau đã cất hồ sơ đi, vì bộ máy cần yên. Họ nhắn cho đồng chí biết. Từ nay có thêm một người giữ chuyện ấy."],
 };
+const keSo = (s, k, p) => ghiSo(s, "ke", `Người đến sau ở ${low1(k.chuc)}`, `xét lại “${bare(p.name)}”`, p.so);
 function keTurn(s) {   // di sản đổi ngay cả khi đồng chí đã đi nơi khác
   if (!s.ke || !s.ke.length || Math.random() > 0.2) return;
   const L = s.places.filter(p => !p.xet && s.turn - p.at >= 3 && s.ke.some(k => k.chuc === p.post && s.turn - k.at >= 3)); if (!L.length) return;
-  const p = pickOne(L), k = s.ke.find(k => k.chuc === p.post), noi = (x, c) => s.notes.push({ c, t: pickOne(KE_NOI[x]).replaceAll("{p}", bare(p.name)).replaceAll("{c}", low1(k.chuc)) }); p.xet = true;   // mỗi việc người đến sau chỉ xét một lần
+  const p = pickOne(L), k = s.ke.find(k => k.chuc === p.post), noi = (x, c) => s.notes.push({ c, t: pickOne(KE_NOI[x]).replaceAll("{p}", bare(p.name)).replaceAll("{c}", low1(k.chuc)) }); p.xet = true; p.so = keSo(s, k, p);   // mỗi việc người đến sau chỉ xét một lần
   if (p.state === "xau") {
     if (k.tn === "thang") { p.state = "do"; nudge(s, { toan: -3 }); tangDoi(s, { chu: 2 }); return noi("noi", "k"); }
     if (k.tn === "kheo") return noi("cat", "k"); if (k.ct === "tiep" || k.ct === "sua") { p.state = "tot"; return noi("dung", "g"); } return;
@@ -9138,6 +9146,37 @@ function keNhiem(s) {
   if (s.den.tang[g] >= 55) out.push({ k: "giu", t: `${TANG[g].name} vẫn nhắc tên đồng chí, mười năm sau, khi so người này với người kia. ${s.den.tang[g] >= 72 ? "Lần nào người kia cũng thua." : "Không phải lần nào cũng khen, nhưng lần nào cũng nhắc."}` });
   return { ai: `Người ngồi vào ghế ấy là ${ten}, ${FACTIONS[f].name}, ${KE_TN[K.tn]}. Việc đầu tiên muốn làm là ${KE_CT[K.ct].t}, để ${KE_CT[K.ct].loi}.`, out };
 }
+
+/* =====================================================================
+   PHẦN 3S. SỔ NHÂN QUẢ VÀ ĐỒNG HỒ CHUNG
+   ---------------------------------------------------------------------
+   s.so = [{ id, t: lượt, nam, k: loại, ai: tên việc, x: chuyện gì, vi: [id nguyên nhân], d: { chỉ số: đổi } }], tối đa SO_MAX dòng.
+   k: qd quyết định của đồng chí · cs chính sách · canh việc trong một cánh · gioi một giới · bc biến cố · kh khủng hoảng · giau việc bị giấu lộ ra · ke người đến sau · tin nguồn tin · vung một vùng
+   Mọi lớp ghi vào cùng một sổ; ký ức, lời giải thích, tổng kết và ba mươi năm sau đều đọc từ đây.
+   ===================================================================== */
+const SO_MAX = 150;
+function ghiSo(s, k, ai, x, vi, d) {
+  if (!s.so) { s.so = []; s.soId = 0; }
+  const id = ++s.soId; s.so.push({ id, t: s.turn, nam: String(Math.floor(s.half / 2)), k, ai, x: x || "", vi: [].concat(vi || []).filter(Boolean), d: d || {} });
+  if (s.so.length > SO_MAX) {   // bỏ dòng cũ, nhẹ, không ai lấy làm nguyên nhân
+    const can = new Set(s.so.flatMap(r => r.vi)), i = s.so.findIndex(r => !can.has(r.id) && Object.values(r.d).reduce((a, b) => a + Math.abs(b), 0) < 8);
+    s.so.splice(i < 0 ? 0 : i, 1);
+  }
+  return id;
+}
+const soCua = (s, id) => id && (s.so || []).find(r => r.id === id) || null;
+/* Lần ngược từ một dòng về gốc: mới nhất đứng trước */
+function lanSo(s, id, n = 5) { const out = [], da = new Set(); let r = soCua(s, id); while (r && !da.has(r.id) && out.length < n) { out.push(r); da.add(r.id); r = r.vi.map(v => soCua(s, v)).filter(Boolean)[0]; } return out; }
+/* Những chuỗi đáng kể nhất để đưa vào Sổ tay: dài, và mới */
+function chuoiSo(s, n = 4) {
+  const L = s.so || [], la = new Set(L.flatMap(r => r.vi));
+  return L.filter(r => r.vi.length && !la.has(r.id)).map(r => lanSo(s, r.id)).filter(c => c.length >= 2).sort((a, b) => b[0].t - a[0].t).slice(0, n);
+}
+const soCau = r => `${r.ai}${r.x ? `: ${r.x}` : ""}`;
+
+/* Một nhịp của thế giới là nửa năm. Lượt của người chơi dài ngắn khác nhau tùy giai đoạn, nên các lớp tự vận hành đếm theo nhịp, không theo lượt */
+const nhipLuot = s => lifelong(s) ? 2 : s.world && !s.world.moi ? 0.5 : 1;
+function chayNhip(s, f) { s.nhip = (s.nhip || 0) + nhipLuot(s); while (s.nhip >= 1) { s.nhip -= 1; f(s); } }
 
 /* =====================================================================
    PHẦN 3H. ĐỘ KHÓ, NGƯỜI CŨ, HẬU CHUYỆN, MỞ DẦN BÀN LÀM VIỆC
@@ -9669,6 +9708,7 @@ if (typeof document !== "undefined") {
     const d = h("dialog", { "aria-label": "Sổ tay", tabIndex: -1 }, h("h2", null, "Sổ tay"), homeBook(), thuBook(), troBook(), tuBook(), hoaBook(), hienBook(), selfBox(), h("h3", null, "Người nâng đỡ và các cánh"), patronBox(),
       Object.keys(FACTIONS).map(pheRow), S.phe.hua && h("p.k", null, `Đang nợ ${FACTIONS[S.phe.hua.f].name} một lời hứa.`), pheXetText(S) && h("p.k", null, pheXetText(S)),
       S.phe.su.length ? h("ul.log", null, S.phe.su.slice(-5).reverse().map(x => h("li", null, h("span", null, `${x.when}: ${x.t}`)))) : null,
+      chuoiSo(S).length ? [h("h3", null, "Chuyện nọ kéo chuyện kia"), h("ul.log", null, chuoiSo(S).map(c => h("li", null, h("b.k", null, c[0].nam), h("span", null, soCau(c[0]), c.slice(1).map(r => h("small.nq", null, `vì năm ${r.nam}, ${soCau(r)}`))))))] : null,
       h("h3", null, "Thời của ván này"), h("p", null, `${TG[S.tg.k].ten}. ${TG[S.tg.k].t}${S.bc.dang ? ` Đang có ${low1(BC[S.bc.dang.k].ten)}.` : ""}`),
       h("h3", null, "Bốn giới, ai được, ai chịu"), h("p", null, songChu(S)), Object.keys(TANG).map(k => { const [t, c] = tangWord(S.den.tang[k]); return h("div.fac", null, h("b", null, TANG[k].name), h("b." + c, null, t), h("small", null, gioiGhi(S, k))); }),
       (([[t, c], x]) => h("div.fac", null, h("b", null, "Lời nói của đồng chí"), h("b." + c, null, t), h("small", null, x)))(thucText(S)),
