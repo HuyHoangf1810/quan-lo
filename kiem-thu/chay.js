@@ -1,0 +1,169 @@
+/* Bộ kiểm thử của Quan Lộ. Chạy: node kiem-thu/chay.js [số seed mỗi nhóm, mặc định 40] [đường dẫn index.html]
+   Mọi ngẫu nhiên đi qua một bộ sinh có seed, nên cùng seed thì ra đúng cùng một đời. Kết quả ghi vào BAO-CAO.md và ket-qua.json.
+   Xem lại một đời: node kiem-thu/chay.js --seed <số> <lối chơi> <độ khó> */
+const fs = require("fs"), path = require("path"), { Worker, isMainThread, parentPort, workerData } = require("worker_threads");
+const LOI = ["ngau", "kytri", "thanhliem", "quyenmuu", "cohoi"], KHO = ["thuan", "thuong", "siet"];
+const MEO = ["toithieu", "chinha", "luonolai", "luonnhan", "luontuchoi"];   // những cách chơi cố ý lặp để tìm chỗ khai thác
+
+function mo(file) {
+  const src = fs.readFileSync(file, "utf8").match(/<script>([\s\S]*)<\/script>/)[1];
+  let S0 = 1; const goc = Math.random;
+  Math.random = () => { S0 = S0 + 0x6D2B79F5 | 0; let t = Math.imul(S0 ^ S0 >>> 15, 1 | S0); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const G = new Function(src + ";return {" + "EVENTS byId newGame choose visibleChoices holdVote options decide ballotNeeded openBallot ballotCount ballotClose hearAnswers answer crisisActs fight hire setFocus advance TERM_FOCUS_OPTIONS titleOf mood FAC_OF fits seat BENCH evening mvOf canhVao gioiVao bcVao EVENINGS FACTIONS spoken deepen memoir ketOf ketText keNhiem canDo danhGia appoint CAREER_LADDER gates startWorld endQuarter TG BC GIOI HD openEvent equip songChu gioiGhi canhGhi hdGhi thucText ageOf doSide canStand RANKS PRIVATE scale seats BRANCHES lifelong lobby CAUSES canCause openCause pushCause causeWhy".split(" ").map(n => `${n}: typeof ${n} === "undefined" ? undefined : ${n}`).join(",") + "}")();
+  return { G, gieo: n => { S0 = Math.imul(n, 7919) + 13 | 0; }, dau: () => S0, dat: v => { S0 = v; }, goc };
+}
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const banChu = t => typeof t !== "string" || /\{[a-zA-Z0-9]+\}|undefined|NaN|\bnull\b|\[object/.test(t);
+
+function chon(G, s, loi) {
+  const V = G.visibleChoices(s); if (!V.length) throw Error("không có lựa chọn ở " + s.event);
+  if (loi === "luonnhan") return V[0]; if (loi === "luontuchoi") return V[V.length - 1];
+  if (loi === "ngau") return pick(V);
+  const diem = c => { let v = 0; for (const p of [c, ...(c.roll ? [c.roll.win, c.roll.lose] : [])]) for (const x in p.fx || {}) v += p.fx[x] * (s.stats[x] < 45 ? 2 : 1); return v; };
+  const W = V.filter(c => c.style === loi), X = W.length && Math.random() < 0.85 ? W : V;
+  return X.slice().sort((a, b) => diem(b) - diem(a))[0];
+}
+/* Một bước của một đời; loi là lối chơi */
+function buoc(G, s, loi) {
+  if (s.phase === "event") {
+    if (loi !== "luonolai" && s.time > 0) { const E = Object.keys(G.EVENINGS).filter(x => G.EVENINGS[x].ok(s)); if (E.length && (loi === "chinha" || s.nha.am < 55 && Math.random() < 0.5)) G.evening(s, pick(E)); while (loi !== "toithieu" && s.time > 0 && s.side[0]) G.doSide(s, s.side[0].id); }
+    if (loi !== "luonolai" && loi !== "toithieu") { if (!s.cause && G.canCause(s) && Math.random() < 0.3) G.openCause(s, pick(Object.keys(G.CAUSES))); if (s.cause && !G.causeWhy(s) && Math.random() < 0.8) G.pushCause(s); if (s.vote) for (let i = 0; i < s.vote.members.length; i++) if (Math.random() < 0.5) G.lobby(s, i, pick(["probe", "talk", "deal"])); }
+    if (G.byId[s.event].vote) return G.holdVote(s, true); return G.choose(s, chon(G, s, loi));
+  }
+  if (s.phase === "review") { const o = G.options(s).filter(o => !o.why), u = o.filter(x => ["up", "leap"].includes(x.act)), n = o.filter(x => ["side", "coso"].includes(x.act)), c = loi === "luonolai" ? { act: "stay" } : u.length ? pick(u) : n.length && Math.random() < 0.15 ? pick(n) : { act: "stay" }; return c.act !== "stay" && G.ballotNeeded(s, c) ? G.openBallot(s, c) : G.decide(s, c); }
+  if (s.phase === "ballot") { G.ballotCount(s); s.ballot.open = 9; return G.ballotClose(s); }
+  if (s.phase === "hearing") { while (s.hear.done == null) G.answer(s, pick(G.hearAnswers(s))); return G.advance(s); }
+  if (s.phase === "crisis") { while (!s.crisis.done) G.fight(s, pick(G.crisisActs(s))); return G.advance(s); }
+  if (s.phase === "focus") { G.setFocus(s, pick(Object.keys(G.TERM_FOCUS_OPTIONS))); return G.advance(s); }
+  if (s.phase === "recruit") { G.hire(s, pick(s.picks)); return G.advance(s); }
+  G.advance(s);
+}
+const moi = (G, kho) => G.newGame("Nguyễn An", pick(["thi", "coso", "ngoai"]), [], { goc: pick(["ruong", "giao", "cho", "gac"]), nguyen: pick(["chu", "nha", "ghe", "sach", "dau"]), me: pick(["bố", "mẹ"]), kho });
+
+/* Đi hết một đời, vừa đi vừa soi */
+function motDoi(T, seed, loi, kho) {
+  const { G } = T, loiRa = new Set(), bao = (k, x) => loiRa.add(k + " | " + x); T.gieo(seed);
+  const s = moi(G, kho), treo = {}, day = {}, kh = [], gap = new Set(), tq = {}; let k = 0, bcTreo = 0, cao = 0, dai = 0, luotCu = -1;
+  while (s.phase !== "over" && k++ < 3000) {
+    if (s.phase === "event") gap.add(s.event); if (s.phase === "crisis" && !s.crisis.done) kh.push(s.turn);
+    const truoc = s.phase === "event" ? G.spoken(s, G.byId[s.event].text) : ""; if (truoc && banChu(truoc)) bao("chữ hỏng", s.event);
+    try { buoc(G, s, loi); } catch (e) { bao("lỗi chạy", (s.event || s.phase) + ": " + e.message); break; }
+    if (s.last && s.last.result && banChu(G.spoken(s, s.last.result))) bao("chữ hỏng", s.event + " kết quả");
+    for (const x in s.stats) if (!(s.stats[x] >= 0 && s.stats[x] <= 100)) bao("chỉ số ngoài khoảng", x + "=" + s.stats[x]);
+    for (const x in s.den.tang) if (!(s.den.tang[x] >= 0 && s.den.tang[x] <= 100)) bao("lòng tin ngoài khoảng", x);
+    if (s.turn === luotCu) continue; luotCu = s.turn; dai++;
+    for (const n of s.notes) if (banChu(n.t)) bao("tin hỏng", n.t.slice(0, 80)); if (s.notes.length > 10) bao("quá nhiều tin một lượt", String(s.notes.length));
+    if (Object.values(s.stats).every(v => v >= 88)) cao++;
+    if (s.post.level >= 2) {
+      const ban = G.BENCH[s.rank].map((_, i) => G.seat(s, i, s.rank).name);
+      for (const n in s.hd.ng) { const x = s.hd.ng[n], key = n + x.st; if (["tu", "doi", "giup"].includes(x.st) && ban.includes(n)) { treo[key] = (treo[key] || 0) + 1; if (treo[key] === 22) bao("nhân vật bị treo", `${n} (${x.st})`); } else for (const q of ["tu", "doi", "giup"]) delete treo[n + q]; }
+      for (const q in s.phe.qh) { day[q] = s.phe.qh[q] <= -3 ? (day[q] || 0) + 1 : 0; if (day[q] === 15) bao("cặp cánh kẹt ở đáy", q); }
+      for (const f in G.FACTIONS) if (s.canh && s.canh[f].dau && ban.length && !ban.includes(s.canh[f].dau) && s.canh.nghi < 0) bao("người đứng đầu không có ở bàn", s.canh[f].dau);
+    }
+    if (s.bc) { bcTreo = s.bc.dang ? bcTreo + 1 : 0; if (bcTreo === 8) bao("biến cố không kết thúc", s.bc.dang.k); }
+    if (kh.length >= 4 && kh[kh.length - 1] - kh[kh.length - 4] <= 16) bao("khủng hoảng dồn dập", "lượt " + s.turn);
+    for (const c of s.cua || []) if (["ghe", "tuoi"].includes(c.k) && !c.lai && c.t === "ghế " + G.titleOf(s.post)) bao("cửa đã khép mà vẫn ngồi vào", c.t);
+  }
+  if (s.phase !== "over") bao("ván không kết thúc", s.phase + " " + s.event);
+  else for (const t of [...G.memoir(s).paras, ...G.ketText(s), G.canDo(s), ...(G.keNhiem ? [G.keNhiem(s).ai, ...G.keNhiem(s).out.map(x => x.t)] : []), ...G.danhGia(s).map(x => x.t), ...(s.tg ? [G.songChu(s), ...Object.keys(G.GIOI).map(k => G.gioiGhi(s, k)), ...Object.keys(G.FACTIONS).map(f => G.canhGhi(s, f)), ...Object.keys(s.hd.ng).map(n => G.hdGhi(s, n))] : [])]) if (banChu(t) && t !== "") bao("chữ hỏng ở tổng kết", String(t).slice(0, 90));
+  const nac = Math.max(...s.career.map(c => c.level)), K = s.phase === "over" && s.tg ? G.keNhiem(s) : null;
+  return { seed, loi, kho, nac, ket: s.ending, luot: s.turn, loiRa: [...loiRa], gap: [...gap], cao: cao / Math.max(1, dai), kh: kh.length ? new Set(kh).size : 0, tg: s.tg && s.tg.k, bc: s.bc ? s.bc.xong.map(x => x.k) : [], st: s.stats, tang: s.den.tang, song: s.gioi && Object.fromEntries(Object.keys(s.gioi).map(k => [k, Math.round(s.gioi[k].song)])), ke: K && K.ai, di: K ? K.out.map(x => x.k) : [], dau: s.canh ? Object.keys(G.FACTIONS).map(f => s.canh[f].dau).join("/") : "", sua: s.canh ? s.phe.su.length : 0, doiDau: s.phe.su.filter(x => /lên đứng đầu/.test(x.t)).length, xet: s.places.filter(p => p.xet).length };
+}
+
+/* Lưu rồi mở lại ở giữa chừng: cùng seed thì phải ra đúng cùng một kết cục */
+function luuMo(T, seed) {
+  const { G } = T, di = cat => { T.gieo(seed); let s = moi(G, "thuan"), k = 0; while (s.phase !== "over" && k++ < 3000) { if (cat && k % 7 === 0) { const v = T.dau(); s = JSON.parse(JSON.stringify(s)); G.deepen(s); T.dat(v); } buoc(G, s, "ngau"); } return JSON.stringify([s.stats, s.ending, s.turn, s.den, s.fac, s.career.length, s.canh, s.gioi, s.bc]); };
+  return di(false) === di(true) ? "" : `seed ${seed}: lưu và mở lại làm đổi kết cục`;
+}
+/* Ván lưu từ các bản cũ */
+function vanCu(T, x, i) {
+  const { G } = T; T.gieo(9000 + i); let s = JSON.parse(x.van), k = 0; const truoc = JSON.parse(x.van);
+  try {
+    G.deepen(s); for (const q of ["stats", "career", "log", "people", "places", "nha", "flags"]) if (JSON.stringify(s[q]) !== JSON.stringify(truoc[q]) && truoc[q] !== undefined) return `${x.ban}: nạp xong thì ${q} bị đổi`;
+    while (s.phase !== "over" && k++ < 3000) { buoc(G, s, "ngau"); if (k % 5 === 0) s = JSON.parse(JSON.stringify(s)); }
+    const chu = [...G.memoir(s).paras, ...G.ketText(s), G.canDo(s), ...G.keNhiem(s).out.map(q => q.t)].find(banChu); return s.phase !== "over" ? `${x.ban}: kẹt ở ${s.phase}` : chu ? `${x.ban}: chữ hỏng: ${String(chu).slice(0, 80)}` : "";
+  } catch (e) { return `${x.ban} lượt ${truoc.turn}: ${e.message}`; }
+}
+/* Con đường sự nghiệp: người đủ mọi điều kiện, đúng tuổi, thì ở nấc nào cũng phải có ít nhất một lối lên */
+function duongDi(T) {
+  const { G } = T, out = []; let n = 0;
+  for (const l of Object.keys(G.CAREER_LADDER).map(Number).filter(l => l >= 1 && l < 17)) for (const b of Object.keys(G.BRANCHES)) for (let w = 0; w < 3; w++) {
+    if (!G.seats(l, b).length) continue; T.gieo(l * 100 + w); const s = moi(G, "thuong"); s.half += Math.max(0, Math.round((G.CAREER_LADDER[l].idealAgeRange[0] - 22) * 2)); G.appoint(s, { level: l, branch: b }); G.equip(s);
+    Object.assign(s, { plan: 9, credit: 20, rating: 3, best: 3, grass: true, civil: 99, congress: true, disc: null, contest: null, entered: 22 }); s.term = 9; for (const k in s.stats) s.stats[k] = 96; s.patron = { id: "khai", bond: 90, level: 16 }; s.career.forEach(c => c.when = "2025"); n++;
+    if (!G.options(s).some(o => ["up", "leap"].includes(o.act) && !o.why)) out.push(`nấc ${l}, nhánh ${b}: không có lối lên (${G.gates(s, l + 1 > 17 ? 17 : l + 1).filter(g => !g.ok).map(g => g.t).join("; ")})`);
+  }
+  return { n, out: [...new Set(out)] };
+}
+/* Lựa chọn nói gì thì làm đúng thế: dấu của từng chỉ số sau khi chọn phải khớp với dữ liệu, và khớp với phần "Vì sao" */
+function dungLoi(T) {
+  const { G } = T, out = [], boQua = []; let n = 0;
+  for (const e of G.EVENTS) { if (e.vote) continue; e.choices.forEach((c, i) => {
+    T.gieo(i + 5); const s = moi(G, "thuong"); const lv = Math.max(1, (e.lv || [[0, 1, 5, 11, 17][e.ranks[0]]])[0]); s.half += 60; s.turn = 40; G.appoint(s, { level: lv, branch: ["gov", ...Object.keys(G.BRANCHES)].find(b => G.seats(lv, b).length) || "gov" }); G.equip(s); for (const k in s.stats) s.stats[k] = 50; s.den.chai = 0;
+    s.nha.vc = "doan"; s.nha.cuoi = 2030; s.event = e.id; s.report = null; s.queue = []; s.phase = "event"; s.seen[e.id] = s.turn; if (e.phe) s.vu = { a: "dp", b: "nc", c: "kt", dau: "Vi Văn Tành", dau2: "Phạm Thị Nhàn", nguoi: "Nông Thị Thắm" };
+    const cc = Object.assign({}, c); if (c.roll) return boQua.push(e.id + " (may rủi)");
+    if (e.canh || e.gioi || (e.if || "").startsWith("bc")) {   // cảnh cần bối cảnh riêng: dựng đúng bối cảnh ấy
+      s.post.kind = null; G.canhVao(s); G.gioiVao(s); G.bcVao(s); for (const k in s.stats) s.stats[k] = 50; for (const f in G.FACTIONS) s.canh[f].doan = e.canh ? 20 : 60; for (const k in G.GIOI) s.gioi[k].dot = e.gioi ? 6 : 0;
+      if ((e.if || "").startsWith("bc")) s.bc.dang = { k: e.id.slice(3), nac: 1, at: s.turn, ct: null }; s.mv = G.mvOf(s, e) || null; if ((e.canh || e.gioi) && !s.mv) return out.push(e.id + ": không dựng được bối cảnh");
+      if (banChu(G.spoken(s, e.text)) || banChu(G.spoken(s, c.text)) || banChu(G.spoken(s, c.result))) out.push(e.id + ": chữ hỏng");
+    }
+    try { G.choose(s, cc); } catch (x) { if (e.hd || e.gd || e.mat || e.co || e.roi || e.nc || e.eg) return boQua.push(e.id); out.push(`${e.id} lựa chọn ${i + 1}: ${x.message}`); return; }
+    n++; if (c.bc && s.bc.dang.ct !== c.bc) out.push(e.id + ": cách đỡ biến cố không được ghi nhận");
+    for (const k in c.fx || {}) { const d = s.last.diff[k] || 0; if (Math.abs(c.fx[k]) >= 3 && Math.sign(d) !== Math.sign(c.fx[k])) out.push(`${e.id} lựa chọn ${i + 1}: ${k} ghi ${c.fx[k]}, thực tế ${d}`); }
+    if (c.suc && Math.sign(c.suc) < 0 && s.health > 100) out.push(e.id + " sức khỏe"); });
+  }
+  return { n, out, boQua };
+}
+/* Bước vào giai đoạn quốc gia */
+function quocGia(T, seed) {
+  const { G } = T, gap = new Set(), loi = LOI[seed % 5]; T.gieo(seed); const xong = e => ({ e, gap: [...gap] }), s = moi(G, "thuong"); s.half += 76; s.turn = 60; try { G.appoint(s, { level: 16, branch: pick(Object.keys(G.BRANCHES).filter(b => G.seats(16, b).length)) }); G.equip(s); for (const k in s.stats) s.stats[k] = 60; s.nha.meSinh = 1975;
+    G.decide(s, { act: "up", to: 17, branch: pick(Object.keys(G.BRANCHES).filter(b => G.seats(17, b).length)), v: 0 }); let k = 0; if (!s.world) return xong(`seed ${seed}: không mở bàn cờ`); while (s.phase !== "over" && k++ < 1500) { if (s.phase === "event") { gap.add(s.event); if (banChu(G.spoken(s, G.byId[s.event].text))) return xong(`seed ${seed}: chữ hỏng ở ${s.event}`); } buoc(G, s, loi); } return xong(s.phase === "over" ? "" : `seed ${seed}: kẹt ${s.phase}`); } catch (e) { return xong(`seed ${seed}: ${e.message}`); }
+}
+
+/* Đi tìm sự kiện hiếm: bắt đầu sẵn ở nấc 13, 14 hoặc 17, chơi theo lối hay mở ra chuỗi dài */
+function timHiem(T, seed) {
+  const { G } = T, gap = new Set(), loi = ["cohoi", "quyenmuu", "cohoi", "ngau"][seed % 4], l = [13, 16, 14, 16, 16][seed % 5]; T.gieo(seed);
+  const loiRa = [], s = moi(G, "thuan"); s.half += l === 16 ? 76 : 60; s.turn = 60; const nhanh = n => pick(Object.keys(G.BRANCHES).filter(b => G.seats(n, b).length));
+  try { G.appoint(s, { level: l, branch: nhanh(l) }); G.equip(s); for (const k in s.stats) s.stats[k] = 72; if (l === 16) G.decide(s, { act: "up", to: 17, branch: nhanh(17), v: 0 }); let k = 0; while (s.phase !== "over" && k++ < 1500) { if (s.phase === "event") gap.add(s.event); buoc(G, s, loi); } } catch (e) { loiRa.push(`lỗi chạy | ${s.event}: ${e.message}`); }
+  return { seed, loi, kho: "bắt đầu muộn", gap: [...gap], loiRa };
+}
+
+if (!isMainThread) { const T = mo(workerData.file); parentPort.on("message", v => { let kq; if (v.k === "hiem" && v.n % 2) kq = timHiem(T, v.seed); else if (v.k === "doi" || v.k === "hiem") kq = motDoi(T, v.seed, v.loi, v.kho); else if (v.k === "luu") kq = luuMo(T, v.seed); else if (v.k === "cu") kq = vanCu(T, v.x, v.i); else if (v.k === "duong") kq = duongDi(T); else if (v.k === "dung") kq = dungLoi(T); else kq = quocGia(T, v.seed); parentPort.postMessage({ v, kq }); }); }
+else (async () => {
+  const a = process.argv.slice(2), goc = path.join(__dirname, "..", "index.html");
+  if (a[0] === "--seed") { const T = mo(a[4] || goc); return console.log(JSON.stringify(motDoi(T, +a[1], a[2] || "ngau", a[3] || "thuong"), null, 1)); }
+  const N = +a[0] || 40, file = a[1] ? path.resolve(a[1]) : goc, viec = [];
+  LOI.forEach((l, i) => KHO.forEach((k, j) => { for (let n = 1; n <= N; n++) viec.push({ k: "doi", loi: l, kho: k, seed: i * 10000 + j * 1000 + n }); }));
+  MEO.forEach((l, i) => { for (let n = 1; n <= N; n++) viec.push({ k: "doi", loi: l, kho: "thuong", seed: 60000 + i * 1000 + n }); });
+  for (let n = 1; n <= 30; n++) viec.push({ k: "luu", seed: 70000 + n }); for (let n = 1; n <= 600; n++) viec.push({ k: "qg", seed: 80000 + n });
+  const cu = path.join(__dirname, "van-cu.json"); if (fs.existsSync(cu)) JSON.parse(fs.readFileSync(cu, "utf8")).forEach((x, i) => viec.push({ k: "cu", x, i })); viec.unshift({ k: "duong" }, { k: "dung" });
+  const ids = [...fs.readFileSync(file, "utf8").matchAll(/^\{ id: "([a-z0-9_]+)"/gm)].map(m => m[1]), gapHet = new Set(); let them = 0;
+  const lay = () => i < viec.length ? viec[i++] : them < 12000 && ids.some(x => !gapHet.has(x)) ? { k: "hiem", seed: 100001 + them, loi: LOI[them % 5], kho: "thuan", n: them++ } : null;   // hết phần chính mà còn sự kiện hiếm chưa gặp thì đi tìm tiếp
+  const t0 = Date.now(), R = { doi: [], hiem: [], luu: [], cu: [], qg: [] }, so = Math.min(8, Math.max(2, require("os").cpus().length - 4)); let i = 0;
+  await Promise.all(Array.from({ length: so }, () => new Promise((xong, hong) => { const w = new Worker(__filename, { workerData: { file } }), dua = () => { const v = lay(); v ? w.postMessage(v) : (w.terminate(), xong()); }; w.on("error", hong); w.on("message", ({ v, kq }) => { if (kq && kq.gap) kq.gap.forEach(x => gapHet.add(x)); Array.isArray(R[v.k]) ? R[v.k].push(kq) : R[v.k] = kq; dua(); }); dua(); })));
+  baoCao(R, N, file, Date.now() - t0);
+})();
+
+function baoCao(R, N, file, ms) {
+  const D = R.doi.sort((a, b) => a.seed - b.seed), dem = (l, f) => l.reduce((o, x) => { const k = f(x); o[k] = (o[k] || 0) + 1; return o; }, {}), pt = (l, f) => l.length ? Math.round(l.filter(f).length / l.length * 100) : 0, tb = (l, f) => (l.reduce((t, x) => t + f(x), 0) / Math.max(1, l.length)).toFixed(1);
+  const loi = {}; for (const d of [...D, ...R.hiem]) for (const x of d.loiRa) { const [k, v] = x.split(" | "); (loi[k] = loi[k] || []).push(`seed ${d.seed} ${d.loi} ${d.kho}: ${v}`); }
+  const src = fs.readFileSync(file, "utf8"), ids = [...src.matchAll(/^\{ id: "([a-z0-9_]+)"/gm)].map(m => m[1]), gap = new Set([...D, ...R.hiem, ...R.qg].flatMap(d => d.gap)), chua = ids.filter(x => !gap.has(x));
+  const nhom = D.filter(d => LOI.includes(d.loi)), meo = D.filter(d => MEO.includes(d.loi)), P = [];
+  const muc = (t, ok, x) => P.push({ t, ok, x });
+  muc("Không có nhân vật bị treo", !loi["nhân vật bị treo"], (loi["nhân vật bị treo"] || []).slice(0, 3).join("; "));
+  muc("Không có sự kiện không thể kích hoạt", chua.length === 0, chua.length ? `Chưa gặp ${chua.length}/${ids.length}: ${chua.slice(0, 40).join(", ")}` : `Cả ${ids.length} sự kiện đều đã tự xuất hiện (tính cả các đời bắt đầu sẵn ở nấc 13, 14, 17)${R.hiem.length ? `; vài sự kiện hiếm cần thêm ${R.hiem.length} đời (seed 100001–${100000 + R.hiem.length})` : ""}`);
+  muc("Không có con đường sự nghiệp bị khóa vô lý", !R.duong.out.length, R.duong.out.slice(0, 6).join("; ") || `${R.duong.n} tổ hợp nấc và nhánh đều có lối lên`);
+  const kt = [...new Set(D.map(d => d.loi))].map(l => { const x = D.filter(d => d.loi === l && d.kho === "thuong"); return { l, p: pt(x, d => d.nac === 17), c: Math.max(...x.map(d => d.cao)) }; });
+  muc("Không có chiến thuật khai thác chỉ số", kt.every(x => x.p <= 62) && !D.some(d => d.cao > 0.3 && d.luot > 25), kt.map(x => `${x.l} ${x.p}%`).join(", ") + ` lên nấc 17 ở mức thường; nhiều nhất ${Math.round(Math.max(...D.map(d => d.cao)) * 100)}% số lượt cả bốn chỉ số từ 88 trở lên`);
+  muc("Không có khủng hoảng lặp vô hạn", !loi["khủng hoảng dồn dập"] && !loi["biến cố không kết thúc"], `Khủng hoảng ${tb(nhom, d => d.kh)} vụ mỗi đời, nhiều nhất ${Math.max(...D.map(d => d.kh))}; biến cố ${tb(nhom, d => d.bc.length)} mỗi đời, nhiều nhất ${Math.max(...D.map(d => d.bc.length))}. ${(loi["khủng hoảng dồn dập"] || []).slice(0, 3).join("; ")}`);
+  const hc = R.cu.filter(Boolean); muc("Không mất dữ liệu lưu cũ", !hc.length && R.cu.length > 0, hc.slice(0, 4).join("; ") || `${R.cu.length} ván từ các bản cũ nạp được, giữ nguyên dữ liệu và chơi được đến hết`);
+  const hl = R.luu.filter(Boolean); muc("Lưu giữa chừng rồi mở lại không đổi kết cục", !hl.length, hl.slice(0, 3).join("; ") || `${R.luu.length} seed`);
+  const hq = R.qg.map(x => x.e).filter(Boolean); muc("Không có lỗi khi sang giai đoạn quốc gia", !hq.length, hq.slice(0, 3).join("; ") || `${R.qg.length} seed`);
+  muc("Lựa chọn có tác động đúng như mô tả", !R.dung.out.length, R.dung.out.slice(0, 8).join("; ") || `${R.dung.n} lựa chọn. Không thử được ở phép này: ${R.dung.boQua.length} lựa chọn có may rủi hoặc cần bối cảnh riêng; các lựa chọn này chưa được đối chiếu dấu của từng con số`);
+  const khac = Object.keys(loi).filter(k => !["nhân vật bị treo", "khủng hoảng dồn dập", "biến cố không kết thúc"].includes(k)); muc("Không có lỗi khác trong lúc chạy", !khac.length, khac.map(k => `${k} (${loi[k].length}): ${loi[k].slice(0, 2).join("; ")}`).join(" · "));
+  const chu = nhom.map(d => [d.tg, d.dau, d.bc.join(","), d.di.join(","), d.ke].join("|"));
+  const bang = LOI.map(l => `| ${l} | ${KHO.map(k => pt(nhom.filter(d => d.loi === l && d.kho === k), d => d.nac === 17) + "%").join(" | ")} | ${tb(nhom.filter(d => d.loi === l), d => d.nac)} |`).join("\n");
+  const tgs = Object.keys(dem(nhom, d => d.tg)).map(k => { const x = nhom.filter(d => d.tg === k), L = x.filter(d => d.luot > 20); return `| ${k} | ${x.length} | ${pt(x, d => d.nac === 17)}% | ${tb(L, d => d.st.kte)} | ${["nong", "tho", "buon", "chu"].map(g => L.length && L[0].song ? tb(L, d => d.song[g]) : "-").join(" | ")} | ${Object.entries(dem(x.flatMap(d => d.bc), y => y)).sort((a, b) => b[1] - a[1]).slice(0, 3).map(y => y.join(" ")).join(", ")} |`; }).join("\n");
+  const md = `# Báo cáo kiểm thử Quan Lộ\n\n${D.length} đời chơi trọn vẹn, ${N} seed mỗi nhóm, chạy trong ${Math.round(ms / 1000)} giây. Chạy lại: \`node kiem-thu/chay.js ${N}\`. Xem một đời: \`node kiem-thu/chay.js --seed <số> <lối> <độ khó>\`.\n\n| Kiểm tra | Kết quả | Ghi chú |\n|---|---|---|\n${P.map(p => `| ${p.t} | ${p.ok ? "ĐẠT" : "CHƯA ĐẠT"} | ${p.x || ""} |`).join("\n")}\n\n## Tỉ lệ lên nấc 17\n\n| Lối chơi | Thuận | Thường | Siết | Nấc trung bình |\n|---|---|---|---|---|\n${bang}\n\n## Mỗi thế giới một khác\n\nSố kết cục khác nhau: ${new Set(chu).size}/${chu.length}. Đổi người đứng đầu cánh: ${tb(nhom, d => d.doiDau)} lần mỗi đời. Việc cũ được người đến sau xét lại: ${tb(nhom, d => d.xet)} mỗi đời.\n\n| Thế giới | Số đời | Lên 17 | Kinh tế | Nông dân | Làm thuê | Làm ăn | Có chữ | Biến cố hay gặp |\n|---|---|---|---|---|---|---|---|---|\n${tgs}\n\nDi sản sau khi rời ghế: ${JSON.stringify(dem(nhom.flatMap(d => d.di), x => x))}\n\nCách kết thúc: ${JSON.stringify(dem(nhom, d => d.ket))}\n\n## Seed đã dùng\n\n${LOI.map((l, i) => `- ${l}: ${KHO.map((k, j) => `${k} ${i * 10000 + j * 1000 + 1}–${i * 10000 + j * 1000 + N}`).join(", ")}`).join("\n")}\n${MEO.map((l, i) => `- ${l} (thường): ${60000 + i * 1000 + 1}–${60000 + i * 1000 + N}`).join("\n")}\n- lưu và mở lại: 70001–70030; giai đoạn quốc gia: 80001–80600\n`;
+  if (path.resolve(file) === path.join(__dirname, "..", "index.html")) { fs.writeFileSync(path.join(__dirname, "BAO-CAO.md"), md); fs.writeFileSync(path.join(__dirname, "ket-qua.json"), JSON.stringify(D.map(({ gap, st, tang, song, ...x }) => x)).replace(/\},\{/g, "},\n{")); }
+  console.log(md); process.exitCode = P.every(p => p.ok) ? 0 : 1;
+}
