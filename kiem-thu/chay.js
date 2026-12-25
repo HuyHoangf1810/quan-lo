@@ -119,6 +119,14 @@ function quocGia(T, seed) {
     G.decide(s, { act: "up", to: 17, branch: pick(Object.keys(G.BRANCHES).filter(b => G.seats(17, b).length)), v: 0 }); let k = 0; if (!s.world) return xong(`seed ${seed}: không mở bàn cờ`); while (s.phase !== "over" && k++ < 1500) { if (s.phase === "event") { gap.add(s.event); if (banChu(G.spoken(s, G.byId[s.event].text))) return xong(`seed ${seed}: chữ hỏng ở ${s.event}`); } buoc(G, s, loi); } return xong(s.phase === "over" ? "" : `seed ${seed}: kẹt ${s.phase}`); } catch (e) { return xong(`seed ${seed}: ${e.message}`); }
 }
 
+/* Bốn lối ngân sách ở cấp quốc gia, cùng seed: không lối nào được áp đảo, và nợ phải có trần */
+const NS = { nguyen: b => { for (const k in b) b[k] = 100; }, dohet: b => { for (const k in b) b[k] = 150; }, cathet: b => { for (const k in b) b[k] = 50; }, dan: b => Object.assign(b, { kt: 150, as: 150, tt: 100, qp: 50, ng: 50 }) };
+function nganSach(T, seed, lo) {
+  const { G } = T; T.gieo(seed); const s = moi(G, "thuong"); s.half += 76; s.turn = 60; let no = 0, k = 0;
+  G.appoint(s, { level: 16, branch: "gov" }); G.equip(s); for (const x in s.stats) s.stats[x] = 60; G.decide(s, { act: "up", to: 17, branch: "gov", v: 0 });
+  while (s.phase !== "over" && k++ < 1500) { NS[lo](s.world.budget); if (s.world.siet) for (const x in s.world.budget) s.world.budget[x] = Math.min(75, s.world.budget[x]); buoc(G, s, LOI[seed % 5]); no = Math.max(no, s.world.no ?? -s.world.fund); }
+  return { lo, no, doi: !!s.flags.CA_DOI, ket: s.ending, st: s.stats };
+}
 /* Đi tìm sự kiện hiếm: bắt đầu sẵn ở nấc 13, 14 hoặc 17, chơi theo lối hay mở ra chuỗi dài */
 function timHiem(T, seed) {
   const { G } = T, gap = new Set(), loi = ["cohoi", "quyenmuu", "cohoi", "ngau"][seed % 4], l = [13, 16, 14, 16, 16][seed % 5]; T.gieo(seed);
@@ -127,7 +135,7 @@ function timHiem(T, seed) {
   return { seed, loi, kho: "bắt đầu muộn", gap: [...gap], loiRa };
 }
 
-if (!isMainThread) { const T = mo(workerData.file); parentPort.on("message", v => { let kq; if (v.k === "hiem" && v.n % 2) kq = timHiem(T, v.seed); else if (v.k === "doi" || v.k === "hiem") kq = motDoi(T, v.seed, v.loi, v.kho); else if (v.k === "luu") kq = luuMo(T, v.seed); else if (v.k === "cu") kq = vanCu(T, v.x, v.i); else if (v.k === "duong") kq = duongDi(T); else if (v.k === "dung") kq = dungLoi(T); else kq = quocGia(T, v.seed); parentPort.postMessage({ v, kq }); }); }
+if (!isMainThread) { const T = mo(workerData.file); parentPort.on("message", v => { let kq; if (v.k === "hiem" && v.n % 2) kq = timHiem(T, v.seed); else if (v.k === "doi" || v.k === "hiem") kq = motDoi(T, v.seed, v.loi, v.kho); else if (v.k === "ns") kq = nganSach(T, v.seed, v.lo); else if (v.k === "luu") kq = luuMo(T, v.seed); else if (v.k === "cu") kq = vanCu(T, v.x, v.i); else if (v.k === "duong") kq = duongDi(T); else if (v.k === "dung") kq = dungLoi(T); else kq = quocGia(T, v.seed); parentPort.postMessage({ v, kq }); }); }
 else (async () => {
   const a = process.argv.slice(2), goc = path.join(__dirname, "..", "index.html");
   if (a[0] === "--seed") { const T = mo(a[4] || goc); return console.log(JSON.stringify(motDoi(T, +a[1], a[2] || "ngau", a[3] || "thuong"), null, 1)); }
@@ -135,10 +143,11 @@ else (async () => {
   LOI.forEach((l, i) => KHO.forEach((k, j) => { for (let n = 1; n <= N; n++) viec.push({ k: "doi", loi: l, kho: k, seed: i * 10000 + j * 1000 + n }); }));
   MEO.forEach((l, i) => { for (let n = 1; n <= N; n++) viec.push({ k: "doi", loi: l, kho: "thuong", seed: 60000 + i * 1000 + n }); });
   for (let n = 1; n <= 30; n++) viec.push({ k: "luu", seed: 70000 + n }); for (let n = 1; n <= 600; n++) viec.push({ k: "qg", seed: 80000 + n });
+  for (const lo in NS) for (let n = 1; n <= 200; n++) viec.push({ k: "ns", lo, seed: 90000 + n });
   const cu = path.join(__dirname, "van-cu.json"); if (fs.existsSync(cu)) JSON.parse(fs.readFileSync(cu, "utf8")).forEach((x, i) => viec.push({ k: "cu", x, i })); viec.unshift({ k: "duong" }, { k: "dung" });
   const ids = [...fs.readFileSync(file, "utf8").matchAll(/^\{ id: "([a-z0-9_]+)"/gm)].map(m => m[1]), gapHet = new Set(); let them = 0;
   const lay = () => i < viec.length ? viec[i++] : them < 12000 && ids.some(x => !gapHet.has(x)) ? { k: "hiem", seed: 100001 + them, loi: LOI[them % 5], kho: "thuan", n: them++ } : null;   // hết phần chính mà còn sự kiện hiếm chưa gặp thì đi tìm tiếp
-  const t0 = Date.now(), R = { doi: [], hiem: [], luu: [], cu: [], qg: [] }, so = Math.min(8, Math.max(2, require("os").cpus().length - 4)); let i = 0;
+  const t0 = Date.now(), R = { doi: [], ns: [], hiem: [], luu: [], cu: [], qg: [] }, so = Math.min(8, Math.max(2, require("os").cpus().length - 4)); let i = 0;
   await Promise.all(Array.from({ length: so }, () => new Promise((xong, hong) => { const w = new Worker(__filename, { workerData: { file } }), dua = () => { const v = lay(); v ? w.postMessage(v) : (w.terminate(), xong()); }; w.on("error", hong); w.on("message", ({ v, kq }) => { if (kq && kq.gap) kq.gap.forEach(x => gapHet.add(x)); Array.isArray(R[v.k]) ? R[v.k].push(kq) : R[v.k] = kq; dua(); }); dua(); })));
   baoCao(R, N, file, Date.now() - t0);
 })();
@@ -154,6 +163,8 @@ function baoCao(R, N, file, ms) {
   muc("Không có con đường sự nghiệp bị khóa vô lý", !R.duong.out.length, R.duong.out.slice(0, 6).join("; ") || `${R.duong.n} tổ hợp nấc và nhánh đều có lối lên`);
   const kt = [...new Set(D.map(d => d.loi))].map(l => { const x = D.filter(d => d.loi === l && d.kho === "thuong"); return { l, p: pt(x, d => d.nac === 17), c: Math.max(...x.map(d => d.cao)) }; });
   muc("Không có chiến thuật khai thác chỉ số", kt.every(x => x.p <= 62) && !D.some(d => d.cao > 0.3 && d.luot > 25), kt.map(x => `${x.l} ${x.p}%`).join(", ") + ` lên nấc 17 ở mức thường; nhiều nhất ${Math.round(Math.max(...D.map(d => d.cao)) * 100)}% số lượt cả bốn chỉ số từ 88 trở lên`);
+  const ns = Object.keys(NS).map(l => { const x = R.ns.filter(y => y.lo === l); return { l, p: pt(x, y => y.doi), no: Math.max(...x.map(y => y.no)), dan: tb(x, y => y.st.dan) }; }), nsMax = ns.slice().sort((a, b) => b.p - a.p);
+  muc("Không lối ngân sách nào áp đảo, nợ có trần", nsMax[0].p - nsMax[1].p <= 10 && ns.every(x => x.no <= 260), ns.map(x => `${x.l}: ở lại cuối đời ${x.p}%, nợ cao nhất ${x.no}, Dân tâm ${x.dan}`).join("; "));
   muc("Không có khủng hoảng lặp vô hạn", !loi["khủng hoảng dồn dập"] && !loi["biến cố không kết thúc"], `Khủng hoảng ${tb(nhom, d => d.kh)} vụ mỗi đời, nhiều nhất ${Math.max(...D.map(d => d.kh))}; biến cố ${tb(nhom, d => d.bc.length)} mỗi đời, nhiều nhất ${Math.max(...D.map(d => d.bc.length))}. ${(loi["khủng hoảng dồn dập"] || []).slice(0, 3).join("; ")}`);
   const hc = R.cu.filter(Boolean); muc("Không mất dữ liệu lưu cũ", !hc.length && R.cu.length > 0, hc.slice(0, 4).join("; ") || `${R.cu.length} ván từ các bản cũ nạp được, giữ nguyên dữ liệu và chơi được đến hết`);
   const hl = R.luu.filter(Boolean); muc("Lưu giữa chừng rồi mở lại không đổi kết cục", !hl.length, hl.slice(0, 3).join("; ") || `${R.luu.length} seed`);
@@ -163,7 +174,7 @@ function baoCao(R, N, file, ms) {
   const chu = nhom.map(d => [d.tg, d.dau, d.bc.join(","), d.di.join(","), d.ke].join("|"));
   const bang = LOI.map(l => `| ${l} | ${KHO.map(k => pt(nhom.filter(d => d.loi === l && d.kho === k), d => d.nac === 17) + "%").join(" | ")} | ${tb(nhom.filter(d => d.loi === l), d => d.nac)} |`).join("\n");
   const tgs = Object.keys(dem(nhom, d => d.tg)).map(k => { const x = nhom.filter(d => d.tg === k), L = x.filter(d => d.luot > 20); return `| ${k} | ${x.length} | ${pt(x, d => d.nac === 17)}% | ${tb(L, d => d.st.kte)} | ${["nong", "tho", "buon", "chu"].map(g => L.length && L[0].song ? tb(L, d => d.song[g]) : "-").join(" | ")} | ${Object.entries(dem(x.flatMap(d => d.bc), y => y)).sort((a, b) => b[1] - a[1]).slice(0, 3).map(y => y.join(" ")).join(", ")} |`; }).join("\n");
-  const md = `# Báo cáo kiểm thử Quan Lộ\n\n${D.length} đời chơi trọn vẹn, ${N} seed mỗi nhóm, chạy trong ${Math.round(ms / 1000)} giây. Chạy lại: \`node kiem-thu/chay.js ${N}\`. Xem một đời: \`node kiem-thu/chay.js --seed <số> <lối> <độ khó>\`.\n\n| Kiểm tra | Kết quả | Ghi chú |\n|---|---|---|\n${P.map(p => `| ${p.t} | ${p.ok ? "ĐẠT" : "CHƯA ĐẠT"} | ${p.x || ""} |`).join("\n")}\n\n## Tỉ lệ lên nấc 17\n\n| Lối chơi | Thuận | Thường | Siết | Nấc trung bình |\n|---|---|---|---|---|\n${bang}\n\n## Mỗi thế giới một khác\n\nSố kết cục khác nhau: ${new Set(chu).size}/${chu.length}. Đổi người đứng đầu cánh: ${tb(nhom, d => d.doiDau)} lần mỗi đời. Việc cũ được người đến sau xét lại: ${tb(nhom, d => d.xet)} mỗi đời.\n\n| Thế giới | Số đời | Lên 17 | Kinh tế | Nông dân | Làm thuê | Làm ăn | Có chữ | Biến cố hay gặp |\n|---|---|---|---|---|---|---|---|---|\n${tgs}\n\nDi sản sau khi rời ghế: ${JSON.stringify(dem(nhom.flatMap(d => d.di), x => x))}\n\nCách kết thúc: ${JSON.stringify(dem(nhom, d => d.ket))}\n\n## Seed đã dùng\n\n${LOI.map((l, i) => `- ${l}: ${KHO.map((k, j) => `${k} ${i * 10000 + j * 1000 + 1}–${i * 10000 + j * 1000 + N}`).join(", ")}`).join("\n")}\n${MEO.map((l, i) => `- ${l} (thường): ${60000 + i * 1000 + 1}–${60000 + i * 1000 + N}`).join("\n")}\n- lưu và mở lại: 70001–70030; giai đoạn quốc gia: 80001–80600\n`;
+  const md = `# Báo cáo kiểm thử Quan Lộ\n\n${D.length} đời chơi trọn vẹn, ${N} seed mỗi nhóm, chạy trong ${Math.round(ms / 1000)} giây. Chạy lại: \`node kiem-thu/chay.js ${N}\`. Xem một đời: \`node kiem-thu/chay.js --seed <số> <lối> <độ khó>\`.\n\n| Kiểm tra | Kết quả | Ghi chú |\n|---|---|---|\n${P.map(p => `| ${p.t} | ${p.ok ? "ĐẠT" : "CHƯA ĐẠT"} | ${p.x || ""} |`).join("\n")}\n\n## Tỉ lệ lên nấc 17\n\n| Lối chơi | Thuận | Thường | Siết | Nấc trung bình |\n|---|---|---|---|---|\n${bang}\n\n## Mỗi thế giới một khác\n\nSố kết cục khác nhau: ${new Set(chu).size}/${chu.length}. Đổi người đứng đầu cánh: ${tb(nhom, d => d.doiDau)} lần mỗi đời. Việc cũ được người đến sau xét lại: ${tb(nhom, d => d.xet)} mỗi đời.\n\n| Thế giới | Số đời | Lên 17 | Kinh tế | Nông dân | Làm thuê | Làm ăn | Có chữ | Biến cố hay gặp |\n|---|---|---|---|---|---|---|---|---|\n${tgs}\n\nDi sản sau khi rời ghế: ${JSON.stringify(dem(nhom.flatMap(d => d.di), x => x))}\n\nCách kết thúc: ${JSON.stringify(dem(nhom, d => d.ket))}\n\n## Seed đã dùng\n\n${LOI.map((l, i) => `- ${l}: ${KHO.map((k, j) => `${k} ${i * 10000 + j * 1000 + 1}–${i * 10000 + j * 1000 + N}`).join(", ")}`).join("\n")}\n${MEO.map((l, i) => `- ${l} (thường): ${60000 + i * 1000 + 1}–${60000 + i * 1000 + N}`).join("\n")}\n- lưu và mở lại: 70001–70030; giai đoạn quốc gia: 80001–80600; ngân sách: 90001–90200 cho cả bốn lối\n`;
   if (path.resolve(file) === path.join(__dirname, "..", "index.html")) { fs.writeFileSync(path.join(__dirname, "BAO-CAO.md"), md); fs.writeFileSync(path.join(__dirname, "ket-qua.json"), JSON.stringify(D.map(({ gap, st, tang, song, ...x }) => x)).replace(/\},\{/g, "},\n{")); }
   console.log(md); process.exitCode = P.every(p => p.ok) ? 0 : 1;
 }

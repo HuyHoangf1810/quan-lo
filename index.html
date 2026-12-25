@@ -5855,6 +5855,7 @@ const byId = Object.fromEntries(EVENTS.map(e => [e.id, e]));
 const clamp = v => Math.max(0, Math.min(100, Math.round(v)));
 const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 
+const BAN = 3;   // phiên bản dữ liệu lưu; ván mới mang sẵn số này nên không bao giờ bị coi là ván cũ
 function newGame(name, path, mem, life) {
   path = ENTRY_PATHS[path] ? path : "thi";
   const P = ENTRY_PATHS[path];
@@ -5868,7 +5869,7 @@ function newGame(name, path, mem, life) {
     news: [], pending: null, notice: null, move: null,
     career: [{ title: "Tốt nghiệp đại học, chưa có biên chế", level: 0, branch: "gov", when: "2025", age: 22 }],
     people: {}, fac: { dp: 0, nc: 0, kt: 0 }, gone: {},   // ơn oán, xem PHẦN 3B
-    used: {}, world: null,   // con bài đã đánh · bàn cờ các nước, xem PHẦN 3C
+    ban: BAN, used: {}, world: null,   // con bài đã đánh · bàn cờ các nước, xem PHẦN 3C
     event: null, origin: null, last: null, phase: "event", ending: null,
   };
   if (life && life.cu && life.cu.length) s.cu = life.cu;
@@ -6344,7 +6345,7 @@ function startWorld(s) {
     const N = NATIONS[k], p = N.plots && N.plots[0];
     nat[k] = { rel: N.rel, power: N.power || 0, plot: p ? { i: 0, step: p.start, known: !!p.known } : null, rest: 0, trade: false, pact: false };
   }
-  s.world = { pc: 24, fund: 30, stand: 42, moves: 2, budget: Object.fromEntries(Object.keys(BUDGET).map(k => [k, 100])), nat, news: [], done: [], note: null };
+  s.world = { pc: 24, fund: 30, stand: 42, moves: 2, budget: Object.fromEntries(Object.keys(BUDGET).map(k => [k, 100])), nat, news: [], done: [], note: null, no: 0, siet: false };
 }
 const low1 = t => t[0].toLowerCase() + t.slice(1);
 const bounded = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -6378,7 +6379,7 @@ function applyWorld(s, p) {
   if (p.co) out.push(...applyCo(s, p.co));
   if (p.stand) addStand(s, p.stand);
   if (p.pc) w.pc = bounded(w.pc + p.pc, 0, 100);
-  if (p.fund) w.fund = Math.round(w.fund + p.fund);
+  if (p.fund) quyNo(s, p.fund);
   return out;
 }
 
@@ -6449,23 +6450,36 @@ function playCard(s, f, how) {
   }
 }
 
+/* Ngân khố: quỹ không âm được. Thiếu thì thành nợ, nợ có lãi, và có một mức mà người cho vay ngồi vào bàn thay ta */
+const NO = { lai: 0.025, tran: 150, thoat: 110, du: 20, muc: 75, hut: 2 };   // hut: từ bộ thứ ba được rót thêm trở đi thì không đủ người làm, hiệu quả giảm một nửa
+function quyNo(s, d) {   // cộng d vào quỹ; thiếu thì vay, dư nhiều thì trả bớt
+  const w = s.world; w.fund = Math.round(w.fund + d); let vay = 0;
+  if (w.fund < 0) { vay = -w.fund; w.no += vay; w.fund = 0; }
+  else if (w.no > 0 && w.fund > NO.du) { const tra = Math.min(w.no, Math.round((w.fund - NO.du) / 2)); w.no -= tra; w.fund -= tra; }
+  return vay;
+}
+const sucHut = (s, k) => { const w = s.world, l = Object.keys(BUDGET).filter(x => w.budget[x] > 100).sort((a, b) => w.budget[b] - w.budget[a]); return l.indexOf(k) >= NO.hut ? 0.5 : 1; };
 /* Dự báo những gì chắc chắn đổi khi kết thúc quý */
 function forecast(s) {
   const w = s.world, d = {};
   const income = 28 + s.stats.kte * 0.4 + 4 * Object.values(w.nat).filter(n => n.trade).length;
-  const cost = Object.keys(BUDGET).reduce((t, k) => t + BUDGET[k].cost * w.budget[k] / 100, 0);
-  for (const k in BUDGET) if (BUDGET[k].stat) { const x = (w.budget[k] - 100) / 25; d[BUDGET[k].stat] = x < 0 ? Math.round(x * 1.5) : x; }
+  const lai = Math.round((w.no || 0) * NO.lai), cost = lai + Object.keys(BUDGET).reduce((t, k) => t + BUDGET[k].cost * w.budget[k] / 100, 0);
+  for (const k in BUDGET) if (BUDGET[k].stat) { const x = (w.budget[k] - 100) / 25; const y = x * sucHut(s, k) * bounded((112 - s.stats[BUDGET[k].stat]) / 55, 0.1, 1); d[BUDGET[k].stat] = x < 0 ? Math.round(x * 1.5) : Math.round(y); }   // chỗ đã tốt sẵn thì thêm tiền cũng ít thấy thêm
   if (lifelong(s)) for (const k in LIFELONG.wear) d[k] = (d[k] || 0) + LIFELONG.wear[k];   // ngồi lâu thì người ta quen mặt
   const fund = Math.round(income - cost);
   if (w.fund + fund < 0) d.kte = (d.kte || 0) - 4;
-  return { income: Math.round(income), cost: Math.round(cost), fund, stats: d, debt: w.fund + fund < 0,
+  return { income: Math.round(income), cost: Math.round(cost), lai, fund, stats: d, debt: w.fund + fund < 0,
     pc: Math.round(5 + s.stats.quyen / 25 + (w.budget.ng - 100) / 25) };
 }
 function endQuarter(s) {
   const w = s.world, f = forecast(s), news = [];
-  w.fund += f.fund; w.pc = bounded(w.pc + f.pc, 0, 100);
+  const vay = quyNo(s, f.fund); w.pc = bounded(w.pc + f.pc, 0, 100);
   for (const k in f.stats) s.stats[k] = clamp(s.stats[k] + f.stats[k]);
-  if (f.debt) { addStand(s, -2); news.push({ t: "Quỹ âm. Bộ Tài chính phải vay nóng, lãi suất do người cho vay đọc.", c: "b" }); }
+  if (vay) { addStand(s, -2); news.push({ t: `Quỹ cạn. Bộ Tài chính vay thêm ${vay} nghìn tỷ, lãi suất do người cho vay đọc.`, c: "b" }); }
+  if (!w.siet && w.no >= NO.tran) { w.siet = true; news.unshift({ t: `Nợ đã ${w.no} nghìn tỷ. Người cho vay cử ba người sang ngồi ở Bộ Tài chính, rất lịch sự. Từ nay không bộ nào được chi quá ${NO.muc}%, cho đến khi nợ xuống dưới ${NO.thoat}.`, c: "b" }); }
+  else if (w.siet && w.no < NO.thoat) { w.siet = false; news.unshift({ t: "Ba người của bên cho vay về nước. Họ để lại một chậu cây và một bản đánh giá.", c: "g" }); }
+  else if (!w.siet && w.no >= NO.tran * 0.7) news.push({ t: `Nợ ${w.no} nghìn tỷ. Người cho vay bắt đầu hỏi thăm sức khỏe đồng chí.`, c: "k" });
+  if (w.siet) for (const k in w.budget) w.budget[k] = Math.min(w.budget[k], NO.muc);
   for (const id in w.nat) {
     const n = w.nat[id], N = NATIONS[id];
     if (w.budget.ng !== 100) warm(s, id, (w.budget.ng - 100) / 25);
@@ -7770,6 +7784,7 @@ function equip(s) {
   if (!s.nha) s.nha = newHome(s);   // ván lưu từ bản trước khi có gia đình
   if (!s.den) s.den = den0(s);
   if (!s.cua) s.cua = [];
+  if (s.world && s.world.no === undefined) { s.world.no = Math.min(120, Math.max(0, -s.world.fund)); s.world.fund = Math.max(0, s.world.fund); s.world.siet = false; }   // ván lưu cũ: quỹ âm thành nợ, phần quá lớn được xóa
   gioiVao(s); bcVao(s); if (!s.tg) s.tg = { k: "cu", chia: CHIA_KTE, nhip: {}, xet: 0, lean: {}, ban: {} };
   if (!s.hd) s.hd = { rank: 0, nghi: 2, ng: {} };
   return s;
@@ -9020,7 +9035,7 @@ function bcGay(s, p, m) {   // một chặng: chỉ phần thiệt mới nhân v
   const f = o => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, v < 0 ? Math.round(v * m) : v]));
   nudge(s, f(p.fx)); tangDoi(s, f(p.tang)); if (p.suc) s.health = bounded(healthOf(s) + p.suc * m, 5, 100);
   if (p.doi) for (const c of s.crew) c.loyal = bounded(c.loyal - p.doi * m, 0, 100);
-  if (s.world) { if (p.fund) s.world.fund += Math.round(p.fund * m); if (p.stand) addStand(s, p.stand * m); }
+  if (s.world) { if (p.fund) quyNo(s, p.fund * m); if (p.stand) addStand(s, p.stand * m); }
 }
 function bcTurn(s) {
   if (!s.post.level) return; const B = bcVao(s), X = B.dang;
@@ -9261,11 +9276,11 @@ if (typeof document !== "undefined") {
   const GAN = "quan-lo-gan";
   function ghiGan() { const o = read(SAVE, null); if (o && o.seen && o.turn > 3) write(GAN, [[...Object.keys(o.seen), ...(o.sideSeen || [])], ...read(GAN, [])].slice(0, 2)); }
   const wipe = () => { ghiGan(); try { localStorage.removeItem(SAVE); } catch (e) {} };
-  const HONG = SAVE + "-hong", TRUOC = SAVE + "-truoc", BAN = 2;   // BAN: phiên bản dữ liệu lưu; TRUOC: bản gốc ngay trước khi nâng cấp; HONG: ván không nạp được, giữ nguyên để cứu
+  const HONG = SAVE + "-hong", TRUOC = SAVE + "-truoc";   // TRUOC: bản gốc ngay trước khi nâng cấp; HONG: ván không nạp được, giữ nguyên để cứu
   function load() {
     let raw = null; try { raw = localStorage.getItem(SAVE); } catch (e) {}
     const s = napVan(raw);
-    try { if (raw && raw !== "null" && !s) localStorage.setItem(HONG, raw); else if (s && s.ban !== BAN) { localStorage.setItem(TRUOC, raw); s.ban = BAN; } } catch (e) {}
+    try { if (raw && raw !== "null" && !s) localStorage.setItem(HONG, raw); else if (s && s.ban !== BAN) { localStorage.setItem(TRUOC, raw); s.ban = BAN; localStorage.setItem(SAVE, JSON.stringify(s)); } } catch (e) {}
     return s;
   }
   const giuHong = () => { try { return localStorage.getItem(HONG); } catch (e) { return null; } };
@@ -9465,17 +9480,17 @@ if (typeof document !== "undefined") {
     const w = S.world, F = forecast(S);
     const total = h("div.total", null);
     const sum = () => { const f = forecast(S); total.replaceChildren(
-      h("span", null, "Thu ", h("b", null, `${f.income}`)), h("span", null, "Chi ", h("b", null, `${f.cost}`)),
+      h("span", null, "Thu ", h("b", null, `${f.income}`)), h("span", null, "Chi ", h("b", null, `${f.cost}`), f.lai > 0 && `, có ${f.lai} tiền lãi`), w.no > 0 && h("span", null, "Nợ ", h("b." + (w.no >= NO.tran * 0.7 ? "b" : "k"), null, String(w.no)), ` trên ${NO.tran}`),
       h("span", null, f.fund < 0 ? "Hụt " : "Dư ", h("b." + (f.fund < 0 ? "b" : "g"), null, `${Math.abs(f.fund)} nghìn tỷ mỗi ${per()}`)),
-      h("span", null, `Quỹ cuối ${per()} `, h("b." + (f.debt ? "b" : "g"), null, String(w.fund + f.fund)))); };
+      h("span", null, `Quỹ cuối ${per()} `, h("b." + (f.debt ? "b" : "g"), null, f.debt ? `cạn, vay thêm ${-(w.fund + f.fund)}` : String(w.fund + f.fund)))); };
     const rows = Object.keys(BUDGET).map(k => { const B = BUDGET[k], say = h("small"), val = h("b");
       const show = () => { const v = w.budget[k]; val.textContent = v + "%"; say.textContent = v > 100 ? perOf(B.hi) : v < 100 ? perOf(B.lo) : "Đủ dùng, không tăng không giảm."; say.className = v > 100 ? "g" : v < 100 ? "b" : "k"; };
-      const r = h("input", { type: "range", min: 50, max: 150, step: 25, value: w.budget[k], disabled: !!S.ending, "aria-label": B.name });
+      const r = h("input", { type: "range", min: 50, max: w.siet ? NO.muc : 150, step: 25, value: w.budget[k], disabled: !!S.ending, "aria-label": B.name });
       r.oninput = () => { w.budget[k] = +r.value; show(); sum(); save(); renderTop(); };
       show(); return h("div.bud", null, h("label", null, B.name, h("small", null, `${B.cost} nghìn tỷ ở mức 100%`)), r, val, say); });
     sum();
     main.replaceChildren(tabs(), h("section.panel", null, h("h2", null, "Ngân sách năm bộ"),
-      h("p.k", null, "Kéo trên 100% để đầu tư mạnh, dưới 100% để tiết kiệm. Cắt thì đau hơn thêm. Quỹ âm thì phải vay nóng: Kinh tế và Vị thế cùng giảm."), total, rows,
+      h("p.k", null, "Kéo trên 100% để đầu tư mạnh, dưới 100% để tiết kiệm. Cắt thì đau hơn thêm. Rót cho quá hai bộ một lúc thì không đủ người làm, từ bộ thứ ba chỉ được nửa hiệu quả. Quỹ cạn thì phải vay, nợ có lãi, và nợ quá cao thì người cho vay quyết thay."), total, rows,
       h("p.k", null, `Có hiệu lực khi bấm Kết thúc ${per()}.`)));
   }
   const renderCards = () => main.replaceChildren(tabs(), h("section.panel", null, h("h2", null, "Con bài trong tay"),
