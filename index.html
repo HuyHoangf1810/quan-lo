@@ -7412,7 +7412,7 @@ const TIENG = {
 const TIENG_XET = { gan: 10, tu: 5, phan: 0.5 };
 const tiengOf = s => TIENG[s.tieng] || null;
 const giuLai = s => s.tieng === "kytri" ? khoOf(s).giu || 0 : 0;   // làm được việc thì cấp trên muốn giữ ở chỗ cũ: xét bổ nhiệm cần thêm Quyền lực
-const tiengChu = s => tiengOf(s).text + (giuLai(s) ? ` Xét bổ nhiệm cũng cần thêm ${giuLai(s)} điểm Quyền lực.` : "");
+const tiengChu = s => tiengOf(s).text + (giuLai(s) ? ` Xét bổ nhiệm cũng cần thêm ${giuLai(s)} điểm Quyền lực.` : "") + (s.tieng === "quyenmuu" && khoOf(s).matMuu ? " Ở thời thuận, lúc sai cũng không được nhẹ tay như người khác: chẳng ai đứng ra nói đỡ." : "");
 function ngheTieng(s) {   // tính lại sau mỗi việc công; trả về lời kể nếu vừa đổi tiếng
   const l = s.log.filter(x => x.st && !x.rieng).slice(-TIENG_XET.gan), old = s.tieng || "";
   const k = l.length < TIENG_XET.tu ? "" : Object.keys(TIENG).find(k => l.filter(x => x.st === k).length > l.length * TIENG_XET.phan) || "";
@@ -7423,7 +7423,7 @@ function ngheTieng(s) {   // tính lại sau mỗi việc công; trả về lờ
 /* Mọi điểm cộng trừ đều đi qua đây: định lực, thời cuộc, trọng tâm, người giỏi trong ê-kíp */
 function scale(s, k, v) {
   const sky = SKY[s.sky.k], F = focusOf(s), T = tiengOf(s) || {};
-  if (v < 0) return v * muaLoi(s, "lose") * (s.nangCu || 1) * nangCao(s) * vanNhan(s, "lose", k) * ((T.lose || {})[k] || 1) * khoOf(s).mat * (k === "quyen" || k === "toan" ? 1 - 0.05 * (skillOf(s, "dinhLuc") - 1) : 1) * ((sky.lose || {})[k] || 1);
+  if (v < 0) return v * muaLoi(s, "lose") * (s.nangCu || 1) * nangCao(s) * vanNhan(s, "lose", k) * ((T.lose || {})[k] || 1) * (s.tieng === "quyenmuu" && khoOf(s).matMuu || khoOf(s).mat) * (k === "quyen" || k === "toan" ? 1 - 0.05 * (skillOf(s, "dinhLuc") - 1) : 1) * ((sky.lose || {})[k] || 1);
   return v * (s.loiNay && !PRIVATE(byId[s.event]) && ((k === "dan" || k === "kte") && dangKhang(s) || k === "quyen" && dangRong(s)) ? 0.5 : 1) * (k === "quyen" && s.stats.quyen > 70 ? Math.min(1, muaLoi(s, "gain")) : muaLoi(s, "gain")) * (s.loiNay === "cohoi" && k !== "quyen" && !PRIVATE(byId[s.event]) ? TAC.duoc : 1) * vanNhan(s, "gain", k) * ((T.gain || {})[k] || 1) * ((sky.gain || {})[k] || 1) * (F && F.up[k] || 1) * (k === "kte" && s.crew.some(c => c.kind === "gioi") ? 1.15 : 1);
 }
 
@@ -10729,9 +10729,9 @@ const gcMemo = s => EVENTS.filter(e => /^gc_/.test(e.id) && e.id in s.seen).slic
 /* =====================================================================
    PHẦN 3H. ĐỘ KHÓ, NGƯỜI CŨ, HẬU CHUYỆN, MỞ DẦN BÀN LÀM VIỆC
    ===================================================================== */
-/* ----- Độ khó: mat nhân vào mọi điểm bị trừ, doi cộng vào nhịp ra tay của đối thủ, phai là tốc độ điểm trên 60 tự giảm mỗi lượt, van là số vận mỗi đời (PHẦN 3Y), giu là Quyền lực cần thêm khi xét bổ nhiệm người có tiếng làm được việc (xem giuLai), phieu là số lần dò ý và gặp riêng trước biểu quyết, xm là số lượt xác minh mỗi nhiệm kỳ, cung là giá và nhịp của lối làm quá cứng (PHẦN 3AB) ----- */
+/* ----- Độ khó: mat nhân vào mọi điểm bị trừ, matMuu thay cho mat khi có tiếng là kín, doi cộng vào nhịp ra tay của đối thủ, phai là tốc độ điểm trên 60 tự giảm mỗi lượt, van là số vận mỗi đời (PHẦN 3Y), giu là Quyền lực cần thêm khi xét bổ nhiệm người có tiếng làm được việc (xem giuLai), phieu là số lần dò ý và gặp riêng trước biểu quyết, xm là số lượt xác minh mỗi nhiệm kỳ, cung là giá và nhịp của lối làm quá cứng (PHẦN 3AB) ----- */
 const KHO = {
-  thuan:  { name: "Thời thuận", mat: 0.92, doi: -0.12, giu: 8, phieu: [3, 3], cung: [6, 3], phai: 0.02, tag: "Nhẹ tay", text: "Sai thì mất ít điểm hơn, đối thủ ra tay chậm. Hợp với lần chơi đầu, hoặc khi muốn đọc chuyện." },
+  thuan:  { name: "Thời thuận", mat: 0.92, matMuu: 1.05, doi: -0.12, giu: 8, phieu: [3, 3], cung: [6, 3], phai: 0.02, tag: "Nhẹ tay", text: "Sai thì mất ít điểm hơn, đối thủ ra tay chậm. Hợp với lần chơi đầu, hoặc khi muốn đọc chuyện." },
   thuong: { name: "Thời thường", mat: 1.15, doi: 0, giu: 2, phieu: [2, 3], cung: [2, 5], gia: 0.25, cao: 0.007, lung: 34, phai: 0.05, tag: "Mặc định", text: "Đúng sai đều có giá của nó. Điểm cao bỏ đấy thì phai, điểm thấp ba lượt liền thì mất ghế, đang bị kỷ luật mà lại phạm thì nặng hơn. Lên được nấc cao nhất thì phải vừa khéo vừa may." },
   siet:   { name: "Thời siết", mat: 1.3, doi: 0.12, giu: 2, phieu: [2, 2], cung: [3, 6], gia: 0.3, cao: 0.004, lung: 34, phai: 0.07, tag: "Khó", text: "Mỗi lần sai mất nhiều điểm hơn, đối thủ ra tay nhanh, điểm cao phai nhanh. Sai hai lần liền thì khó gượng lại." },
   loan:   { name: "Thời loạn", mat: 1.45, doi: 0.2, giu: 2, phieu: [2, 2], cung: [3, 6], xm: 1, gia: 0.35, cao: 0.008, lung: 36, phai: 0.08, van: 2, tag: "Rất khó", text: "Hai vận cùng lúc, điểm cao phai rất nhanh, mỗi lần sai đều đau. Đi được đến tỉnh đã là một đời đáng kể." },
