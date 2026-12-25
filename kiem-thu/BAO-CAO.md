@@ -1,6 +1,6 @@
 # Báo cáo kiểm thử Quan Lộ
 
-2400 đời chơi trọn vẹn, 120 seed mỗi nhóm, chạy trong 38 giây. Chạy lại: `node kiem-thu/chay.js 120`. Xem một đời: `node kiem-thu/chay.js --seed <số> <lối> <độ khó>`.
+2400 đời chơi trọn vẹn, 120 seed mỗi nhóm, chạy trong 47 giây. Chạy lại: `node kiem-thu/chay.js 120`. Xem một đời: `node kiem-thu/chay.js --seed <số> <lối> <độ khó>`.
 
 | Kiểm tra | Kết quả | Ghi chú |
 |---|---|---|
@@ -10,10 +10,12 @@
 | Không có chiến thuật khai thác chỉ số | ĐẠT | ngau 4%, kytri 47%, thanhliem 8%, quyenmuu 33%, cohoi 8%, toithieu 23%, chinha 53%, luonolai 0%, luonnhan 23%, luontuchoi 0% lên nấc 17 ở mức thường; nhiều nhất 0% số lượt cả bốn chỉ số từ 88 trở lên |
 | Không lối ngân sách nào áp đảo, nợ có trần | ĐẠT | nguyen: ở lại cuối đời 1%, nợ cao nhất 180, Dân tâm 63.5; dohet: ở lại cuối đời 5%, nợ cao nhất 180, Dân tâm 68.4; cathet: ở lại cuối đời 0%, nợ cao nhất 0, Dân tâm 33.0; dan: ở lại cuối đời 3%, nợ cao nhất 121, Dân tâm 74.4; thuecao: ở lại cuối đời 1%, nợ cao nhất 131, Dân tâm 62.8 |
 | Không có khủng hoảng lặp vô hạn | ĐẠT | Khủng hoảng 0.9 vụ mỗi đời, nhiều nhất 4; biến cố 1.1 mỗi đời, nhiều nhất 5.  |
-| Không mất dữ liệu lưu cũ | ĐẠT | 25 ván từ các bản cũ nạp được, giữ nguyên dữ liệu và chơi được đến hết |
+| Không mất dữ liệu lưu cũ | ĐẠT | 45 ván từ các bản cũ nạp được, giữ nguyên dữ liệu và chơi được đến hết |
 | Lưu giữa chừng rồi mở lại không đổi kết cục | ĐẠT | 30 seed |
 | Không có lỗi khi sang giai đoạn quốc gia | ĐẠT | 600 seed |
 | Lựa chọn có tác động đúng như mô tả | ĐẠT | 1134 lựa chọn. Không thử được ở phép này: 84 lựa chọn có may rủi hoặc cần bối cảnh riêng; các lựa chọn này chưa được đối chiếu dấu của từng con số |
+| Các lớp nối với nhau đúng nhân quả | ĐẠT | 10 phép thử, mỗi phép đổi đúng một thứ: tăng thuế tiêu dùng thì nông dân, người làm thuê bớt tin (56.5 → 49.6); người đứng đầu bộ giỏi thì việc chạy nhanh hơn (sau hai năm 32% → 73%); vùng từng bị bỏ dở việc thì đón chính sách mới chậm hơn (14.1 → 10.2 mỗi nhịp; lời giải thích: miền núi chưa tin, vì còn nhớ “Con đường bỏ dở” năm 2052); lệch thời thì mất thực quyền dù vẫn còn ghế (thực quyền 47 → 40, nước đi mỗi kỳ còn 1); chọn người kế nhiệm nào thì di sản giữ hay mất theo người ấy (việc bị phá trong 30 đời: 0 với người làm tiếp, 58 với người đảo ngược); Chủ tịch nước không giữ ngân sách, không thay được người ở các bộ; Chủ tịch Quốc hội chỉ trình được việc cần luật, và phải chờ bỏ phiếu; Tổng Bí thư chỉ chọn được một trọng tâm mỗi nhiệm kỳ; số liệu sai đã ký thì về sau lộ ra, và ghi vào sổ nhân quả (60/60 lần lộ, 60 lần có ghi); từ nấc 16 lên 17, cả bốn ghế vào việc với đủ dữ liệu (80 lần chuyển) |
+| Ván lưu không phình ra | ĐẠT | trung bình 34.0 KB, lớn nhất 68 KB, trần 80 KB (trình duyệt cho khoảng 5.000 KB) |
 | Hậu quả truy được về nguyên nhân | ĐẠT | 14.8 hậu quả có nguyên nhân mỗi đời; 0.0% mất dấu gốc vì sổ đầy |
 | Nguồn tin đáng tin khác nhau, không nguồn nào chắc chắn | ĐẠT | vp đúng 74%, bao đúng 66%, don đúng 50%, tt đúng 90%, canh đúng 54%, cu đúng 75%; báo cáo về bốn giới lệch sự thật trung bình 3.5 điểm |
 | Duyệt không đồng nghĩa với làm xong | ĐẠT | 2920 chính sách được duyệt: 47% xong, 2% báo xong rồi lộ ra là chưa, 17% chết giữa chừng, còn lại dở dang khi hết ván |
