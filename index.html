@@ -6186,7 +6186,7 @@ function appoint(s, p) {
 
 /* ----- Kỳ xét bổ nhiệm ----- */
 const needOf = (l, b) => Object.fromEntries(Object.keys(STATS).map(k => [k, CAREER_LADDER[l].minStatsRequired[k] + (BRANCHES[b].need[k] || 0)]));
-const needFor = (s, l, b) => { const n = needOf(l, b), T = tiengOf(s); if (T && T.xet) n.quyen = Math.max(0, n.quyen - T.xet); n.quyen = Math.max(0, n.quyen + pheXet(s) + (s.tg ? s.tg.xet : 0)); return n; };   // mức cần có, đã tính tiếng tăm
+const needFor = (s, l, b) => { const n = needOf(l, b), T = tiengOf(s); if (T && T.xet) n.quyen = Math.max(0, n.quyen - T.xet); if (n.quyen > 0) n.quyen += giuLai(s); n.quyen = Math.max(0, n.quyen + pheXet(s) + (s.tg ? s.tg.xet : 0)); return n; };   // mức cần có, đã tính tiếng tăm
 const lackOf = (s, l, b) => { const n = needFor(s, l, b); return Object.keys(n).filter(k => s.stats[k] < n[k]); };
 const nextLevel = s => { const n = CAREER_LADDER[s.post.level].nextChoices.map(c => parseInt(c)).filter(x => x); return n.length ? n[0] : null; };
 /* "Trường hợp đặc biệt": quá trần tuổi tối đa ba năm nhưng thành tích vượt ngưỡng, hoặc có tiếng sạch */
@@ -6916,6 +6916,8 @@ const TIENG = {
 };
 const TIENG_XET = { gan: 10, tu: 5, phan: 0.5 };
 const tiengOf = s => TIENG[s.tieng] || null;
+const giuLai = s => s.tieng === "kytri" ? khoOf(s).giu || 0 : 0;   // làm được việc thì cấp trên muốn giữ ở chỗ cũ: xét bổ nhiệm cần thêm Quyền lực
+const tiengChu = s => tiengOf(s).text + (giuLai(s) ? ` Xét bổ nhiệm cũng cần thêm ${giuLai(s)} điểm Quyền lực.` : "");
 function ngheTieng(s) {   // tính lại sau mỗi việc công; trả về lời kể nếu vừa đổi tiếng
   const l = s.log.filter(x => x.st && !x.rieng).slice(-TIENG_XET.gan), old = s.tieng || "";
   const k = l.length < TIENG_XET.tu ? "" : Object.keys(TIENG).find(k => l.filter(x => x.st === k).length > l.length * TIENG_XET.phan) || "";
@@ -9803,7 +9805,7 @@ function baMuoi(s) {
 /* ----- Độ khó: mat nhân vào mọi điểm bị trừ, doi cộng vào nhịp ra tay của đối thủ ----- */
 const KHO = {
   thuan:  { name: "Thời thuận", mat: 0.92, doi: -0.12, tag: "Nhẹ tay", text: "Sai thì mất ít điểm hơn, đối thủ ra tay chậm. Hợp với lần chơi đầu, hoặc khi muốn đọc chuyện." },
-  thuong: { name: "Thời thường", mat: 1.15, doi: 0, tag: "Mặc định", text: "Đúng sai đều có giá của nó. Lên được nấc cao nhất thì phải vừa khéo vừa may." },
+  thuong: { name: "Thời thường", mat: 1.15, doi: 0, giu: 6, tag: "Mặc định", text: "Đúng sai đều có giá của nó. Lên được nấc cao nhất thì phải vừa khéo vừa may." },
   siet:   { name: "Thời siết", mat: 1.3, doi: 0.12, tag: "Khó", text: "Mỗi lần sai mất nhiều điểm hơn, đối thủ ra tay nhanh. Sai hai lần liền thì khó gượng lại." },
 };
 const khoOf = s => KHO[s.kho] || KHO.thuong;
@@ -10281,7 +10283,7 @@ if (typeof document !== "undefined") {
     const state = () => { const v = Math.round(healthOf(S)), e = chip("suc", "Sức khỏe", w ? `${v}, ${Math.floor(ageOf(S))} tuổi` : String(v), "Từ 45 tuổi hao dần. Xuống 25 thì phải vào viện, về 0 thì " + (lifelong(S) ? "qua đời" : "nghỉ hưu sớm"));
       if (v <= 40) e.querySelector("b").className = "b";
       const sky = SKY[S.sky.k], c = S.sky.k !== "thuong" && chip("sky", "Thời cuộc", sky.name, sky.text); if (c) c.querySelector("b").className = sky.c;
-      return [e, c, tiengOf(S) && chip("tieng", "Tiếng", tiengOf(S).name, tiengOf(S).text), S.kpi && chip("kpi", "Lời hứa", `${STATS[S.kpi.k].name} ${S.kpi.target}`, S.kpi.text)]; };
+      return [e, c, tiengOf(S) && chip("tieng", "Tiếng", tiengOf(S).name, tiengChu(S)), S.kpi && chip("kpi", "Lời hứa", `${STATS[S.kpi.k].name} ${S.kpi.target}`, S.kpi.text)]; };
     document.body.classList.toggle("crisis", S.phase === "crisis");
     top.replaceChildren(
       h("div.post", null, h("b", null, titleOf(S.post)), (b => { const ve = () => { top.classList.toggle("mo", moTop); b.textContent = moTop ? "Thu gọn" : "Chi tiết"; b.setAttribute("aria-expanded", String(moTop)); }; b.onclick = () => { moTop = !moTop; ve(); }; ve(); return b; })(h("button.chitiet")),
@@ -10722,7 +10724,7 @@ if (typeof document !== "undefined") {
     const loyal = v => v >= 75 ? ["Một lòng", "g"] : v >= 50 ? ["Đáng tin", "g"] : v >= EK.bao ? ["Có tính toán", "k"] : ["Sắp bỏ đi", "b"], F = focusOf(S);
     return [h("h3", null, "Bản lĩnh"), ...Object.keys(SKILL_DEFS).map(k => { const D = SKILL_DEFS[k], v = skillOf(S, k);
       return h("div.fac", null, h("b", null, D.name), h("b.pips.gold", { role: "img", "aria-label": `bậc ${v} trên 5` }, Array.from({ length: 5 }, (_, i) => h("i" + (i < v ? ".on" : "")))), h("small", null, D.text + (v < 5 ? ` Kinh nghiệm ${S.xp[k] || 0}/${SKILL_XP[v]}.` : ""))); }),
-      h("div.fac", null, h("b", null, "Tiếng tăm: " + (tiengOf(S) ? tiengOf(S).name : "chưa có")), h("span"), h("small", null, tiengOf(S) ? tiengOf(S).text : "Trong mười việc công gần nhất, quá nửa cùng một lối thì người ta mới gọi thành tên.")),
+      h("div.fac", null, h("b", null, "Tiếng tăm: " + (tiengOf(S) ? tiengOf(S).name : "chưa có")), h("span"), h("small", null, tiengOf(S) ? tiengChu(S) : "Trong mười việc công gần nhất, quá nửa cùng một lối thì người ta mới gọi thành tên.")),
       F && h("div.fac", null, h("b", null, "Trọng tâm: " + F.name), h("span"), h("small", null, F.text)),
       S.kpi && h("div.fac", null, h("b", null, "Lời hứa đang treo"), h("b." + (S.stats[S.kpi.k] >= S.kpi.target ? "g" : "b"), null, `${STATS[S.kpi.k].name} ${S.stats[S.kpi.k]}/${S.kpi.target}`), h("small", null, S.kpi.text)),
       h("h3", null, "Ê-kíp"), ...(S.crew.length ? S.crew.map(c => { const [t, k] = loyal(c.loyal), K = PROTEGE_KINDS[c.kind];
