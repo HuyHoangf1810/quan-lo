@@ -9479,10 +9479,10 @@ if (typeof document !== "undefined") {
   function renderBudget() {
     const w = S.world, F = forecast(S);
     const total = h("div.total", null);
-    const sum = () => { const f = forecast(S); total.replaceChildren(
+    const sum = () => { const f = forecast(S); total.replaceChildren(...[
       h("span", null, "Thu ", h("b", null, `${f.income}`)), h("span", null, "Chi ", h("b", null, `${f.cost}`), f.lai > 0 && `, có ${f.lai} tiền lãi`), w.no > 0 && h("span", null, "Nợ ", h("b." + (w.no >= NO.tran * 0.7 ? "b" : "k"), null, String(w.no)), ` trên ${NO.tran}`),
       h("span", null, f.fund < 0 ? "Hụt " : "Dư ", h("b." + (f.fund < 0 ? "b" : "g"), null, `${Math.abs(f.fund)} nghìn tỷ mỗi ${per()}`)),
-      h("span", null, `Quỹ cuối ${per()} `, h("b." + (f.debt ? "b" : "g"), null, f.debt ? `cạn, vay thêm ${-(w.fund + f.fund)}` : String(w.fund + f.fund)))); };
+      h("span", null, `Quỹ cuối ${per()} `, h("b." + (f.debt ? "b" : "g"), null, f.debt ? `cạn, vay thêm ${-(w.fund + f.fund)}` : String(w.fund + f.fund)))].filter(Boolean)); };
     const rows = Object.keys(BUDGET).map(k => { const B = BUDGET[k], say = h("small"), val = h("b");
       const show = () => { const v = w.budget[k]; val.textContent = v + "%"; say.textContent = v > 100 ? perOf(B.hi) : v < 100 ? perOf(B.lo) : "Đủ dùng, không tăng không giảm."; say.className = v > 100 ? "g" : v < 100 ? "b" : "k"; };
       const r = h("input", { type: "range", min: 50, max: w.siet ? NO.muc : 150, step: 25, value: w.budget[k], disabled: !!S.ending, "aria-label": B.name });
