@@ -222,6 +222,7 @@ footer.board{position:sticky;bottom:0;z-index:4;background:var(--navy-800);align
 .nq{display:block;color:var(--mist);padding-left:12px;border-left:2px solid var(--line);margin-top:3px}
 .linh{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px} .linh button{background:var(--navy-600);border:1px solid var(--line);color:inherit;padding:8px 14px;font:inherit;cursor:pointer} .linh button[aria-pressed=true]{border-color:var(--gold);color:var(--gold-soft)}
 .panel small{display:block;color:var(--mist);font-weight:400} .panel .job p b{display:block} .panel .fac select{width:100%;min-width:0;grid-column:1/-1}
+.panel .fac.v{border:0;padding:4px 0} .panel .acts.ba button{flex:1 1 90px} .panel .acts button[aria-pressed=true]{border-color:var(--gold);opacity:1}
 .panel .acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px} .panel .acts button,.job .acts button{flex:1 1 150px} .panel select{max-width:100%;margin-top:6px}
 .bud{display:grid;grid-template-columns:200px minmax(0,1fr) 56px;gap:2px 20px;align-items:center;padding:7px 0;border-bottom:1px solid var(--navy-600)}
 .bud label{font-weight:600} .bud label small{display:block;font-weight:400;color:var(--mist);font-size:13px} .bud>small{grid-column:2/-1;font-size:14px} .bud>b{text-align:right}
@@ -5091,6 +5092,26 @@ const EVENTS = [
     { text: "Để nguyên. Sai mà cùng sai thì vẫn khớp.", style: "cohoi", chai: 6, fx: { quyen: 3, toan: -6 }, result: "Mọi bảng biểu vẫn khớp với nhau. Chỉ có cái cống và cái trường là không khớp với bảng biểu." },
   ] },
 
+/* ---------- BỐN VÙNG VÀ NHỮNG NGƯỜI BỊ BỎ LẠI: {vung} là một vùng, {nhom} là nhóm người, {vicu} là chính sách làm họ mất phần (luật ở PHẦN 3V) ---------- */
+{ id: "vg_lai", ranks: [4], lv: [17, 17], vg: "lai", trigger: { moc: 0.8, tiep: true }, tags: ["people", "budget"],
+  from: { name: "Một cán bộ xã đã nghỉ", role: "Người đi cùng đoàn", face: "nam" },
+  title: "Những người không có trong tổng kết",
+  text: "{nhom} đi mất một ngày đường để đứng trước cổng. Họ không hô gì. Họ mất phần từ “{vicu}”, việc mà bản tổng kết ghi là thành công. Người đi cùng đoàn bảo: “Họ không đòi bỏ chính sách ấy đâu. Họ chỉ hỏi trong bản tổng kết, họ nằm ở trang nào.”",
+  choices: [
+    { text: "Mời vào, mở bản tổng kết ra, và viết thêm trang ấy.", style: "thanhliem", exp: { dinhLuc: 1 }, vg: { giup: true, fund: -8 }, fx: { dan: 5, toan: 3, quyen: -4 }, result: "Trang ấy có bảng, có tên, có số tiền. Khi in lại, nhà in hỏi có phải in nhầm không, vì tổng kết thì ít khi có trang như thế." },
+    { text: "Lập quỹ chuyển nghề, có hạn, có điều kiện.", style: "kytri", exp: { tamNhin: 1 }, vg: { nghe: true, fund: -5 }, fx: { kte: 2, quyen: -2 }, result: "Bốn trong mười người học xong nghề mới. Sáu người kia đã quá tuổi quy định hai năm. Không ai đặt ra quy định ấy vì họ cả." },
+    { text: "Cho người ra nhận đơn, hứa sẽ xem xét.", style: "cohoi", vg: { im: true }, fx: { quyen: 3, dan: -4, toan: -2 }, result: "Đơn được nhận, có dấu đỏ, có số. Họ cảm ơn, rồi ra về trước khi trời tối. Năm sau không ai trong số họ quay lại." },
+  ] },
+{ id: "vg_xa", ranks: [4], lv: [17, 17], vg: "xa", trigger: { moc: 0.7, tiep: true }, tags: ["people", "politics"],
+  from: { name: "Tạ Hồng Sơn", role: "Thư ký riêng", face: "nam" },
+  title: "Báo cáo tốt nhất nước",
+  text: "{vung} gửi lên một bản báo cáo không chê được chỗ nào. Cùng tuần ấy, người gác cổng kể đứa cháu ở đó vừa xuống phố làm thuê, và cả lớp nó cũng đi. Sơn đặt hai thứ cạnh nhau rồi hỏi: “Đồng chí muốn tôi xếp cái nào vào hồ sơ ạ?”",
+  choices: [
+    { text: "Đi ngay, không báo trước, ngủ lại một đêm.", style: "kytri", exp: { tamNhin: 1 }, vg: { di: true }, suc: -4, fx: { dan: 3, quyen: -2 }, result: "Đêm ấy cả bản có bốn ngọn đèn. Báo cáo ghi là một trăm phần trăm số hộ có điện, và đúng thế thật. Chỉ là không còn mấy hộ." },
+    { text: "Rót riêng cho vùng ấy một khoản, ghi rõ để làm gì.", style: "thanhliem", exp: { butLuc: 1 }, vg: { tien: true, fund: -10 }, fx: { dan: 2, quyen: -3 }, result: "Ba vùng kia lập tức gửi lên ba bản báo cáo, bản nào cũng xấu hẳn đi so với tháng trước." },
+    { text: "Xếp cái nào có dấu đỏ.", style: "cohoi", chai: 4, vg: { bo: true }, fx: { quyen: 3, toan: -3 }, result: "Sơn xếp. Rồi hôm sau Sơn xin nghỉ một buổi, để đưa người gác cổng ra bến xe đón cháu." },
+  ] },
+
 /* ---------- SỨC KHỎE ---------- */
 { id: "sk_canh_bao_2", ranks: [4], lv: [17, 17], if: "chuaCaDoi", trigger: { suc: 25 }, tags: ["family"],
   from: { name: "Bác sĩ Trưởng khoa", role: "Ban Bảo vệ sức khỏe cán bộ", face: "nu" },
@@ -6390,7 +6411,7 @@ function startWorld(s) {
     nat[k] = { rel: N.rel, power: N.power || 0, plot: p ? { i: 0, step: p.start, known: !!p.known } : null, rest: 0, trade: false, pact: false };
   }
   s.world = { pc: 24, fund: 30, stand: 42, moves: 2, budget: Object.fromEntries(Object.keys(BUDGET).map(k => [k, 100])), nat, news: [], done: [], note: null, no: 0, siet: false };
-  boVao(s);
+  boVao(s); vungVao(s);
 }
 const low1 = t => t[0].toLowerCase() + t.slice(1);
 const bounded = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -6507,9 +6528,10 @@ const sucHut = (s, k) => { const w = s.world, l = Object.keys(BUDGET).filter(x =
 /* Dự báo những gì chắc chắn đổi khi kết thúc quý */
 function forecast(s) {
   const w = s.world, d = {};
-  const income = 28 + s.stats.kte * 0.4 + 4 * Object.values(w.nat).filter(n => n.trade).length;
+  const income = 28 + thueThu(s) + s.stats.kte * 0.4 + 4 * Object.values(w.nat).filter(n => n.trade).length;
   const lai = Math.round((w.no || 0) * NO.lai), cost = lai + Object.keys(BUDGET).reduce((t, k) => t + BUDGET[k].cost * w.budget[k] / 100, 0);
   for (const k in BUDGET) if (BUDGET[k].stat) { const x = (w.budget[k] - 100) / 25; const y = x * sucHut(s, k) * bounded((112 - s.stats[BUDGET[k].stat]) / 55, 0.1, 1); d[BUDGET[k].stat] = x < 0 ? Math.round(x * 1.5) : Math.round(y); }   // chỗ đã tốt sẵn thì thêm tiền cũng ít thấy thêm
+  { const t = thueStat(s); for (const k in t) d[k] = (d[k] || 0) + t[k]; }
   if (lifelong(s)) for (const k in LIFELONG.wear) d[k] = (d[k] || 0) + LIFELONG.wear[k];   // ngồi lâu thì người ta quen mặt
   const fund = Math.round(income - cost);
   if (w.fund + fund < 0) d.kte = (d.kte || 0) - 4;
@@ -6585,7 +6607,7 @@ function apply(s, p, label, who) {
   applyHome(s, p.nha); applyTro(s, p.tro, label); applyTu(s, p.tuo); applyHoa(s, p.hoa);
   if (p.crew) { const c = s.crew.find(c => c.name === s.who); if (c) { c.loyal = bounded(c.loyal + (p.crew.loyal || 0), 0, 100); if (p.crew.out) roiEk(s, c, p.crew.di); } }
   if (p.ve) veEk(s);
-  applyPhe(s, p.phe); applyHd(s, p.hd); applyGd(s, p.gd); felt.push(...applyCanh(s, p.canh)); applyGioi(s, p.gioi); applyCs(s, p.cs); applyTin(s, p.tin); if (p.bc && s.bc && s.bc.dang) { s.bc.dang.ct = p.bc; const r = soCua(s, s.soNay); if (r && s.bc.dang.so) r.vi.unshift(s.bc.dang.so); s.bc.dang.so = s.soNay || s.bc.dang.so; } if (p.xau) addPlace(s, { name: p.xau, state: "xau", so: s.soNay });
+  applyPhe(s, p.phe); applyHd(s, p.hd); applyGd(s, p.gd); felt.push(...applyCanh(s, p.canh)); applyGioi(s, p.gioi); applyCs(s, p.cs); applyTin(s, p.tin); applyVg(s, p.vg); if (p.bc && s.bc && s.bc.dang) { s.bc.dang.ct = p.bc; const r = soCua(s, s.soNay); if (r && s.bc.dang.so) r.vi.unshift(s.bc.dang.so); s.bc.dang.so = s.soNay || s.bc.dang.so; } if (p.xau) addPlace(s, { name: p.xau, state: "xau", so: s.soNay });
   for (const l of [].concat(p.later || [])) {
     if (Math.random() >= (l.chance ?? 1) * (s.crew.some(c => c.kind === "trung") ? 0.85 : 1) || s.queue.some(q => q.id === l.id) || l.id in s.seen) continue;
     s.queue.push({ id: l.id, due: s.turn + randInt(...l.after),
@@ -7812,7 +7834,7 @@ function work(s) {
   rivalTurn(s);
   pheTurn(s);
   if (s.post.level >= 2) tgBan(s); cuaTurn(s); hdTurn(s);
-  chayNhip(s, s => { gioiTurn(s); bcTurn(s); keTurn(s); canhTurn(s); csTurn(s); });
+  chayNhip(s, s => { gioiTurn(s); bcTurn(s); keTurn(s); canhTurn(s); csTurn(s); vungTurn(s); });
   while (s.notes.length > 8) { const i = s.notes.findIndex(n => n.nen); if (i < 0) break; s.notes.splice(i, 1); }   // đầu lượt không quá tám tin: chỉ bớt tin nền, không bao giờ bớt lời báo trước
   tinTurn(s); giauTurn(s); if (s.post.level >= SPECIAL_MODES.crisis.from) mamTurn(s);
   if (s.notes.length > 9) s.hoan = s.notes.splice(9);   // nhiều tin quá thì phần còn lại đến ở lượt sau, không mất
@@ -7837,7 +7859,7 @@ function equip(s) {
   if (s.den && s.den.tang) tinVao(s);
   if (!s.so) { s.so = []; s.soId = 0; }
   if (s.world && s.world.no === undefined) { s.world.no = Math.min(120, Math.max(0, -s.world.fund)); s.world.fund = Math.max(0, s.world.fund); s.world.siet = false; }
-  if (s.world) boVao(s);   // ván lưu cũ: quỹ âm thành nợ, phần quá lớn được xóa
+  if (s.world) { boVao(s); gioiVao(s); vungVao(s); }   // ván lưu cũ: quỹ âm thành nợ, phần quá lớn được xóa
   gioiVao(s); bcVao(s); if (!s.tg) s.tg = { k: "cu", chia: CHIA_KTE, nhip: {}, xet: 0, lean: {}, ban: {} };
   if (!s.hd) s.hd = { rank: 0, nghi: 2, ng: {} };
   return s;
@@ -9276,12 +9298,13 @@ const boY = (s, k) => (s.people[s.world.bo[k].ten] || { v: 0 }).v;
 const csDang = s => (s.world.cs || []).filter(c => c.b === "lam" || c.b === "trinh");
 /* Tốc độ một nhịp, và vì sao: dùng chung cho luật và cho lời giải thích */
 function csToc(s, c) {
-  const D = CS[c.k], B = boCua(s, D.bo), w = s.world, m = { nl: (B.nl - (w.bo[D.bo].moi > 0 ? 14 : 0)) / 65, tien: bounded(w.budget[D.bo] / 100, 0.5, 1.2), loi: LOI_BO[B.loi].h, y: 1 + boY(s, D.bo) / 12 + thucLech(s) * 1.5, can: 1 - c.chong / 150, don: c.don > 0 ? 1.35 : 1 };
-  return Object.assign(m, { tong: 100 / D.lau * m.nl * m.tien * m.loi * m.y * m.can * m.don });
+  const D = CS[c.k], B = boCua(s, D.bo), w = s.world, m = { nl: (B.nl - (w.bo[D.bo].moi > 0 ? 14 : 0)) / 65, tien: bounded(w.budget[D.bo] / 100, 0.5, 1.2), loi: LOI_BO[B.loi].h, y: 1 + boY(s, D.bo) / 12 + thucLech(s) * 1.5, can: 1 - c.chong / 150, don: c.don > 0 ? 1.35 : 1, vung: vungTin(s, c) };
+  return Object.assign(m, { tong: 100 / D.lau * m.nl * m.tien * m.loi * m.y * m.can * m.don * m.vung });
 }
 function csVi(s, c) {   // điều gì đang kéo, điều gì đang đẩy, nói bằng chữ
   const m = csToc(s, c), D = CS[c.k], B = boCua(s, D.bo), l = [];
   if (m.can < 0.72) l.push(`bên dưới đang cản`); if (m.tien < 0.95) l.push(`${low1(BUDGET[D.bo].name)} thiếu tiền`); if (m.nl < 0.9) l.push(s.world.bo[D.bo].moi > 0 ? `${B.ten} mới nhận việc` : `việc quá sức ${B.ten}`); if (m.y < 0.9) l.push(`${B.ten} không muốn làm cho đồng chí`); if (m.loi < 0.8) l.push(`${B.ten} thích yên`);
+  if (m.vung < 0.92) { const k = Object.keys(D.vung).sort((a, b) => vungNhoTong(s, a) - vungNhoTong(s, b))[0], n = s.world.vung[k].nho.filter(x => x.d < 0).slice(-1)[0]; l.push(`${low1(VUNG[k].ten)} chưa tin${n ? `, vì còn nhớ “${n.t}” năm ${n.nam}` : ""}`); }
   if (!l.length) { if (m.don > 1) l.push("đang được đôn đốc"); if (m.nl > 1.1) l.push(`${B.ten} làm được việc`); if (m.tien > 1.05) l.push("đủ tiền"); }
   return l.join(", ") || "đang chạy bình thường";
 }
@@ -9298,7 +9321,7 @@ function csXem(s, c) {   // cử người đi xem tận nơi: biết mức thậ
   if (c.lech >= 10) { c.lech = Math.round(c.lech * 0.4); remember(s, boCua(s, CS[c.k].bo).ten, -0.5, "bị kiểm tra sau lưng"); }
   if (c.gia) csLo(s, c);
 }
-function csBo(s, c) { if (c.b !== "lam") return; c.b = "bo"; const so = ghiSo(s, "cs", CS[c.k].ten, "bị dừng giữa chừng", c.so); if (c.that >= 20) addPlace(s, { name: CS[c.k].ten, state: "do", big: true, so }); tangDoi(s, Object.fromEntries(Object.keys(CS[c.k].duoc).map(k => [k, -3]))); }
+function csBo(s, c) { if (c.b !== "lam") return; c.b = "bo"; const so = ghiSo(s, "cs", CS[c.k].ten, "bị dừng giữa chừng", c.so); for (const k in CS[c.k].vung) vungNho(s, k, CS[c.k].ten, -3, so); if (c.that >= 20) addPlace(s, { name: CS[c.k].ten, state: "do", big: true, so }); tangDoi(s, Object.fromEntries(Object.keys(CS[c.k].duoc).map(k => [k, -3]))); }
 function boThay(s, k, ten) {
   const w = s.world; if (!w.moves || w.pc < 8 || !BO_NGUOI[ten] || !boMoi(s).includes(ten)) return; w.moves--; w.pc -= 8; boDoi(s, k, ten);
 }
@@ -9306,7 +9329,7 @@ function boDoi(s, k, ten) { const w = s.world, cu = w.bo[k].ten; remember(s, cu,
 /* Báo xong mà chưa xong: lộ ra sau nhiều năm */
 function csLo(s, c) {
   const D = CS[c.k]; c.gia = 0; c.lo = s.turn; const so = c.so = ghiSo(s, "giau", D.ten, `chỉ làm được ${Math.round(c.that)} phần trăm, dù từng báo là xong`, c.so), p = s.places.find(p => p.name === D.ten); if (p) { p.state = "xau"; p.so = so; }
-  nudge(s, { toan: -4, dan: -3 }); s.den.lo = 6; s.den.soLo = so; s.notes.push({ c: "b", t: `“${D.ten}” từng được báo là xong. Có người đến tận nơi xem, và chỉ thấy ${c.that < 45 ? "tấm biển" : "một nửa"}.` });
+  nudge(s, { toan: -4, dan: -3 }); for (const k in D.vung) vungNho(s, k, D.ten, -4, so); s.den.lo = 6; s.den.soLo = so; s.notes.push({ c: "b", t: `“${D.ten}” từng được báo là xong. Có người đến tận nơi xem, và chỉ thấy ${c.that < 45 ? "tấm biển" : "một nửa"}.` });
 }
 function csXong(s, c) {
   const D = CS[c.k], h = bounded(c.that / 100, 0.2, 1), p = Object.fromEntries(Object.entries(D.fx).map(([k, v]) => [k, Math.round(v * (v > 0 ? h : 1))])); c.b = "xong"; c.xong = s.turn; c.sau = D.sau.n;
@@ -9314,7 +9337,7 @@ function csXong(s, c) {
   c.so = ghiSo(s, "cs", D.ten, c.gia ? "được báo là xong" : "đã xong", c.so, p); nudge(s, p); tangDoi(s, Object.fromEntries(Object.entries(D.duoc).map(([k, v]) => [k, v * h]))); for (const k in D.duoc) gioiNho(s, k, D.duoc[k] * h, "cs", D.ten);
   addPlace(s, { name: D.ten, state: "tot", big: true, so: c.so });
   s.notes.push({ c: "g", t: `“${D.ten}” đã xong, theo báo cáo của ${boCua(s, D.bo).ten}.` });
-  c.phu = 1;
+  c.phu = 1; for (const k in D.vung) if (D.vung[k] > 0) { s.world.vung[k].lech = Math.min(16, s.world.vung[k].lech + D.vung[k] * h); vungNho(s, k, D.ten, 2, c.so); }
 }
 const csGoi = (s, p, so, ten, x) => { nudge(s, p.fx); tangDoi(s, p.tang); if (p.fund) quyNo(s, p.fund); if (p.ap) for (const k in p.ap) s.bc.ap[k] = Math.max(0, s.bc.ap[k] + p.ap[k]); s.notes.push({ c: "k", t: p.t }); return ghiSo(s, "cs", ten, x, so, p.fx); };
 function csTurn(s) {   // mỗi nhịp nửa năm
@@ -9326,11 +9349,11 @@ function csTurn(s) {   // mỗi nhịp nửa năm
       if (c.don > 0) c.don--;
       const dau = Object.keys(D.mat).reduce((t, k) => t + (T[k] < 40 ? 7 : T[k] > 62 ? -4 : 1), Object.keys(D.duoc).some(k => T[k] > 55) ? -3 : 0); c.chong = bounded(c.chong + dau, 0, 90);
       if (c.that < 60) { const n = Object.fromEntries(Object.entries(D.mat).map(([k, v]) => [k, -v * 1.6 / D.lau])); tangDoi(s, n); }   // người thiệt thì thiệt ngay, người được thì phải đợi
-      if (!c.nhoMat && c.that >= 30) { c.nhoMat = true; for (const k in D.mat) gioiNho(s, k, -D.mat[k], "cs", D.ten); }
+      if (!c.nhoMat && c.that >= 30) { c.nhoMat = true; laiThem(s, c); for (const k in D.vung) if (D.vung[k] < 0) s.world.vung[k].lech += D.vung[k]; for (const k in D.mat) gioiNho(s, k, -D.mat[k], "cs", D.ten); }
       quyNo(s, -D.chi * S2);
       if (m.tong < 100 / D.lau * 0.5) c.ket++; else c.ket = Math.max(0, c.ket - 1);
       if (c.that >= 100 || csBao(c) >= 100 && c.that >= 40) csXong(s, c);
-      else if (c.ket >= 7) { c.b = "bo"; const so = ghiSo(s, "cs", D.ten, "chết dần vì không ai làm", c.so); addPlace(s, { name: D.ten, state: "xau", big: true, so }); nudge(s, { quyen: -4 }); s.notes.push({ c: "b", t: `“${D.ten}” không bị ai bác bỏ. Nó chỉ không còn được nhắc đến nữa.` }); }
+      else if (c.ket >= 7) { c.b = "bo"; const so = ghiSo(s, "cs", D.ten, "chết dần vì không ai làm", c.so); for (const k in D.vung) vungNho(s, k, D.ten, -3, so); addPlace(s, { name: D.ten, state: "xau", big: true, so }); nudge(s, { quyen: -4 }); s.notes.push({ c: "b", t: `“${D.ten}” không bị ai bác bỏ. Nó chỉ không còn được nhắc đến nữa.` }); }
     } else if (c.b === "xong") {
       if (c.phu && s.turn > c.xong) { c.phu = 0; csGoi(s, D.phu, c.so, D.ten, "tác dụng phụ"); }
       if (c.sau > 0 && --c.sau === 0 && c.that >= 55) { c.gat = true; csGoi(s, D.sau, c.so, D.ten, "nhiều năm sau"); }
@@ -9449,6 +9472,98 @@ MV.tin = (s, e) => {
 function applyTin(s, p) {
   if (!s.nguon) return; if (s.event === "tin_muon" && s.treLo) s.treLo.xet = true; const n = s.mv && s.nguon[s.mv.id]; if (s.event === "tin_nguon" && n) n.xet = true; if (!p) return;
   if (p.bo && n) n.bo = true; if (p.siet && n) n.r = Math.min(0.95, n.r + 0.18); if (p.sua) s.tre = [];
+}
+
+/* =====================================================================
+   PHẦN 3V. THUẾ, BỐN VÙNG, VÀ NHỮNG NGƯỜI BỊ BỎ LẠI (cấp Quốc gia)
+   ---------------------------------------------------------------------
+   s.world.thue = { dn, td, ts: 0 thấp | 1 vừa | 2 cao }: có hiệu lực ngay ở ngân sách, còn lòng người thì đổi dần theo từng nhịp.
+   s.world.vung = { dong|nui|bien|pho: { lech: đời sống hơn hay kém mặt bằng chung bao nhiêu, nho: [{ t, nam, d, so }], bao: { v, nam, at, tn } } }
+   Đời sống một vùng = đời sống chung của bốn giới + lech, nên không có thêm bộ chỉ số nào chạy song song.
+   s.world.lai = [{ id, k: chính sách, at, nam, so, vung, st: "cho" | "nghe" | "dung" | "di" | "im", giup }] ai mất phần, và về sau họ ra sao.
+   ===================================================================== */
+const THUE = {
+  dn: { ten: "Thuế doanh nghiệp", thu: 7, muc: ["Thấp", "Vừa", "Cao"], gioi: { buon: -1.6, tho: 0.3 }, kte: -1, t: ["Người làm ăn dễ thở. Quỹ thì không.", "Như lâu nay.", "Quỹ thu thêm được. Có công ty chuyển trụ sở, có công ty chuyển sổ sách."] },
+  td: { ten: "Thuế tiêu dùng", thu: 8, muc: ["Thấp", "Vừa", "Cao"], gioi: { tho: -1.5, nong: -1.3 }, kte: 0, t: ["Gói mì rẻ đi một chút, và người mua nó nhận ra.", "Như lâu nay.", "Dễ thu nhất, vì ai cũng phải ăn. Người ăn ít thì trả gần bằng người ăn nhiều."] },
+  ts: { ten: "Thuế nhà đất, tài sản", thu: 5, muc: ["Thấp", "Vừa", "Cao"], gioi: { buon: -0.8, chu: -0.3, tho: 0.7 }, kte: 0, quyen: -1, t: ["Người có nhiều nhà rất yên lòng.", "Như lâu nay.", "Người phải trả đều là người biết gọi cho ai."] },
+};
+const VUNG = {
+  dong: { ten: "Đồng bằng", gioi: { nong: 2, tho: 1 }, t: "lúa, làng nghề, và những con đường đông xe máy" },
+  nui:  { ten: "Miền núi", gioi: { nong: 3, chu: 1 }, t: "đường xa, trường xa, đất dốc" },
+  bien: { ten: "Ven biển", gioi: { nong: 1, buon: 1, tho: 1 }, t: "tàu, cảng, và mùa bão" },
+  pho:  { ten: "Thành phố lớn", gioi: { tho: 2, buon: 2, chu: 2 }, t: "chỗ làm, chỗ trọ, và giá nhà" },
+};
+const VUNG_BC = { lut: { dong: -3, bien: -4 }, dich: { pho: -4, bien: -1 }, suy: { pho: -3, bien: -2 }, thue: { bien: -4, nui: -2 }, gia: { nui: -4, dong: -2 }, may: { pho: -3, dong: -1 }, sung: { nui: -3, bien: -2 } };
+/* Ai mất phần khi một chính sách chạy: có tên, có chỗ ở, có số người */
+const LAI = {
+  dien: { ai: "Bốn nghìn hộ dưới chân đường dây", v: "nui" }, vay: { ai: "Những chủ tiệm cầm đồ, và người làm thuê cho họ", v: "pho" }, khu: { ai: "Ba nghìn hộ mất ruộng", v: "dong" },
+  huu: { ai: "Người làm tự do vừa quá tuổi được tính", v: "bien" }, nha: { ai: "Những người trọ ở khu nhà bị giải tỏa để lấy đất", v: "pho" }, truong: { ai: "Thầy cô bị điều đi xa nhà", v: "dong" },
+  thi: { ai: "Những người dạy thêm, và học trò trông vào kỳ thi để ra khỏi làng", v: "dong" }, bacsi: { ai: "Người bệnh ở phố chờ thêm nửa ngày", v: "pho" }, the: { ai: "Hai trăm phòng khám nhỏ phải đóng cửa", v: "pho" },
+  trang: { ai: "Những người làm nghề viết đơn thuê trước cổng", v: "dong" }, nhap: { ai: "Sáu nghìn người ở những phòng bị nhập", v: "nui" }, khai: { ai: "Những người tố cáo sớm quá, và bị chuyển việc", v: "pho" },
+  rung: { ai: "Người sống nhờ rừng ở mười một xã", v: "nui" }, song: { ai: "Thợ của bốn nhà máy ven sông", v: "bien" },
+};
+const LAI_ST = {
+  cho: ["đang chờ", "k"], nghe: ["đang học nghề khác", "k"], dung: ["đã đứng lại được", "g"], di: ["đã bỏ đi nơi khác", "b"], im: ["thôi không nói nữa", "b"],
+};
+function vungVao(s) {
+  const w = s.world; if (!w || w.vung) return; w.thue = { dn: 1, td: 1, ts: 1 }; w.lai = []; w.laiId = 0; w.vung = {}; const goc = { dong: 1, nui: -7, bien: -1, pho: 6 };
+  for (const k in VUNG) w.vung[k] = { lech: goc[k] + randInt(-2, 2), nho: [], bao: null }; for (const k in VUNG) w.vung[k].bao = { v: Math.round(vungSong(s, k)), nam: String(yearOf(s)), at: s.turn, tn: false };
+}
+const vungSong = (s, k) => { const g = gioiVao(s), W = VUNG[k].gioi, t = Object.values(W).reduce((a, b) => a + b, 0); return bounded(Object.keys(W).reduce((a, q) => a + g[q].song * W[q], 0) / t + s.world.vung[k].lech, 0, 100); };
+const vungNhoTong = (s, k) => s.world.vung[k].nho.reduce((t, x) => t + x.d, 0);   // vùng từng bị bỏ dở việc thì lần sau đón chính sách mới chậm hơn
+function vungNho(s, k, t, d, so) { const v = s.world.vung[k]; v.nho.push({ t, nam: String(yearOf(s)), d, so }); if (v.nho.length > 5) v.nho.shift(); }
+const vungTin = (s, c) => { const D = CS[c.k], l = Object.keys(D.vung || {}); if (!l.length || !s.world.vung) return 1; return bounded(1 + l.reduce((t, k) => t + vungNhoTong(s, k), 0) / l.length / 22, 0.72, 1.15); };
+const vungWord = v => v >= 62 ? ["Khá giả", "g"] : v >= 50 ? ["Tạm ổn", "g"] : v >= 40 ? ["Chật vật", "k"] : ["Khổ", "b"];
+const thueThu = s => { const t = s.world.thue; return t ? Object.keys(THUE).reduce((a, k) => a + (t[k] - 1) * THUE[k].thu, 0) : 0; };
+function thueStat(s) { const t = s.world.thue, d = {}; if (t) for (const k in THUE) { const x = t[k] - 1; if (THUE[k].kte && x) d.kte = (d.kte || 0) + x * THUE[k].kte; if (THUE[k].quyen && x > 0) d.quyen = (d.quyen || 0) + THUE[k].quyen; } return d; }
+const thueWhy = (s, k, m) => s.ending ? "Nhiệm kỳ đã kết thúc." : s.world.thue[k] === m ? "Đang áp dụng" : !s.world.moves ? "Hết nước đi." : s.world.pc < 6 ? "Thiếu vốn chính trị." : "";
+function thueDat(s, k, m) {
+  if (thueWhy(s, k, m)) return; const w = s.world, cu = w.thue[k]; w.moves--; w.pc -= 6; w.thue[k] = m;
+  const so = ghiSo(s, "qd", THUE[k].ten, `${THUE[k].muc[cu].toLowerCase()} chuyển sang ${THUE[k].muc[m].toLowerCase()}`); for (const q in THUE[k].gioi) { const d = THUE[k].gioi[q] * (m - cu) * 3; if (Math.abs(d) >= 2) { gioiNho(s, q, d, "thue", THUE[k].ten); const g = gioiVao(s)[q].nho; if (g.length) g[g.length - 1].so = so; } }
+}
+function vungDi(s, k) { const w = s.world; if (!w.moves || w.pc < 2 || s.ending) return; w.moves--; w.pc -= 2; w.vung[k].bao = { v: Math.round(vungSong(s, k)), nam: String(yearOf(s)), at: s.turn, tn: true }; for (const q in VUNG[k].gioi) tangDoi(s, { [q]: 1 }); }
+function vungRot(s, k) { const w = s.world; if (!w.moves || w.fund < 12 || s.ending) return; w.moves--; quyNo(s, -12); w.vung[k].lech = Math.min(16, w.vung[k].lech + 4); vungNho(s, k, "Khoản rót riêng", 3, ghiSo(s, "qd", VUNG[k].ten, "được rót riêng một khoản")); }
+function laiGiup(s, id, re) {   // giúp sớm thì rẻ, giúp muộn thì đắt mà được ít
+  const w = s.world, x = w.lai.find(x => x.id === id), gia = laiGia(s, x); if (!x || !["cho", "nghe", "im"].includes(x.st) || x.giup || w.fund < gia || !w.moves || s.ending) return; if (!re) w.moves--; quyNo(s, -gia); laiNhan(s, x);
+}
+const laiGia = (s, x) => x ? 6 + Math.min(8, Math.floor((s.turn - x.at) / 2) * 2) : 0;
+function laiNhan(s, x) { x.giup = true; x.st = "cho"; x.den = s.turn + 3; ghiSo(s, "vung", LAI[x.k].ai, "được đền bù", x.so); for (const q in CS[x.k].mat) tangDoi(s, { [q]: 3 }); }
+function laiThem(s, c) {
+  const w = s.world; if (!LAI[c.k] || w.lai.some(x => x.k === c.k)) return; const so = ghiSo(s, "vung", LAI[c.k].ai, "mất phần", c.so);
+  w.lai.push({ id: ++w.laiId, k: c.k, at: s.turn, nam: String(yearOf(s)), so, vung: LAI[c.k].v, st: "cho", giup: false, n: 0 }); tinNen(s, `${LAI[c.k].ai}: mất phần vì “${CS[c.k].ten}”. Chuyện này nằm ở mục khác của báo cáo.`);
+}
+/* Người bị bỏ lại không tự thành phe chống. Phần lớn xoay xở, bỏ đi, hoặc thôi không nói nữa; chỉ khi cả giới đang mất lòng tin thì họ mới kéo nhau đến cổng (cảnh vg_lai) */
+function laiTurn(s, x) {
+  const w = s.world, D = LAI[x.k], v = vungSong(s, x.vung); if (["dung", "di", "im"].includes(x.st) && !(x.st === "di" && x.n < 99)) return; x.n++;
+  if (x.st === "di") { if (x.n >= x.toi) { x.n = 99; const p = w.vung.pho; p.lech = Math.max(-16, p.lech - 1.5); vungNho(s, x.vung, D.ai, -3, x.so); s.notes.push({ c: "k", t: `${D.ai} giờ ở các khu trọ ngoài thành phố. Con cái họ nói giọng thành phố, và không ai ghi họ vào mục nào.` }); } return; }
+  if (x.giup) { if (x.n >= 2) { x.st = "dung"; ghiSo(s, "vung", D.ai, "đã đứng lại được", x.so); w.vung[x.vung].lech = Math.min(16, w.vung[x.vung].lech + 1); tinNen(s, `${D.ai} đã đứng lại được. Không có lễ tổng kết nào cho việc này.`, "g"); } return; }
+  if (x.st === "nghe" && x.n >= 4) { x.st = Math.random() < 0.55 ? "dung" : "im"; ghiSo(s, "vung", D.ai, x.st === "dung" ? "sống được bằng nghề mới" : "học xong mà không có việc", x.so); return; }
+  if (x.st === "cho" && x.n >= 4) {
+    x.st = v >= 52 && Math.random() < 0.6 ? "dung" : x.vung !== "pho" && v < 47 ? "di" : "im"; const so = ghiSo(s, "vung", D.ai, x.st === "dung" ? "tự xoay xở được, không ai giúp" : x.st === "di" ? "bỏ quê đi" : "thôi không nói nữa", x.so);
+    if (x.st === "di") { x.toi = x.n + 3; w.vung[x.vung].lech = Math.max(-16, w.vung[x.vung].lech - 2); x.so = so; nudge(s, { dan: -2 }); } if (x.st === "im") { nudge(s, { dan: -1 }); for (const q in CS[x.k].mat) gioiNho(s, q, -4, "cs", CS[x.k].ten); }
+  }
+}
+function vungTurn(s) {   // mỗi nhịp nửa năm
+  const w = s.world; if (!w) return; vungVao(s); const B = s.bc && s.bc.dang;
+  for (const k in VUNG) {
+    const v = w.vung[k], keo = { dong: 0, nui: -6, bien: 0, pho: 5 }[k]; v.lech += (keo - v.lech) * 0.04 + (w.budget.as - 100) / 100 * (k === "nui" ? 0.8 : 0.3) + (k === "pho" ? (s.stats.kte - 55) / 80 : 0);
+    if (B && B.nac === 1 && w.bcSo !== B.so && VUNG_BC[B.k] && VUNG_BC[B.k][k]) { v.lech += VUNG_BC[B.k][k]; vungNho(s, k, BC[B.k].ten, -2, B.so); }
+    v.lech = Math.round(bounded(v.lech, -16, 16) * 10) / 10;
+    const b = v.bao; if (s.turn - b.at >= (b.tn ? 4 : 3)) { const that = vungSong(s, k); Object.assign(b, { v: Math.round(bounded(that + Math.max(0, 50 - that) * 0.6 + randInt(-3, 4), 0, 100)), nam: String(yearOf(s)), at: s.turn, tn: false }); }
+  }
+  if (B) w.bcSo = B.so;
+  for (const k in THUE) { const x = w.thue[k] - 1; if (x) tangDoi(s, Object.fromEntries(Object.entries(THUE[k].gioi).map(([q, d]) => [q, d * x]))); }
+  for (const x of w.lai) laiTurn(s, x);
+}
+MV.vg = (s, e) => {
+  const w = s.world; if (!w || !w.vung) return null;
+  if (e.vg === "lai") { const x = w.lai.find(x => !x.giup && !x.hoi && x.n >= 1 && ["cho", "im"].includes(x.st) && Object.keys(CS[x.k].mat).concat("nong").some(q => s.den.tang[q] < 46)); return x ? { w: { nhom: LAI[x.k].ai, vicu: CS[x.k].ten }, id: x.id, so: x.so } : null; }
+  const k = Object.keys(VUNG).find(k => !w.vung[k].bao.tn && w.vung[k].bao.v - vungSong(s, k) >= 5 && vungSong(s, k) < 45 && !(w.vung[k].hoi > s.turn - 8)); return k ? { w: { vung: VUNG[k].ten }, id: k, so: (w.vung[k].nho.filter(x => x.d < 0).slice(-1)[0] || {}).so } : null;
+};
+function applyVg(s, p) {
+  const w = s.world; if (!p || !w || !w.vung || !s.mv) return; if (p.fund) quyNo(s, p.fund); const x = w.lai.find(x => x.id === s.mv.id), v = w.vung[s.mv.id];
+  if (x) { x.hoi = true; if (p.giup) laiNhan(s, x); if (p.nghe) { x.st = "nghe"; x.n = 0; } if (p.im) { x.st = "im"; vungNho(s, x.vung, CS[x.k].ten, -3, x.so); } }
+  if (v) { v.hoi = s.turn; if (p.di) v.bao = { v: Math.round(vungSong(s, s.mv.id)), nam: String(yearOf(s)), at: s.turn, tn: true }; if (p.tien) { v.lech = Math.min(16, v.lech + 4); vungNho(s, s.mv.id, "Khoản rót riêng", 3, s.soNay); } if (p.bo) vungNho(s, s.mv.id, "Bản báo cáo có dấu đỏ", -3, s.soNay); }
 }
 
 /* =====================================================================
@@ -9789,7 +9904,7 @@ if (typeof document !== "undefined") {
         h("p.k", null, [on && `Đặt lên bàn trước cuộc biểu quyết có ${C.on}.`, C.nat && `Đánh được vào ${NATIONS[C.nat].name}${S.world ? "" : " khi lên cấp Quốc gia"}.`, wait && "Mở thêm lựa chọn khi đúng hồ sơ quay lại.", !on && !C.nat && !wait && "Hết chỗ dùng: chuyện ấy đã khép lại, hoặc người ấy không còn ngồi bàn này.", on && C.keep && "Dùng rồi vẫn còn."].filter(Boolean).join(" ")),
         full && C.nat && S.world && cardButtons(f)); }));
   }
-  let moCs = null;   // lĩnh vực đang mở trong danh mục chính sách
+  let mucDn = "cs", moCs = null;   // lĩnh vực đang mở trong danh mục chính sách
   function csNhom(m) { return Object.keys(m || {}).filter(k => m[k] > 0).map(k => low1(TANG[k].name)).join(", "); }
   function csRow(c) {
     const D = CS[c.k], B = boCua(S, D.bo), lam = c.b === "lam", nut = (t, why, f, sub) => h("button", { disabled: !!why || !!S.ending, onclick: () => act(f) }, t, h("small", null, why || sub));
@@ -9805,11 +9920,15 @@ if (typeof document !== "undefined") {
     const bo = Object.keys(BUDGET).map(k => { const B = boCua(S, k), v = boY(S, k), [t, c] = v >= 1 ? ["Quý đồng chí", "g"] : v <= -1 ? ["Không ưa đồng chí", "b"] : ["Giữ lễ", "k"], sel = h("select", { "aria-label": `Thay người đứng đầu ${BUDGET[k].name}` }, h("option", { value: "" }, "Thay bằng"), boMoi(S).slice(0, 4).map(n => h("option", { value: n }, `${n}. ${BO_NGUOI[n].t}`)));
       sel.disabled = !w.moves || w.pc < 8 || !!S.ending; sel.onchange = () => sel.value && act(() => boThay(S, k, sel.value));
       return h("div.fac", null, h("b", null, `${B.ten}, ${BUDGET[k].name}`), h("b." + c, null, t), h("small", null, `${B.t} ${LOI_BO[B.loi].t}${w.bo[k].moi > 0 ? " Mới nhận việc, còn bỡ ngỡ." : ""}`), sel); });
-    main.replaceChildren(tabs(), h("section.panel", null, h("h2", null, "Đất nước"), h("p.k", null, "Duyệt không phải là làm. Người làm có tính của họ, và báo cáo là của họ viết."),
-      h("h3.rk", null, `Đang làm: ${dang.length}/${CS_MAX}`), dang.length ? dang.map(csRow) : h("p.k", null, "Chưa có chính sách lớn nào."),
-      h("h3.rk", null, "Có thể duyệt"), muc, ds || h("p.k", null, "Chọn một lĩnh vực."),
-      h("h3.rk", null, "Người đứng đầu các bộ"), h("p.k", null, "Thay một người tốn 8 vốn và 1 nước đi. Người mới cần một năm để quen việc, người cũ thì nhớ lâu."), bo,
-      xong.length ? [h("h3.rk", null, "Đã qua"), xong.map(csRow)] : null));
+    const nut = (t, why, f, sub) => h("button", { disabled: !!why || !!S.ending, onclick: () => act(f) }, t, h("small", null, why || sub));
+    const vung = Object.keys(VUNG).map(k => { const x = w.vung[k], [t, c] = vungWord(x.bao.v), n = x.nho.slice(-1)[0]; return h("div.job", null, h("div.fac.v", null, h("b", null, VUNG[k].ten), h("b." + c, null, t), h("small", null, `${hoa1(VUNG[k].t)}. ${x.bao.tn ? "Đồng chí đã tự đến" : "Theo báo cáo"}, năm ${x.bao.nam}.${n ? ` Còn nhớ “${n.t}”, năm ${n.nam}.` : ""}`)),
+      h("div.acts", null, nut("Về tận nơi", !w.moves ? "Hết nước đi." : w.pc < 2 ? "Thiếu vốn chính trị." : "", () => vungDi(S, k), "2 vốn. Thấy thật, và được thấy"), nut("Rót riêng một khoản", !w.moves ? "Hết nước đi." : w.fund < 12 ? "Quỹ không đủ." : "", () => vungRot(S, k), "12 nghìn tỷ"))); });
+    const lai = [...w.lai].reverse().map(x => { const [t, c] = LAI_ST[x.st], g = laiGia(S, x), mo = ["cho", "nghe", "im"].includes(x.st) && !x.giup; return h("div.job", null, h("div.fac.v", null, h("b", null, LAI[x.k].ai), h("b." + c, null, x.giup && x.st === "cho" ? "đang được đền bù" : t), h("small", null, `${VUNG[x.vung].ten}. Mất phần vì “${CS[x.k].ten}”, năm ${x.nam}.`)), mo && h("div.acts", null, nut("Nhận phần trách nhiệm", !w.moves ? "Hết nước đi." : w.fund < g ? "Quỹ không đủ." : "", () => laiGiup(S, x.id), `${g} nghìn tỷ. Càng để lâu càng đắt`))); });
+    const M = { cs: ["Chính sách", () => [h("p.k", null, "Duyệt không phải là làm. Người làm có tính của họ, và báo cáo là của họ viết."), h("h3.rk", null, `Đang làm: ${dang.length}/${CS_MAX}`), dang.length ? dang.map(csRow) : h("p.k", null, "Chưa có chính sách lớn nào."),
+        h("h3.rk", null, "Có thể duyệt"), muc, ds || h("p.k", null, "Chọn một lĩnh vực."), xong.length ? [h("h3.rk", null, "Đã qua"), xong.map(csRow)] : null]],
+      vung: ["Vùng và người", () => [h("p.k", null, "Con số chung của cả nước không ở vùng nào cả."), h("h3.rk", null, "Bốn vùng"), vung, h("h3.rk", null, "Những người mất phần"), lai.length ? lai : h("p.k", null, "Chưa có ai trong sổ này. Chính sách nào chạy cũng sẽ có.")]],
+      bo: ["Người làm", () => [h("p.k", null, "Thay một người tốn 8 vốn và 1 nước đi. Người mới cần một năm để quen việc, người cũ thì nhớ lâu."), bo]] };
+    main.replaceChildren(tabs(), h("section.panel", null, h("h2", null, "Đất nước"), h("div.linh.muc", { role: "group", "aria-label": "Mục" }, Object.keys(M).map(k => h("button", { "aria-pressed": String(mucDn === k), onclick: () => { mucDn = k; render(); } }, M[k][0]))), M[mucDn][1]().flat(2).filter(Boolean)));
   }
   function renderBudget() {
     const w = S.world, F = forecast(S);
@@ -9826,7 +9945,9 @@ if (typeof document !== "undefined") {
     sum();
     main.replaceChildren(tabs(), h("section.panel", null, h("h2", null, "Ngân sách năm bộ"),
       h("p.k", null, "Kéo trên 100% để đầu tư mạnh, dưới 100% để tiết kiệm. Cắt thì đau hơn thêm. Rót cho quá hai bộ một lúc thì không đủ người làm, từ bộ thứ ba chỉ được nửa hiệu quả. Quỹ cạn thì phải vay, nợ có lãi, và nợ quá cao thì người cho vay quyết thay."), total, rows,
-      h("p.k", null, `Có hiệu lực khi bấm Kết thúc ${per()}.`)));
+      h("p.k", null, `Có hiệu lực khi bấm Kết thúc ${per()}.`),
+      h("h3.rk", null, "Thuế"), h("p.k", null, "Mỗi lần đổi một sắc thuế tốn 6 vốn và 1 nước đi. Tiền thì đổi ngay, lòng người thì đổi dần."), Object.keys(THUE).map(k => h("div.job", null, h("p", null, h("b", null, THUE[k].ten), h("small", null, THUE[k].t[w.thue[k]])),
+        h("div.acts.ba", null, [0, 1, 2].map(m => h("button", { disabled: !!thueWhy(S, k, m), "aria-pressed": String(w.thue[k] === m), onclick: () => act(() => thueDat(S, k, m)) }, THUE[k].muc[m], h("small", null, w.thue[k] === m ? "Đang áp dụng" : m === 1 ? "Mức gốc" : `${m > 1 ? "Thu thêm" : "Thu bớt"} ${THUE[k].thu}`))))))));
   }
   const renderCards = () => main.replaceChildren(tabs(), h("section.panel", null, h("h2", null, "Con bài trong tay"),
     h("p.k", null, "Mỗi lần đánh vào một nước tốn một nước đi. Đánh sớm thì chặn được sớm, để dành thì có khi mở được cửa khác."), cardList(true)));
