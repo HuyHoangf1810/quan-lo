@@ -222,7 +222,7 @@ footer.board{position:sticky;bottom:0;z-index:4;background:var(--navy-800);align
 .bud{display:grid;grid-template-columns:200px minmax(0,1fr) 56px;gap:2px 20px;align-items:center;padding:7px 0;border-bottom:1px solid var(--navy-600)}
 .bud label{font-weight:600} .bud label small{display:block;font-weight:400;color:var(--mist);font-size:13px} .bud>small{grid-column:2/-1;font-size:14px} .bud>b{text-align:right}
 .bud input{accent-color:var(--gold);width:100%;height:24px} .bud+.k{margin-top:14px}
-.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:14px}
+.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:14px}
 .card{background:var(--paper);color:var(--ink);padding:14px 16px;border-radius:2px;border-top:5px solid var(--maroon)}
 .card>b{font:700 19px/1.25 var(--doc)} .card p{font:16px/1.45 var(--doc);margin-top:4px} .card .k{color:var(--ink-soft);font:13.5px/1.4 var(--ui)}
 .card .cardacts>b{display:none} .card .cardacts button{background:#f1f2ee;border-color:var(--maroon)} .card .cardacts button:hover:not(:disabled){background:#fff} .card .cardacts small{color:var(--ink-soft)}
@@ -4660,6 +4660,62 @@ const EVENTS = [
     { text: "Nhờ {phe2} gỡ hộ.", style: "quyenmuu", rel: { "@phe": -1, "@phe2": 1 }, phe: { ql: { a: -4, b: 5 }, qh: -1 }, fx: { kte: 4, quyen: 2, toan: -5 }, result: "Việc chạy trong một ngày. {phe2} không lấy gì, chỉ bảo lần sau cứ đến họ trước. Thế là đã lấy rồi." },
   ] },
 
+/* ---------- HIỆN THỰC ĐEN: bốn giới, vết chai (luật ở PHẦN 3J). tang: giới nào được, giới nào mất · chai: lòng chai đi hay mềm lại ---------- */
+{ id: "dr_aitra", ranks: [1, 2, 3, 4], lv: [4, 17], trigger: { moc: 0.16 }, tags: ["budget", "service"],
+  from: { name: "Trần Quốc Hưng", role: "Người giúp việc lâu năm", face: "nam" },
+  title: "Ai trả tiền",
+  text: "Thu không đủ chi, thiếu đúng một khoản. Có ba cách bù, đã tính xong cả, con số cuối trang giống hệt nhau. Ông Hưng đọc rồi đặt xuống: “Cả ba đều gọi là san sẻ khó khăn. Tôi chỉ thấy mỗi tờ san sang một nhà khác.” Trong cả ba tờ, không tờ nào có dòng của những người vừa ngồi soạn ra nó.",
+  choices: [
+    { text: "Tăng phí chợ, phí nước, thu mỗi nhà một ít.", style: "cohoi", tang: { nong: -9, tho: -9, buon: 6 }, chai: 4, fx: { kte: 9, dan: -7 }, result: "Mỗi nhà một ít, và nhà nghèo nhất cũng một ít bằng nhà giàu nhất. Tiền về đủ. Có người trả bằng tiền lẻ, đếm rất lâu." },
+    { text: "Thu thêm của những nơi đang được miễn thuế.", style: "thanhliem", exp: { dinhLuc: 1 }, tang: { nong: 5, tho: 6, buon: -14 }, rel: { kt: -1.5 }, fx: { kte: 3, dan: 6, quyen: -7 }, result: "Hai công ty dọa chuyển đi, một công ty đi thật. Đi mất chín mươi việc làm. Tiền thu được trả đủ, và chín mươi người ấy không ở trong phép tính nào." },
+    { text: "Cắt đều các phòng, bắt đầu từ phòng mình.", style: "kytri", exp: { butLuc: 1 }, tang: { chu: -9, tho: 3 }, fx: { kte: 5, quyen: -4, toan: 2 }, suc: -3, result: "Bộ máy chạy chậm đi một nhịp, và ai cũng tìm ra người để đổ cho. Dân không biết là mình vừa được nhường. Không ai có nhiệm vụ báo cho họ." },
+  ] },
+{ id: "dr_thue", ranks: [1, 2, 3, 4], lv: [4, 17], if: "thoKho", trigger: { moc: 0.4 }, tags: ["service", "media"],
+  from: { name: "Trần Quốc Hưng", role: "Người giúp việc lâu năm", face: "nam" },
+  title: "Khu trọ hết người lúc năm giờ sáng",
+  text: "Khu trọ gần nhà máy vắng đi một nửa. Họ không biểu tình, không viết đơn, chỉ trả phòng. Tờ báo cáo gọi đó là “lao động dịch chuyển tự nhiên”. Ông Hưng đi xem về, kể có một cánh cửa còn dán giấy khen của đứa trẻ lớp hai: “Họ bóc không ra nên để lại. Tôi hỏi sao không kêu với ai. Họ bảo kêu rồi, từ mấy năm trước.”",
+  choices: [
+    { text: "Bắt nhà máy trả nốt lương nợ trước khi tính gì khác.", style: "thanhliem", exp: { dinhLuc: 1 }, tang: { tho: 14, buon: -8 }, fx: { dan: 5, kte: -5, quyen: -3 }, result: "Lương về muộn bảy tháng. Có người quay lại lấy tiền rồi đi luôn. Có người ở lại. Tờ giấy khen vẫn còn trên cửa." },
+    { text: "Dựng nhà trẻ, chợ đêm, đèn đường cho khu trọ.", style: "kytri", exp: { tamNhin: 1 }, tang: { tho: 11 }, fx: { dan: 3, kte: -6, toan: 2 }, result: "Đèn sáng từ tháng ba. Đến tháng chín phòng trọ kín lại, và chủ trọ tăng giá, vì giờ khu ấy đã sáng." },
+    { text: "Giữ nguyên chữ “dịch chuyển tự nhiên”.", style: "cohoi", tang: { tho: -8 }, chai: 6, fx: { quyen: 4, dan: -4 }, result: "Báo cáo được khen là bình tĩnh. Quý sau nhà máy thiếu thợ, và báo cáo ấy cũng gọi là tự nhiên." },
+  ] },
+{ id: "dr_bo", ranks: [1, 2, 3, 4], lv: [4, 17], if: "buonKho", trigger: { moc: 0.4 }, tags: ["budget", "personnel"],
+  from: { name: "Trần Quốc Hưng", role: "Người giúp việc lâu năm", face: "nam" },
+  title: "Tấm biển cho thuê",
+  text: "Trên phố chính có mười một tấm biển “cho thuê mặt bằng”, cùng một kiểu chữ, vì cùng một người in. Một chủ xưởng xin gặp, không xin gì, chỉ muốn nói trước khi đóng cửa: “Tôi không trách ai. Tôi chỉ tính được là ở đây làm đúng thì lỗ, mà làm sai thì tôi không quen.”",
+  choices: [
+    { text: "Ngồi với ông ấy, tính lại xem lỗ ở khâu nào.", style: "kytri", exp: { butLuc: 1 }, tang: { buon: 13 }, fx: { kte: 6, quyen: -4 }, suc: -3, result: "Lỗ ở bốn chỗ, ba chỗ là do giấy tờ. Bỏ được hai. Ông ấy mở cửa thêm một năm, và bảo sẽ tính lại vào cuối năm." },
+    { text: "Miễn giảm cho các xưởng, lấy tiền từ mục nông thôn.", style: "quyenmuu", tang: { buon: 14, nong: -11 }, fx: { kte: 8, dan: -4 }, result: "Bảy tấm biển được gỡ. Con mương ở Phú Sa hoãn sang năm. Hai việc ấy nằm ở hai tờ báo cáo, không ai đọc cả hai cùng lúc." },
+    { text: "Cảm ơn ông ấy đã thật lòng. Không hứa gì.", style: "thanhliem", tang: { buon: -4, chu: 3 }, fx: { toan: 4, kte: -4 }, result: "Ông ấy bắt tay rồi về đóng cửa. Người thợ cả của xưởng giờ chạy xe chở khách, và biết đường tắt ở mọi nơi." },
+  ] },
+{ id: "dr_guong", ranks: [1, 2, 3, 4], lv: [3, 17], if: "daChai", trigger: { moc: 0.45 }, tags: ["family", "casual"],
+  from: { name: "Trần Quốc Hưng", role: "Người giúp việc lâu năm", face: "nam" },
+  title: "Bản nháp cũ",
+  text: "Dọn tủ, ông Hưng tìm thấy một tờ trình đồng chí viết năm đầu tiên đi làm. Chữ to, nhiều dấu chấm than, đề nghị ba việc, việc nào cũng đúng, và không việc nào làm được. Cuối trang có câu: “Nếu không làm thì tôi xin chịu trách nhiệm.” Đồng chí đọc hai lần, và thấy buồn cười. Rồi thấy lạ, vì mình buồn cười.",
+  choices: [
+    { text: "Giữ lại, kẹp vào dưới mặt kính bàn làm việc.", style: "thanhliem", exp: { dinhLuc: 1 }, chai: -14, fx: { quyen: -3 }, suc: -3, result: "Từ hôm ấy, mỗi lần đặt bút đồng chí lại nhìn thấy ba dấu chấm than. Ký chậm hơn. Mệt hơn. Có những tờ để lại đến hôm sau." },
+    { text: "Cho vào máy hủy giấy.", style: "quyenmuu", chai: 10, fx: { quyen: 4 }, result: "Máy kêu bốn giây. Ông Hưng nhìn cái máy, rồi nhìn đồng chí, rồi mang túi giấy vụn đi đổ. Ông không hỏi, và đó là lần đầu ông không hỏi." },
+    { text: "Gửi cho một người mới vào nghề đọc.", style: "kytri", exp: { giaoTe: 1 }, chai: -6, fx: { dan: 2 }, result: "Người ấy trả lời ngay trong đêm: “Người viết tờ này giờ ở đâu ạ, em muốn xin gặp.” Đồng chí để thư ấy ba hôm mới trả lời." },
+  ] },
+{ id: "dr_quay", ranks: [1, 2, 3, 4], lv: [5, 17], if: "chaiLam", trigger: { moc: 0.5 }, tags: ["family", "casual"],
+  from: { name: "Trần Quốc Hưng", role: "Người giúp việc lâu năm", face: "nam" },
+  title: "Người đàn bà ở cầu thang",
+  text: "Có một người đàn bà đứng ở cầu thang cơ quan từ sáng. Chồng bà ấy mất việc vì một chữ ký của đồng chí, ba năm trước. Bà không khóc, chỉ hỏi vì sao. Đồng chí cố nhớ, và không nhớ được tên ông ấy, cũng không nhớ mình đã ký. Rồi đồng chí nhận ra điều đáng sợ hơn: suốt lúc đứng nghe, mình đang nghĩ xem trưa nay ăn gì.",
+  choices: [
+    { text: "Lục lại hồ sơ, đọc từ đầu, và nhận là mình sai.", style: "thanhliem", exp: { dinhLuc: 2 }, chai: -32, fx: { dan: 5, toan: -5, quyen: -9 }, suc: -5, result: "Văn bản nhận sai dài nửa trang, có số, có ngày. Ở cơ quan người ta bảo đồng chí yếu rồi. Người chồng được làm lại, thêm bốn năm. Ba năm kia thì không ai trả được." },
+    { text: "Xin lỗi bà ấy, đưa một phong bì.", style: "cohoi", chai: 5, fx: { kte: -2, dan: 1 }, result: "Bà ấy nhìn phong bì, đặt nó lên bậc thang, rồi đi xuống. Đến chiều phong bì vẫn còn đấy. Không ai dám nhặt." },
+    { text: "Gọi bảo vệ. Còn nhiều việc quá.", style: "quyenmuu", chai: 12, fx: { quyen: 4, dan: -4 }, result: "Bảo vệ đưa bà ấy ra, rất nhẹ tay. Trưa ấy đồng chí ăn ngon miệng. Đến tối mới nhớ ra là mình đã ăn ngon miệng." },
+  ] },
+{ id: "dr_sach", ranks: [1, 2, 3, 4], lv: [5, 17], if: "conSach", trigger: { moc: 0.22 }, tags: ["family", "casual"],
+  from: { name: "Trần Quốc Hưng", role: "Người giúp việc lâu năm", face: "nam" },
+  title: "Người ăn cơm một mình",
+  text: "Hai năm nay ở nhà ăn cơ quan, bàn của đồng chí luôn trống ba ghế. Không ai ghét, người ta chỉ ngại. Ngồi cạnh người không nhận gì thì phải giữ ý, mà giữ ý thì ăn không ngon. Ông Hưng nói nhỏ: “Hôm nọ họ chia nhau suất đi nghỉ mát, bỏ đồng chí ra. Không phải vì ghét đâu. Họ sợ đồng chí hỏi tiền ở đâu.”",
+  choices: [
+    { text: "Cứ thế. Ba cái ghế trống cũng là câu trả lời.", style: "thanhliem", exp: { dinhLuc: 1 }, chai: -3, fx: { toan: 5, quyen: -5 }, suc: -4, result: "Đồng chí ăn hết suất, đúng mười hai phút. Có hôm muốn kể một chuyện vui, nhìn quanh, rồi để dành mang về nhà." },
+    { text: "Bê khay sang ngồi bàn khác, hỏi chuyện con cái.", style: "kytri", exp: { giaoTe: 2 }, chai: 2, fx: { quyen: 4, dan: 1 }, result: "Lúc đầu cả bàn ngồi thẳng lưng. Đến món canh thì có người kể chuyện con trốn học. Hôm sau họ để sẵn cho đồng chí một ghế." },
+    { text: "Đi nghỉ mát cùng họ, và không hỏi tiền ở đâu.", style: "cohoi", chai: 14, fx: { quyen: 8, toan: -6 }, result: "Biển đẹp. Ai cũng vui, vui nhất là người trả tiền. Từ đó bàn của đồng chí không còn ghế trống, và có những câu đồng chí không hỏi nữa." },
+  ] },
+
 /* ---------- SỨC KHỎE ---------- */
 { id: "sk_canh_bao_2", ranks: [4], lv: [17, 17], if: "chuaCaDoi", trigger: { suc: 25 }, tags: ["family"],
   from: { name: "Bác sĩ Trưởng khoa", role: "Ban Bảo vệ sức khỏe cán bộ", face: "nu" },
@@ -5788,6 +5844,7 @@ const COND = {
   noPatron: s => !s.patron || s.patron.fallen || (s.patron.bond < 45 && s.patron.id !== "ngan"), patron: s => s.patron && !s.patron.fallen,
   thuky: s => s.post.kind === "thuky" || /^Trợ lý/.test(titleOf(s.post)), coso: s => s.post.kind === "coso",
   caDoi: s => lifelong(s), yeu: s => lifelong(s) && healthOf(s) < 60,
+  thoKho: s => s.den.tang.tho <= 34, buonKho: s => s.den.tang.buon <= 34, daChai: s => s.den.chai >= 40, chaiLam: s => s.den.chai >= 68, conSach: s => s.den.chai <= 6 && s.turn >= 16,
   chuaHua: s => !s.phe.hua, conChoEk: s => s.crew.length < crewSlots(s), hasCard: s => !!spare(s), chuaCaDoi: s => !lifelong(s), ekCo: s => !!crewFor(s, "ek_loi_keo"),
   ekDoDan: s => !!crewFor(s, "ek_do_dan"), ekQuaMat: s => !!crewFor(s, "ek_qua_mat"), ekLoiVun: s => !!crewFor(s, "ek_loi_vun"), ekNguoiNha: s => !!crewFor(s, "ek_nguoi_nha"),
   dbTot: s => !!placeFor(s, "tot"), dbDo: s => !!placeFor(s, "do"), dbXau: s => !!placeFor(s, "xau"),
@@ -6123,7 +6180,7 @@ function apply(s, p, label, who) {
   if (p.patron) bondUp(s, p.patron);
   if (p.von) s.von = Math.max(0, s.von + p.von);
   if (p.entry) s.entry += p.entry;
-  const suc = sucOf(p); if (suc) s.health = bounded(healthOf(s) + suc, 0, 100);
+  const suc = sucOf(p); if (suc) s.health = bounded(healthOf(s) + (suc < 0 && s.den.chai >= CHAI.nguong ? suc / 2 : suc), 0, 100);
   if ((p.flags || []).includes("CA_DOI")) s.health = Math.max(healthOf(s), 85);   // hội đồng y khoa không ký giấy cho người ốm
   if (p.pull) s.pulled = p.pull;
   applyHome(s, p.nha); applyTro(s, p.tro, label); applyTu(s, p.tuo); applyHoa(s, p.hoa);
@@ -6151,7 +6208,10 @@ function finish(s, label, style, parts) {
   const diff = diffOf(s, before);
   s.log.push({ title: byId[s.event].title, choice: label, when: when(s), rank: s.rank, st: style, d: diff, w: Object.values(diff).reduce((a, b) => a + Math.abs(b), 0), rieng: PRIVATE(byId[s.event]) });
   s.last = { choice: label, result: parts.filter(p => p.result).pop().result, diff, rel, world, loi };
-  if (s.post.level) s.last.vi = giaiThich(s, parts, diff, rel);
+  if (s.post.level) {
+    const tang = chiaTang(s, diff, parts, mainTag(byId[s.event])), chai = doiChai(s, parts.reduce((a, p) => a + (p.chai || 0) + (p.phe && p.phe.xong === "nuot" ? 6 : 0), PRIVATE(byId[s.event]) ? 0 : CHAI.them[style] || 0));
+    s.last.vi = giaiThich(s, parts, diff, rel, tang); if (chai) s.last.chai = chai; s.den.dinh = Math.max(s.den.dinh || 0, s.den.chai);
+  }
   const tieng = s.post.level ? ngheTieng(s) : ""; if (tieng) s.last.tieng = tieng;
   train(s, expOf(parts[0]));
   s.phase = "result";
@@ -6172,6 +6232,7 @@ function choose(s, choice) {
     const cut = 1 - 0.12 * (skillOf(s, "butLuc") - 1), fx = r.known ? { toan: 2 } : Object.fromEntries(Object.keys(FOG.fx).map(k => [k, FOG.fx[k] * cut]));
     parts.splice(1, 0, { fx });
   }
+  const tay = chaiThem(s, choice); if (tay) parts.splice(1, 0, tay);
   finish(s, spoken(s, choice.text), choice.style, parts);
   if (choice.spot && s.spot) { const p = s.places.find(p => p.name === s.spot.name); if (p) p.state = choice.spot; }
   if (/^tr_/.test(s.event) && s.tro.at !== s.turn) applyTro(s, { tam: 0, g: "Nó làm theo ý nó." }, s.last.choice);   // tự bút phê thì ông vẫn ghi sổ
@@ -6703,7 +6764,7 @@ function fight(s, a) {
   train(s, a.requiresSkill ? Object.fromEntries(Object.keys(a.requiresSkill).map(k => [k, 1])) : { dinhLuc: 1 });
   C.diff = diffOf(s, before);
   if (C.level > 0 && C.n < M.rounds) { C.level = Math.min(100, C.level + M.drift); return; }
-  C.done = C.level <= 0 ? "win" : "lose";
+  C.done = C.level <= 0 ? "win" : "lose"; mamXong(s); s.den.day = C.done === "lose";
   const b2 = { ...s.stats };
   if (C.done === "win") for (const k in M.fxWin) s.stats[k] = clamp(s.stats[k] + M.fxWin[k]);
   else {
@@ -6721,8 +6782,8 @@ function startSpecial(s) {
   const C = SPECIAL_MODES.crisis, H = SPECIAL_MODES.hearing, b = hearingBand(s);
   if (s.queue.some(q => q.due <= s.turn)) return false;   // hồ sơ cũ đến hạn thì đi trước
   if (b >= 0 && !(s.turn - s.heard[b] < H.gap) && !(s.turn - s.crisisAt < 2) && Math.random() < H.odds) { openHearing(s, b); return true; }
-  const odds = C.odds + (s.stats.toan < 40 ? 0.04 : 0) + (s.stats.kte < 35 ? 0.03 : 0) + (focusOf(s) === TERM_FOCUS_OPTIONS.hatang ? 0.025 : 0) + (s.sky.k === "siet" ? 0.02 : 0);
-  if (s.post.level >= C.from && !(s.turn - s.crisisAt < C.gap) && Math.random() < odds) { openCrisis(s); return true; }
+  const mam = mamNo(s);   // chỉ nổ khi một mầm đã lớn đủ, xem PHẦN 3J
+  if (mam >= 0 && s.post.level >= C.from && !(s.turn - s.crisisAt < (s.den.day ? 5 : C.gap))) { openCrisis(s, mam); return true; }
   return false;
 }
 
@@ -7029,7 +7090,7 @@ function moiNoi(s, l) {
   const f = l.filter(t => !s.noi.includes(t)), t = pickOne(f.length ? f : l);
   s.noi = [...s.noi.filter(x => x !== t), t].slice(-24); return t;
 }
-const taskOdds = (s, t) => { const H = handOf(s, t.hand); return bounded(0.36 + H.q + PACE[t.pace].q + (t.checked ? 0.24 : 0) + (s.stats.quyen - 50) / 300, 0.08, 0.95); };
+const taskOdds = (s, t) => { const H = handOf(s, t.hand); return bounded(0.36 + H.q + PACE[t.pace].q + (t.checked ? 0.24 : 0) + (s.stats.quyen - 50) / 300 + thucLech(s), 0.08, 0.95); };
 function addTask(s, title, tag, D) {
   if (s.tasks.length >= TASK_MAX) return null;
   const t = { title, tag, hand: D && D.hand || "chuyen", pace: D && D.pace || "vua", checked: false, set: !!(D && D.hand), at: s.turn, level: s.post.level };
@@ -7045,7 +7106,12 @@ function assign(s, t, hand, pace) {
 }
 function check(s, t) { if (t.checked || s.time < 1) return; s.time--; t.checked = true; train(s, { tamNhin: 1 }); }
 function finishTask(s, t) {
-  const p = taskOdds(s, t), r = Math.random(), k = r < p ? "good" : r < p + (1 - p) * 0.5 ? "meh" : "bad", x = topicStat(t.tag), H = handOf(s, t.hand);
+  const p = taskOdds(s, t), r = Math.random();
+  if (r >= p + (1 - p) * 0.5 && t.hand !== "tu" && !t.checked && s.den.giau.length < 3 && Math.random() < 0.7) {   // hỏng, và được báo là xong
+    s.den.giau.push({ t: t.title, k: topicStat(t.tag), due: s.turn + randInt(3, 6), when: when(s) });
+    s.notes.push({ c: "k", t: `Việc đã giao, “${t.title}”, người làm: ${handOf(s, t.hand).name}. ${moiNoi(s, GIAU_SAY)}` }); return;
+  }
+  const k = r < p ? "good" : r < p + (1 - p) * 0.5 ? "meh" : "bad", x = topicStat(t.tag), H = handOf(s, t.hand);
   nudge(s, k === "good" ? { [x]: 3 } : k === "meh" ? { [x]: -1 } : { [x]: -5, toan: -2 });
   s.notes.push({ c: { good: "g", meh: "k", bad: "b" }[k], t: `Việc đã giao, “${t.title}”, người làm: ${t.hand === "tu" ? "chính đồng chí" : H.name}. ${moiNoi(s, TASK_SAY[k])}` });
   if (k === "bad" && ["land", "budget", "service"].includes(t.tag)) addPlace(s, { name: t.title, state: "xau" });
@@ -7107,7 +7173,7 @@ const RIVAL_ACTS = {
   chan: { name: "Chặn trước", text: "Có thể đẩy họ lùi hai nấc" },
   hoa: { name: "Nhường một phần", text: "Họ dừng hẳn việc đang tính, Quyền lực giảm" },
 };
-const rivalOdds = s => bounded(0.4 + (s.stats.quyen - 45) / 160 + 0.05 * (skillOf(s, "giaoTe") - 1) + (s.rival.known ? 0.15 : 0) + (s.rival.name === TUONG && tuKind(s) === "nam" ? 0.12 : 0), 0.15, 0.9);
+const rivalOdds = s => bounded(0.4 + (s.stats.quyen - 45) / 160 + 0.05 * (skillOf(s, "giaoTe") - 1) + (s.rival.known ? 0.15 : 0) + (s.rival.name === TUONG && tuKind(s) === "nam" ? 0.12 : 0) + thucLech(s), 0.15, 0.9);
 const rivalWhy = (s, k) => s.time < 1 ? "Hết giờ" : k === "do" && s.rival.known ? "Đã rõ" : k !== "do" && !s.rival.step ? "Họ chưa làm gì" : "";
 function rivalAct(s, k) {
   const R = s.rival; if (!R || rivalWhy(s, k)) return;
@@ -7342,6 +7408,7 @@ function work(s) {
   if (s.cause && s.cause.rank !== s.rank) dropCause(s, true);
   rivalTurn(s);
   pheTurn(s);
+  giauTurn(s); if (s.post.level >= SPECIAL_MODES.crisis.from) mamTurn(s);
 }
 /* Sau khi ký: hồ sơ nào cần người đi làm thì thành việc đang giao */
 function follow(s, choice) {
@@ -7358,6 +7425,7 @@ function equip(s) {
   for (const k in D) if (s[k] === undefined) s[k] = D[k];
   if (!s.phe) s.phe = phe0();
   if (!s.nha) s.nha = newHome(s);   // ván lưu từ bản trước khi có gia đình
+  if (!s.den) s.den = den0(s);
   return s;
 }
 
@@ -7460,7 +7528,7 @@ function homeTick(s) {
   n.note = "";
   if (!n.vc) return;
   const kid = conAge(s), was = n.am;
-  n.am = bounded(n.am - (s.world ? 2 : HOME.decay) * (n.am < 35 ? 0.6 : 1) - (kid >= 0 && kid < 12 && !s.world ? 1 : 0), 0, 100);
+  n.am = bounded(n.am - (s.world ? 2 : HOME.decay) * (n.am < 35 ? 0.6 : 1) - (kid >= 0 && kid < 12 && !s.world ? 1 : 0) - (s.den.chai >= CHAI.nguong ? 0.5 : 0), 0, 100);
   if (n.am >= 70 && !lifelong(s)) s.health = Math.min(100, healthOf(s) + 1);
   if (was >= HOME.cold && n.am < HOME.cold) s.notes.push({ c: "b", t: homeWords(s, "Ở nhà, {vc} thôi không hỏi mấy giờ đồng chí về.") });
 }
@@ -7541,6 +7609,7 @@ function evening(s, k) {
   const { x, i } = pickOne(l);
   n.seen = [...n.seen.filter(v => v !== i), i].slice(-30);
   s.time--; n.toi = s.turn; if (k === "me") n.goi++;
+  doiChai(s, -0.5);
   n.am = bounded(n.am + (E.am || 0), 0, 100); s.health = bounded(healthOf(s) + E.suc, 0, 100);
   n.note = homeWords(s, x.t);
 }
@@ -7687,7 +7756,7 @@ function memoir(s) {
   if (n.con) P.push(W(conAge(s) >= 12 ? (n.am >= 50 ? "{con} lớn lên, và cãi tôi rất có lý. Đó là công trình duy nhất của tôi không phải nghiệm thu mà vẫn đứng vững." : "{con} lớn lên trong những năm tôi bận nhất. Tôi biết điểm các môn của nó, và không biết nó thích ăn gì.") : "{con} còn nhỏ. Nó tưởng nghề của tôi là ký tên, và tôi thấy định nghĩa ấy khá đúng."));
   P.push(n.meMat ? (n.goi >= 5 ? `Mẹ tôi mất năm ${n.meMat}. Tôi gọi về không nhiều, nhưng có gọi. Tôi vẫn thuộc giọng mẹ hỏi: “Ăn với gì?”` : `Mẹ tôi mất năm ${n.meMat}. Tôi đếm lại, số cuộc họp nhiều hơn số cuộc gọi về nhà khoảng một nghìn lần. Tôi không làm tròn.`)
     : n.goi >= 5 ? "Mẹ tôi vẫn hỏi tôi ăn cơm chưa. Từ nay tôi trả lời thật." : "Mẹ tôi vẫn ở căn nhà cũ. Việc đầu tiên tôi làm sau khi rời ghế là gọi về, và mẹ hỏi có chuyện gì mà gọi.");
-  const tr = troMemo(s), tu = tuMemo(s), hoa = hoaMemo(s), hien = hienMemo(s); P.push(...tr, ...tu, ...hoa, ...hien, ...crewMemo(s), ...ekMemo(s), ...ncMemo(s).slice(0, 1), ...thuMemo(s));
+  const tr = troMemo(s), tu = tuMemo(s), hoa = hoaMemo(s), hien = hienMemo(s); P.push(...tr, ...tu, ...hoa, ...hien, ...crewMemo(s), ...ekMemo(s), ...(s.den.chai >= 50 ? ["Có những năm tôi ký mà không thấy gì. Tôi tưởng đó là bản lĩnh. Vợ một người bị tôi cho nghỉ việc gọi nó bằng tên khác, và tôi không chép lại ở đây."] : s.den.dinh >= 50 ? ["Có một quãng tôi ký mà không thấy gì. Rồi tôi thấy lại được, và những năm sau ngủ kém hẳn đi. Tôi coi đó là khỏe ra."] : []), ...ncMemo(s).slice(0, 1), ...thuMemo(s));
   const L = Object.keys(s.people).filter(x => Math.abs(s.people[x].v) >= 2 && !(tr.length && x === TRONG) && !(tu.length && x === TUONG) && !(hoa.length && x === HOA) && !(hien.length && x === HIEN)).sort((a, b) => s.people[b].v - s.people[a].v), hi = L[0], lo = L[L.length - 1], bits = [];
   if (hi && s.people[hi].v > 0) bits.push(`Tôi có một người bạn trong nghề là ${hi}. Trong nghề này, một người đã là nhiều.`);
   if (lo && s.people[lo].v < 0) bits.push(`${lo} thì không tha thứ cho tôi. Tôi đọc lại hồ sơ, và thấy ${lo} cũng có lý phần nào.`);
@@ -8024,7 +8093,7 @@ function pheTurn(s) {   // các cánh tự vận động
 const pheXetText = s => { const d = pheXet(s), f = phePheTren(s); return !d ? "" : d > 0 ? `${pheTen(f)} đang mạnh nhất và không ưa đồng chí: mức Quyền lực cần có tăng ${d}.` : `${pheTen(f)} đang mạnh nhất và nói giúp: mức Quyền lực cần có giảm ${-d}.`; };
 
 /* ----- Lời giải thích: vì sao, ai được, ai mất, về sau. Chỉ nói những gì người trong cuộc đoán được, không lộ hậu quả nào sẽ nổ ----- */
-function giaiThich(s, parts, diff, rel) {
+function giaiThich(s, parts, diff, rel, tang) {
   const vi = [], duoc = [], mat = [], sau = [], sky = SKY[s.sky.k], T = tiengOf(s), F = focusOf(s), c0 = parts[0], than = new Set();
   for (const k in diff) {
     const v = diff[k], ly = []; if (Math.abs(v) < 2) continue;
@@ -8044,7 +8113,10 @@ function giaiThich(s, parts, diff, rel) {
   if (c0.roll) vi.push(parts.includes(c0.roll.win) ? "Việc này có phần may rủi, và lần này may." : "Việc này có phần may rủi, và lần này không may. Cũng chữ ký ấy, hôm khác có thể đã khác.");
   const nhom = (k, len, xuong) => { if (diff[k] >= 3 && len) duoc.push(len); if (diff[k] <= -3 && xuong) mat.push(xuong); };
   const rieng = PRIVATE(byId[s.event]);
-  nhom("dan", rieng ? "" : s.world ? "Người dân" : `Người dân ở ${placeOf(s)}`, rieng ? "" : s.world ? "Người dân" : `Người dân ở ${placeOf(s)}`); nhom("kte", "Ngân sách, người làm ăn", "Ngân sách, người làm ăn");
+  for (const p of parts) if (p.viChai) vi.push(p.viChai);
+  for (const k in tang || {}) if (Math.abs(tang[k]) >= 2) (tang[k] > 0 ? duoc : mat).push(TANG[k].name);
+  if (!rieng && diff.dan > 0 && Object.keys(tang || {}).some(k => tang[k] <= -3)) vi.push(`Con số chung đẹp lên, còn ${Object.keys(tang).filter(k => tang[k] <= -3).map(k => low1(TANG[k].name)).join(", ")} chịu phần thiệt.`);
+  nhom("kte", "Ngân sách", "Ngân sách");
   if (diff.quyen >= 3) duoc.push("Tiếng nói của đồng chí"); if (diff.quyen <= -3) { mat.push("Tiếng nói của đồng chí"); if (s.rival) duoc.push(`${s.rival.name}, người đang chờ đồng chí yếu đi`); }
   if (diff.toan <= -3) mat.push("Sự yên ổn của đồng chí");
   for (const x of rel || []) { const l = x.d > 0 ? duoc : mat, t = FACTIONS[x.who] ? FACTIONS[x.who].name : x.who; if (!than.has(t + (x.d > 0))) { than.add(t + (x.d > 0)); l.push(t); } }
@@ -8067,8 +8139,8 @@ const phanSach = s => ((s.styles.thanhliem || 0) + (s.styles.kytri || 0)) / styl
 function danhGia(s) {
   const v = s.stats, L = nacMax(s), P = demNguoi(s), D = demNoi(s), n = s.nha, w = (x, ...m) => m.find(r => x >= r[0]) || m[m.length - 1];
   const row = (ten, x, m, t) => { const [, chu, c] = w(x, ...m); return { ten, chu, c, t }; };
-  const dtot = D.tot - D.xau * 1.5 + (v.dan >= 60 ? 1 : 0), gia = n.kyLuat * 2 + (n.ly ? 2 : 0) + (healthOf(s) < 35 ? 1 : 0) + (s.phe.nuot || 0) + hoaDem(s, "nuot") + (P.oan > P.on ? 1 : 0);
-  const that = [n.kyLuat && `${n.kyLuat} lần kỷ luật`, n.ly && "một cuộc hôn nhân", healthOf(s) < 35 && "sức khỏe", (s.phe.nuot || 0) + hoaDem(s, "nuot") > 0 && `${(s.phe.nuot || 0) + hoaDem(s, "nuot")} lời hứa nuốt đi`, P.oan > 0 && `${P.oan} người còn oán`].filter(Boolean);
+  const dtot = D.tot - D.xau * 1.5 + (v.dan >= 60 ? 1 : 0), gia = n.kyLuat * 2 + (n.ly ? 2 : 0) + (healthOf(s) < 35 ? 1 : 0) + (s.phe.nuot || 0) + hoaDem(s, "nuot") + (P.oan > P.on ? 1 : 0) + (s.den.chai >= 50 ? 1 : 0);
+  const that = [s.den.chai >= 50 && "cảm giác giật mình ngày trước", n.kyLuat && `${n.kyLuat} lần kỷ luật`, n.ly && "một cuộc hôn nhân", healthOf(s) < 35 && "sức khỏe", (s.phe.nuot || 0) + hoaDem(s, "nuot") > 0 && `${(s.phe.nuot || 0) + hoaDem(s, "nuot")} lời hứa nuốt đi`, P.oan > 0 && `${P.oan} người còn oán`].filter(Boolean);
   return [
     row("Quyền lực", L, [[17, "Đến đỉnh", "g"], [14, "Rất cao", "g"], [9, "Khá", "g"], [5, "Vừa phải", "k"], [0, "Thấp", "k"]], `Cao nhất là nấc ${L}/17. Lúc rời ghế, Quyền lực còn ${v.quyen}.`),
     row("Quản trị", (v.kte + v.toan) / 2, [[66, "Để lại nhà chắc", "g"], [50, "Giữ được", "g"], [36, "Còn dột", "k"], [0, "Để lại khủng hoảng", "b"]], `Kinh tế ${v.kte}, An toàn ${v.toan}.`),
@@ -8094,6 +8166,126 @@ const CHAN_DUNG = [
   { ten: "Một đời đúng giờ", ok: () => true, t: "Không công lớn, không tội lớn. Bộ máy nào cũng chạy bằng những người như thế, và không bao giờ nói với họ điều ấy." },
 ];
 const chanDung = s => CHAN_DUNG.find(c => c.ok(s));
+
+/* =====================================================================
+   PHẦN 3J. HIỆN THỰC ĐEN: BỐN GIỚI, MẦM KHỦNG HOẢNG, THỰC QUYỀN, VẾT CHAI, VIỆC BỊ GIẤU, NGƯỜI KẾ NHIỆM
+   ---------------------------------------------------------------------
+   s.den = { tang: { nong, tho, buon, chu } 0..100, mam: [4 mầm, 0..4], nghi: khủng hoảng xong thì yên mấy lượt,
+             chai: 0..100, giau: [{ t, due }] việc hỏng bị báo là xong }
+   Nguyên tắc: không có thất bại từ trên trời rơi xuống. Khủng hoảng chỉ nổ khi một mầm lớn đủ bốn nấc,
+   và đã có ít nhất một lời báo trước; việc bị giấu thì câu báo cáo có chỗ đáng ngờ.
+   ===================================================================== */
+const TANG = {
+  nong: { name: "Nông dân", nho: "mùa màng, đất, và ai đã về thôn nào" },
+  tho:  { name: "Người làm thuê", nho: "lương về đúng ngày hay không" },
+  buon: { name: "Người làm ăn", nho: "giấy phép nhanh hay chậm, luật có đổi giữa chừng không" },
+  chu:  { name: "Người có chữ", nho: "đồng chí nói gì, và nói thế có thật không" },
+};
+/* Một điểm Dân tâm, Kinh tế rơi vào giới nào thì tùy loại hồ sơ: cùng một con số tổng, người được người mất khác nhau */
+const CHIA = {
+  dan: { land: { nong: 1, tho: 0.3, chu: 0.2 }, service: { nong: 0.6, tho: 0.9, chu: 0.3 }, budget: { tho: 0.8, nong: 0.5 }, media: { chu: 1, tho: 0.4 }, inspect: { chu: 0.8, nong: 0.4 }, "": { nong: 0.5, tho: 0.5, chu: 0.5 } },
+  len: { land: { buon: 0.9, nong: -0.5 }, budget: { buon: 0.7, tho: 0.3 }, service: { buon: 0.4, tho: 0.3 }, "": { buon: 0.6, tho: 0.2 } },
+  xuong: { land: { buon: 0.8, nong: -0.2 }, "": { buon: 0.7, tho: 0.5 } },
+};
+const den0 = s => { const g = { ruong: "nong", gac: "tho", cho: "buon", giao: "chu" }[s.nha && s.nha.goc], t = { nong: 50, tho: 50, buon: 50, chu: 50 }; if (g) t[g] += 10; return { tang: t, mam: [0, 0, 0, 0], nghi: 0, chai: 0, giau: [], lo: 0 }; };
+function chiaTang(s, diff, parts, tag) {
+  const d = {}, them = (m, v) => { for (const k in m) d[k] = (d[k] || 0) + m[k] * v; }, o = c => c[tag] || c[""], rieng = parts.filter(p => p.tang);
+  if (rieng.length) for (const p of rieng) them(p.tang, 1);
+  else if (!PRIVATE(byId[s.event])) {
+    if (diff.dan) them(o(CHIA.dan), diff.dan * 0.8);
+    if (diff.kte) them(o(diff.kte > 0 ? CHIA.len : CHIA.xuong), diff.kte * 0.8);
+  }
+  for (const k in d) { d[k] = Math.round(d[k]); if (!d[k]) delete d[k]; else s.den.tang[k] = bounded(s.den.tang[k] + d[k], 0, 100); }
+  return d;
+}
+const duongMin = s => s.den.tang.nong <= s.den.tang.tho ? "nong" : "tho";   // hai giới sẽ kéo nhau ra đường khi hết chịu nổi; người làm ăn thì đóng cửa, người có chữ thì viết
+const tangWord = v => v >= 72 ? ["Quý", "g"] : v >= 55 ? ["Nể", "g"] : v >= 38 ? ["Chưa rõ", "k"] : v >= 24 ? ["Mất lòng tin", "b"] : ["Quay lưng", "b"];
+
+/* ----- Mầm khủng hoảng, đúng thứ tự các kịch bản trong SPECIAL_MODES.crisis.scripts ----- */
+const MAM_NO = 4;
+const MAM = [
+  { dk: s => s.stats.kte <= 43, bao: "Kho bạc trả lại một lệnh chi, xin bổ sung con dấu. Con dấu thì đủ. Thứ thiếu là tiền.", gap: "Nhà thầu thứ ba ngừng việc vì chưa được trả. Kinh tế không gượng lên thì sẽ có dự án vỡ nợ.", vi: "Ngân sách hụt từ mấy kỳ trước, nhà thầu chờ tiền đến lúc hết chờ được.", sang: 2, keo: "Nợ không trả được, người mất tiền sẽ còn kéo đến." },
+  { dk: s => s.places.some(p => p.state === "xau" && s.turn - p.at <= 8) || s.den.lo > 0, bao: "Một biên bản nghiệm thu có hai màu mực. Người ký thứ hai đang nghỉ phép vào đúng hôm ấy.", gap: "Công trình cũ có tiếng kêu lạ vào ban đêm. Người ở gần đã tự dời giường sang phòng khác.", vi: "Có việc làm ẩu từ trước mà không ai kiểm tra lại. Cây cầu chỉ là chỗ lộ ra đầu tiên.", sang: 3, keo: "Đã sập một chỗ thì báo chí sẽ hỏi đến những chỗ khác." },
+  { dk: s => s.den.tang[duongMin(s)] <= 30, bao: s => `${TANG[duongMin(s)].name} thôi gửi đơn. Người trực ở phòng tiếp dân tưởng là tin vui.`, gap: s => `${TANG[duongMin(s)].name} đang góp tiền thuê xe. Họ nhớ ${TANG[duongMin(s)].nho}.`, vi: "Có một giới đã chịu thiệt quá lâu trong khi con số chung vẫn đẹp.", sang: 3, keo: "Hình ảnh trên quốc lộ đã có người quay lại, và sẽ còn được chiếu nhiều lần." },
+  { dk: s => s.stats.toan <= 47 || s.den.chai >= 70, bao: "Có người gọi đến cơ quan, hỏi đúng số một tờ công văn, rồi cúp máy.", gap: "Một nhà báo xin gặp chín người trong một tuần. Người thứ chín kể lại cho đồng chí. Tám người kia thì không.", vi: "Giấy tờ của đồng chí có những chỗ hở đã lâu, và nhiều người biết hơn đồng chí tưởng.", sang: 0, keo: "Đối tác đọc báo rồi rút vốn. Chỗ hở của giấy tờ thành chỗ hở của ngân sách." },
+];
+const loiMam = (s, i, k) => typeof MAM[i][k] === "function" ? MAM[i][k](s) : MAM[i][k];
+function mamTurn(s) {
+  const D = s.den; if (D.lo > 0) D.lo--;
+  if (D.nghi > 0) { D.nghi--; return; }
+  MAM.forEach((M, i) => {
+    const cu = D.mam[i]; if (M.dk(s)) { if (Math.random() < 0.7) D.mam[i] = Math.min(MAM_NO, cu + 1); } else D.mam[i] = Math.max(0, cu - 1);
+    if (D.mam[i] > cu && D.mam[i] === 2) s.notes.push({ c: "k", t: loiMam(s, i, "bao") });
+    if (D.mam[i] > cu && D.mam[i] === 3) s.notes.push({ c: "b", t: loiMam(s, i, "gap") });
+  });
+}
+const mamNo = s => { const l = s.den.mam.map((v, i) => ({ v, i })).filter(x => x.v >= MAM_NO); return l.length ? l.sort((a, b) => (a.i === s.crisisLast) - (b.i === s.crisisLast))[0].i : -1; };
+function mamXong(s) {   // gọi khi một khủng hoảng kết thúc: thua thì kéo sang chuyện khác, thắng thì được yên một thời gian
+  const C = s.crisis, M = MAM[C.i], D = s.den;
+  D.mam[C.i] = 0; D.nghi = 4;
+  if (C.done === "lose") { D.mam[M.sang] = Math.max(D.mam[M.sang], 2); D.nghi = 2; C.keo = M.keo; }
+}
+
+/* ----- Thực quyền: năm nguồn, mỗi nguồn 0..20. Ghế cao mà bốn nguồn kia rỗng thì lời nói nhẹ ----- */
+function thucQuyen(s) {
+  const P = demNguoi(s), b = v => Math.round(bounded(v, 0, 20)), top = xepPhe(s)[0], c = s.crew;
+  const n = { chuc: b(s.post.kind === "tuyen2" ? 2 : 3 + s.post.level), nguoi: b(c.reduce((t, x) => t + x.loyal / 14, 0) + s.fac[top] * 1.5 + 5), tien: b(s.stats.kte * 0.14 + s.fac.kt * 1.2 + 2), tin: b(held(s).length * 3 + tuGiu(s).length * 1.5 + skillOf(s, "tamNhin") * 2 + (s.rival && s.rival.known ? 2 : 0)), quen: b(bondOf(s) / 9 * (s.patron && s.patron.fallen ? 0.3 : 1) + (P.on - P.oan) * 1.5 + 4) };
+  return Object.assign(n, { tong: n.chuc + n.nguoi + n.tien + n.tin + n.quen });
+}
+const TQ = { chuc: "chức vụ", nguoi: "người", tien: "tiền", tin: "thông tin", quen: "quan hệ" };
+const thucLech = s => bounded((thucQuyen(s).tong - 48) / 260, -0.1, 0.1);   // cộng vào khả năng người ta làm đúng lời và khả năng chặn đối thủ
+function thucText(s) {
+  const T = thucQuyen(s), l = Object.keys(TQ).sort((a, b) => T[b] - T[a]), h = l[0], y = l[4];
+  return [T.tong >= 62 ? ["Nói là chạy", "g"] : T.tong >= 46 ? ["Có người nghe", "g"] : T.tong >= 34 ? ["Nghe rồi để đấy", "k"] : ["Ghế có, lời không", "b"],
+    `Mạnh nhất là ${TQ[h]}, yếu nhất là ${TQ[y]}. ${T.chuc >= 12 && T.tong - T.chuc < 34 ? "Người ta nghe cái ghế, chưa phải nghe đồng chí. Mất ghế là hết." : T.chuc < 10 && T.tong >= 46 ? "Ghế nhỏ mà lời nặng. Có người ghế to hơn đang để ý chuyện ấy." : "Việc giao đi và việc chặn đối thủ đều trông vào đây."}`];
+}
+
+/* ----- Vết chai: ký mãi thì quen tay. Chai thì đỡ mệt, nhưng hở hơn và khó quay lại; còn mềm thì đúng hơn, và mệt hơn ----- */
+const CHAI = { them: { cohoi: 5, quyenmuu: 3.5, kytri: -1, thanhliem: -2.5 }, moc: [25, 50, 75], nguong: 50 };
+const CHAI_LOI = { len: ["Hôm nay ký xong, đồng chí ăn cơm bình thường. Trước đây thì không.", "Có người xin gặp để giải thích. Đồng chí nghe được nửa câu đã biết phần sau, và thấy thế là tiện.", "Đồng chí đọc tên người trong hồ sơ như đọc số trang. Lúc gấp lại mới nhớ đó là tên người."], xuong: ["Tối nay đồng chí nằm nghĩ mãi về một chữ ký. Lâu rồi mới lại như thế.", "Đồng chí hỏi thêm một câu trước khi ký. Người trình ngạc nhiên, vì đã lâu không ai hỏi.", "Có một cái tên đồng chí nhớ được đến tận sáng hôm sau."] };
+const bacChai = v => CHAI.moc.filter(m => v >= m).length;
+const chaiWord = v => [["Còn giật mình", "g"], ["Quen dần", "k"], ["Chai tay", "b"], ["Không còn thấy gì", "b"]][bacChai(v)];
+function doiChai(s, d) {
+  const cu = s.den.chai, v = s.den.chai = bounded(cu + d, 0, 100), a = bacChai(cu), b = bacChai(v);
+  return b > a ? CHAI_LOI.len[b - 1] : b < a ? CHAI_LOI.xuong[b] : "";
+}
+function chaiThem(s, choice) {   // phần cộng trừ do vết chai, thêm vào quyết định đang ký
+  if (PRIVATE(byId[s.event]) || !s.post.level || s.den.chai < CHAI.nguong) return null;
+  return choice.style === "cohoi" ? { fx: { toan: -2 }, viChai: "Quen tay nên hở: An toàn mất thêm." } : choice.style === "thanhliem" ? { fx: { quyen: -2 }, viChai: "Đã lâu không làm thế này nên người ta chưa tin: Quyền lực mất thêm." } : null;
+}
+
+/* ----- Việc hỏng bị báo là xong ----- */
+const GIAU_SAY = ["Báo cáo dài bốn trang, rất đẹp, không có tấm ảnh nào.", "Người làm báo là xong, trước hạn chín ngày. Hỏi xem được không thì họ bảo đang khóa cửa.", "Xong, theo lời một người nghe người khác nói lại.", "Trong báo cáo, chữ “cơ bản” xuất hiện sáu lần."];
+const LO_SAY = ["Hóa ra chưa hề làm. Người ký báo cáo năm ấy đã chuyển công tác.", "Có người dân dẫn cháu đi xem, và chỉ thấy bãi cỏ. Báo cáo thì đã được khen.", "Mưa một trận là lộ ra hết. Dưới lớp xi măng là báo cũ."];
+function giauTurn(s) {
+  for (const x of s.den.giau.filter(x => x.due <= s.turn)) {
+    s.den.giau.splice(s.den.giau.indexOf(x), 1); nudge(s, { [x.k]: -5, toan: -4 }); s.den.lo = 6; addPlace(s, { name: x.t, state: "xau" });
+    s.notes.push({ c: "b", t: `“${x.t}”, việc từng được báo là xong ${x.when}. ${moiNoi(s, LO_SAY)} Hồi ấy đồng chí không cho kiểm tra.` });
+  }
+}
+
+/* ----- Mười năm sau: người kế nhiệm giữ, sửa hay phá ----- */
+const KN = {
+  giu: [t => `“${t}” vẫn chạy. Người kế nhiệm nhận là của mình, và vì thế giữ rất kỹ.`, t => `“${t}” còn nguyên, chỉ thay cái biển.`, t => `Có người đề nghị bỏ “${t}”. Dân hỏi lại một câu, và đề nghị ấy được rút.`],
+  sua: [t => `“${t}” được sửa một nửa. Nửa giữ lại là nửa không ai hiểu nên không dám động vào.`, t => `“${t}” đổi tên hai lần, thêm ba ban chỉ đạo. Bên trong thì vẫn lờ mờ thấy việc cũ.`],
+  pha: [t => `“${t}” bị dẹp ngay năm đầu, lý do ghi là không còn phù hợp. Không ai ghi là không còn phù hợp với ai.`, t => `Người kế nhiệm cho dừng “${t}” trong một buổi sáng. Đồng chí mất bốn năm để dựng nó.`],
+};
+function keNhiem(s) {
+  const f = xepPhe(s)[0], y = s.fac[f], out = [], h = (a, k) => a[seedOf(k + s.turn) % a.length];
+  const viec = [...new Set([...s.places.filter(p => p.state === "tot").sort((a, b) => (b.big ? 1 : 0) - (a.big ? 1 : 0)).map(p => bare(p.name))])].slice(0, 4);
+  const nen = (s.stats.dan - 50) / 90 + (s.stats.toan - 50) / 120 + y / 12 + ((s.styles.kytri || 0) / styleTotal(s) - 0.25) * 0.8;
+  for (const t of viec) { const r = nen + (seedOf(t) % 100 - 50) / 110, k = r >= 0.38 ? "giu" : r >= -0.02 ? "sua" : "pha"; out.push({ k, t: h(KN[k], t)(t) }); }
+  const xau = s.places.filter(p => p.state === "xau").pop(); if (xau) out.push({ k: "pha", t: `“${bare(xau.name)}” thì người kế nhiệm phải trả tiền sửa. Trong biên bản bàn giao, chỗ ấy ghi là “cơ bản ổn định”.` });
+  const mam = s.den.mam.findIndex(v => v >= 2); if (mam >= 0 && s.ending !== "quyen") out.push({ k: "pha", t: "Có một chuyện nổ ra sáu tháng sau khi đồng chí đi. Người kế nhiệm chịu kỷ luật vì nó. Đồng chí đọc tin, và biết nó bắt đầu từ năm nào." });
+  return { ai: `Người ngồi vào ghế ấy là của ${FACTIONS[f].name}, ${y >= 1.5 ? "vốn quý đồng chí" : y <= -1.5 ? "vốn không ưa đồng chí" : "không thân, không thù với đồng chí"}.`, out };
+}
+/* Câu hỏi cuối cùng: đặt hai bên lên cân, không kết luận hộ */
+function canDo(s) {
+  const D = demNoi(s), P = demNguoi(s), n = s.nha, co = [`đi đến nấc ${nacMax(s)}`], tra = [];
+  if (D.tot) co.push(`để lại ${D.tot} nơi còn tốt`); if (P.on) co.push(`có ${P.on} người nhớ ơn`); if (n.vc && n.am >= 48) co.push("còn một căn nhà có người chờ");
+  tra.push(`${Math.max(1, Math.floor(s.half / 2) - +s.career[0].when)} năm`); if (n.ly) tra.push("một cuộc hôn nhân"); if (!n.vc && !n.ly) tra.push("những năm sống một mình"); if (n.meMat && n.goi < 5) tra.push("những cuộc gọi về cho mẹ đã không gọi"); if (P.oan) tra.push(`${P.oan} người còn oán`); if (healthOf(s) < 45) tra.push("sức khỏe"); if (s.den.chai >= 50) tra.push("cái cảm giác giật mình ngày trước");
+  return `Đồng chí đã ${co.join(", ")}. Đồng chí đã trả bằng ${tra.join(", ")}. Có đáng không thì không báo cáo nào trả lời hộ được.`;
+}
 
 /* =====================================================================
    PHẦN 3H. ĐỘ KHÓ, NGƯỜI CŨ, HẬU CHUYỆN, MỞ DẦN BÀN LÀM VIỆC
@@ -8616,6 +8808,9 @@ if (typeof document !== "undefined") {
     const d = h("dialog", { "aria-label": "Sổ tay", tabIndex: -1 }, h("h2", null, "Sổ tay"), homeBook(), thuBook(), troBook(), tuBook(), hoaBook(), hienBook(), selfBox(), h("h3", null, "Người nâng đỡ và các cánh"), patronBox(),
       Object.keys(FACTIONS).map(pheRow), S.phe.hua && h("p.k", null, `Đang nợ ${FACTIONS[S.phe.hua.f].name} một lời hứa.`), pheXetText(S) && h("p.k", null, pheXetText(S)),
       S.phe.su.length ? h("ul.log", null, S.phe.su.slice(-5).reverse().map(x => h("li", null, h("span", null, `${x.when}: ${x.t}`)))) : null,
+      h("h3", null, "Bốn giới nhìn đồng chí"), Object.keys(TANG).map(k => { const [t, c] = tangWord(S.den.tang[k]); return h("div.fac", null, h("b", null, TANG[k].name), h("b." + c, null, t), h("small", null, `Nhớ ${TANG[k].nho}.`)); }),
+      (([[t, c], x]) => h("div.fac", null, h("b", null, "Lời nói của đồng chí"), h("b." + c, null, t), h("small", null, x)))(thucText(S)),
+      (([t, c]) => h("div.fac", null, h("b", null, "Bàn tay đặt bút"), h("b." + c, null, t), h("small", null, S.den.chai >= 50 ? "Ký đỡ mệt hơn, nhưng dễ hở, làm việc ngay thẳng thì ít người tin, và ở nhà lạnh đi nhanh hơn." : S.den.chai >= 25 ? "Có những tờ đã không cần đọc hết. Về nhà buổi tối, hoặc giữ mình vài lần, thì tay mềm lại." : "Vẫn còn nghĩ về những chữ ký sau khi đã ký.")))(chaiWord(S.den.chai)),
       h("h3", null, "Đang ngồi cùng bàn"), seats.map(b => row(b.name, mood(S, b), b.role)),
       old.length ? [h("h3", null, "Người cũ"), old.map(n => row(n, S.people[n].v))].flat() : null,
       S.places.length ? [h("h3", null, "Dấu vết để lại"), placeRows([...S.places].reverse())] : null,
@@ -8702,7 +8897,7 @@ if (typeof document !== "undefined") {
           const li = h("li", null, h("span", null, x.name), h("b." + x.k, null, { yes: "Thuận", no: "Chống", blank: "Trắng" }[x.k]), h("span", null, x.say));
           li.style.animationDelay = i * 0.22 + "s"; return li;
         })),
-        h("p.txt", null, spoken(S, S.last.result)), S.last.tip && h("p.felt", null, S.last.tip), S.last.tieng && h("p.felt", null, S.last.tieng),
+        h("p.txt", null, spoken(S, S.last.result)), S.last.tip && h("p.felt", null, S.last.tip), S.last.tieng && h("p.felt", null, S.last.tieng), S.last.chai && h("p.felt", null, S.last.chai),
         S.last.task != null && S.tasks[S.last.task] && h("p.felt", null, S.tasks[S.last.task].hand === "tu" ? "Việc này đồng chí tự theo đến cùng." : `Việc này giao cho ${handOf(S, S.tasks[S.last.task].hand).name}. Còn phải xem họ làm ra sao.`),
         S.gained.length > 0 && h("p.felt", null, h("b.g", null, [...new Set(S.gained)].map(k => `${SKILL_DEFS[k].name} lên bậc ${skillOf(S, k)}`).join(", ") + ".")), feltLine(S.last.rel), worldLine(S.last.world), S.last.street && h("p.street", null, S.last.street), viBox(), S.last.votes && afterBox(),
         !S.world || S.ending ? btn : h("button.btn.ghost", { onclick: () => { tab = "nuoc"; render(); } }, S.world.moves ? `Sang bàn các nước, còn ${S.world.moves} nước đi` : "Xem bàn các nước"));
@@ -8788,6 +8983,8 @@ if (typeof document !== "undefined") {
       h("div", null,
         h("section", null, h("p.k", null, "Chân dung"), h("h1", null, chanDung(S).ten), h("p.verdict", null, chanDung(S).t)),
         h("section", null, h("h3", null, "Bảy mặt của một đời làm việc"), danhGia(S).map(x => h("div.fac", null, h("b", null, x.ten), h("b." + x.c, null, x.chu), h("small", null, x.t)))),
+        S.post.level >= 4 && (K => K.out.length > 0 && h("section", null, h("h3", null, "Mười năm sau"), h("p", null, K.ai), h("ul.log", null, K.out.map(x => h("li", null, h("b." + { giu: "g", sua: "k", pha: "b" }[x.k], null, { giu: "Còn", sua: "Sửa", pha: "Mất" }[x.k]), h("span", null, x.t))))))(keNhiem(S)),
+        h("section", null, h("h3", null, "Đặt lên cân"), h("p", null, canDo(S))),
         h("section", null, h("p.k", null, "Phong cách lãnh đạo"), h("h1", null, st.name), h("p.verdict", null, st.text)),
         name && h("section", null, h("p.k", null, "Danh hiệu di sản"), h("h1", null, name), h("p.k", null, S.focus.length ? "Trọng tâm đã chọn: " + S.focus.map(f => `${low1(TERM_FOCUS_OPTIONS[f.k].name)} (${f.when})`).join("; ") + "." : "Chưa từng chọn trọng tâm nào.")),
         mem && h("section", null, h("h3", null, "Mảnh ký ức tiền kiếp vừa mở"), h("p", null, h("b.g", null, mem.name + ". "), mem.text), h("p.k", null, `Đã có ${ownMem().length}/${REBIRTH_MAX}. Ván sau được mang theo tối đa ${REBIRTH_CARRY}.`)),
@@ -8941,7 +9138,7 @@ if (typeof document !== "undefined") {
   /* ----- Khủng hoảng ba lượt ----- */
   function renderCrisis() {
     const M = SPECIAL_MODES.crisis, C = S.crisis, X = M.scripts[C.i], done = C.done;
-    const paper = sheet(`${S.turn}/HỎA TỐC`, X.title, h("p.body", null, done ? M[done] : X.text[C.n]),
+    const paper = sheet(`${S.turn}/HỎA TỐC`, X.title, h("p.body", null, done ? M[done] : X.text[C.n]), !done && !C.n && h("p.body", null, "Vì sao đến nước này: " + low1(MAM[C.i].vi)), done && C.keo && h("p.body", null, C.keo),
       h("div.who", null, portrait(X.from.face, X.from.name, X.from.role), h("div", null, h("b", null, X.from.name), h("span", null, X.from.role))), done && h("div.stamp", { "aria-hidden": "true" }, done === "win" ? "ĐÃ DẬP" : "QUÁ HẠN"));
     const side = h("section.side", { "aria-live": "polite" }, gauge("Mức khủng hoảng", C.level, true),
       h("div.rounds", { role: "img", "aria-label": `Lượt ${Math.min(3, C.n + 1)} trên 3` }, [0, 1, 2].map(i => h("i" + (i < C.n ? ".gone" : i === C.n && !done ? ".now" : "")))),
