@@ -729,7 +729,7 @@ const spend = (s, f) => { if (CARDS[f] && !CARDS[f].keep) { s.flags[f] = false; 
                                 foreign, security, family, casual. Không ghi thì đoán theo lời văn.
      requiresSkill: { giaoTe: 3 }   lựa chọn ẩn, chỉ hiện khi đủ bậc        exp: { butLuc: 1 }   kinh nghiệm bản lĩnh
      suc: -8   sức khỏe        insight: true   biết trước nhân sự kỳ tới     burn: true   đốt một con bài đang có
-     crew: { loyal: 10 } hoặc { out: true }   người trong ê-kíp mà {dt} đang nhắc tới       pull: true   rút khỏi đợt xét
+     crew: { loyal: 10 } hoặc { out: true, di: "tot" | "xau" }, ve: true  người cũ quay lại ê-kíp   người trong ê-kíp mà {dt} đang nhắc tới       pull: true   rút khỏi đợt xét
    CÁC CHUỖI CÓ SẴN
    A. Bãi Sậy:     bai_say_1 → bai_say_2 → bai_say_3 → doi_no
    B. Đại Phát:    tet → ghi_am → ghi_am_2
@@ -4433,7 +4433,7 @@ const EVENTS = [
   choices: [
     { text: "Giữ hợp đồng, giao hẳn quyền ấy bằng văn bản.", style: "kytri", exp: { butLuc: 1 }, crew: { loyal: 12 }, fx: { kte: 9, quyen: -5 }, result: "Từ nay việc gì qua tay {dt} cũng nhanh gấp đôi, và có tên {dt} ở cuối. Khách đến cơ quan bắt đầu hỏi phòng {dt} ở đâu trước." },
     { text: "Hủy hợp đồng, dù nó tốt.", style: "thanhliem", crew: { loyal: -15 }, fx: { kte: -8, toan: 6, quyen: 5 }, result: "Đối tác không hiểu gì cả. {dt} thì hiểu, và im lặng một tháng. Tháng sau lại có một việc xong trước khi được giao, lần này có báo, báo lúc nửa đêm." },
-    { text: "Cho {dt} đi. Giỏi thế thì nên đứng riêng.", style: "quyenmuu", crew: { out: true }, fx: { quyen: 4, kte: -4 }, result: "{dt} bắt tay đồng chí rất chặt, không oán. Hai năm sau hai người gặp lại ở hai đầu một cái bàn đàm phán." },
+    { text: "Cho {dt} đi. Giỏi thế thì nên đứng riêng.", style: "quyenmuu", crew: { out: true, di: "tot" }, fx: { quyen: 4, kte: -4 }, result: "{dt} bắt tay đồng chí rất chặt, không oán. Hai năm sau hai người gặp lại ở hai đầu một cái bàn đàm phán." },
   ] },
 { id: "ek_loi_vun", ranks: [1, 2, 3, 4], lv: [6, 17], if: "ekLoiVun", weight: 7, tags: ["service", "personnel"],
   from: { name: "Trần Quốc Hưng", role: "Người giúp việc lâu năm", face: "nam" },
@@ -4451,16 +4451,154 @@ const EVENTS = [
   choices: [
     { text: "Đình chỉ {dt}, gửi quyết định cho cả người gọi điện.", style: "thanhliem", exp: { dinhLuc: 2 }, crew: { out: true }, patron: -18, fx: { toan: 9, dan: 5, quyen: -10 }, result: "Đầu dây bên kia im lặng rồi nói: “Cảm ơn đồng chí đã báo.” Từ đó không ai hỏi thăm sức khỏe nữa. Mười sáu tỷ thu lại được chín." },
     { text: "Lấy quỹ đơn vị bù vào, coi như rủi ro nghiệp vụ.", style: "cohoi", crew: { loyal: 5 }, patron: 12, fx: { kte: -9, toan: -9, quyen: 4 }, result: "{dt} hứa sẽ rút kinh nghiệm, và rút khá nhanh, vì tháng sau đã có một công ty khác. Người ở trên gửi xuống một giỏ lê." },
-    { text: "Điều {dt} đi học dài hạn ở nước ngoài.", style: "quyenmuu", exp: { butLuc: 1 }, crew: { out: true }, patron: 4, fx: { toan: -4, quyen: 2, kte: -4 }, result: "Cả nhà {dt} ra sân bay cảm ơn đồng chí. Khoản mười sáu tỷ được chuyển sang mục đang xác minh, và mục ấy vốn đã rất đông." },
+    { text: "Điều {dt} đi học dài hạn ở nước ngoài.", style: "quyenmuu", exp: { butLuc: 1 }, crew: { out: true, di: "tot" }, patron: 4, fx: { toan: -4, quyen: 2, kte: -4 }, result: "Cả nhà {dt} ra sân bay cảm ơn đồng chí. Khoản mười sáu tỷ được chuyển sang mục đang xác minh, và mục ấy vốn đã rất đông." },
   ] },
 { id: "ek_loi_keo", ranks: [1, 2, 3, 4], lv: [7, 17], if: "ekCo", weight: 5, tags: ["personnel"],
   from: { name: "Kiều Anh Tuấn", role: "Người phụ trách tổ chức", face: "nam" },
   title: "Có nơi xin người của đồng chí",
   text: "Bên kia xin {dt} về làm trưởng phòng, lên hai bậc. {dt} chưa nói với đồng chí, nhưng mấy hôm nay dọn ngăn kéo rất gọn. Ông Tuấn đưa công văn xin người ra: “Giữ thì tôi trả lời là đang cần. Có điều người ta hỏi xin người giỏi của mình là đang khen mình. Hoặc là đang đếm xem mình còn mấy người.”",
   choices: [
-    { text: "Để {dt} đi, viết thư giới thiệu thật tốt.", style: "thanhliem", exp: { giaoTe: 1 }, crew: { out: true }, rel: { dp: 2 }, fx: { quyen: 5, kte: -4 }, result: "{dt} đến chào, đứng ở cửa khá lâu. Từ đó ở cơ quan bên kia có một người nghe máy ngay từ hồi chuông đầu, khi thấy số của đồng chí." },
+    { text: "Để {dt} đi, viết thư giới thiệu thật tốt.", style: "thanhliem", exp: { giaoTe: 1 }, crew: { out: true, di: "tot" }, rel: { dp: 2 }, fx: { quyen: 5, kte: -4 }, result: "{dt} đến chào, đứng ở cửa khá lâu. Từ đó ở cơ quan bên kia có một người nghe máy ngay từ hồi chuông đầu, khi thấy số của đồng chí." },
     { text: "Giữ lại, và nâng {dt} lên ngay bên này.", style: "quyenmuu", crew: { loyal: 18 }, fx: { quyen: -3, toan: -3, kte: 2 }, result: "Lên một bậc rưỡi, vì không có chỗ cho hai bậc. {dt} xếp lại đồ vào ngăn kéo. Ba người khác trong phòng bắt đầu dọn ngăn kéo của họ." },
     { text: "Trả lời là đang cần. Không nói gì với {dt}.", style: "cohoi", crew: { loyal: -22 }, fx: { kte: 4, quyen: 1 }, result: "Hai tuần sau {dt} nghe chuyện từ người khác. Vẫn làm việc đầy đủ, chỉ thôi không ở lại sau năm giờ." },
+  ] },
+
+/* ---------- Ê-KÍP, CHUYỆN RIÊNG: mỗi người một cảnh. cua: chỉ đến khi người ấy đang ở trong ê-kíp (xem PHẦN 3E2) ---------- */
+{ id: "eg_nguyen", ranks: [1, 2, 3, 4], lv: [6, 17], cua: "Lương Khải Nguyên", trigger: { moc: 0.22 }, tags: ["personnel", "budget"],
+  from: { name: "Lương Khải Nguyên", role: "Người trong ê-kíp", face: "nam" },
+  title: "Cái phần mềm biết đếm",
+  text: "Nguyên viết một phần mềm tự đối chiếu hóa đơn, chạy thử đêm qua cho vui. Sáng nay nó in ra bốn mươi trang. Có một cái máy in được mua chín lần, và một chuyến công tác đi trong ngày mà nghỉ lại ba đêm. Nguyên đặt tập giấy xuống: “Em không nhắm vào ai. Nó cũng không biết ai là ai. Em hỏi thật, em có nên tắt nó đi không?”",
+  choices: [
+    { text: "Để nó chạy, và cho mọi phòng cùng xem được.", style: "thanhliem", crew: { loyal: 16 }, fx: { toan: 6, quyen: -6, dan: 2 }, result: "Tuần đầu nó in bốn mươi trang, tuần sau in sáu. Nguyên hơi thất vọng. Đồng chí bảo máy in được ít giấy là máy tốt." },
+    { text: "Cho chạy, nhưng chỉ in ra bàn đồng chí.", style: "quyenmuu", exp: { tamNhin: 1 }, crew: { loyal: -8 }, fx: { quyen: 5, toan: -2 }, result: "Đồng chí có một ngăn kéo rất nặng. Nguyên biết ngăn ấy có gì, và từ đó gõ cửa hai lần trước khi vào." },
+    { text: "Sửa lỗi quy trình trước, rồi hãy bật.", style: "kytri", exp: { butLuc: 1 }, crew: { loyal: 6 }, fx: { kte: 5, quyen: -1 }, result: "Hóa ra cái máy in được mua chín lần vì phải mua mới thì mới được sửa. Nguyên viết lại quy định trong một buổi chiều, dài bằng nửa bản cũ." },
+  ] },
+{ id: "eg_rinh", ranks: [1, 2, 3, 4], lv: [6, 17], cua: "Thạch Thị Sa Rinh", trigger: { moc: 0.22 }, tags: ["personnel", "inspect"],
+  from: { name: "Thạch Thị Sa Rinh", role: "Người trong ê-kíp", face: "nu" },
+  title: "Điều mười bốn",
+  text: "Chín giờ tối, Sa Rinh gõ cửa, cầm một hợp đồng cũ có chữ ký của đồng chí. Điều mười bốn viết ngược: bên kia chậm thì ta bồi thường. Sáu năm nay chưa ai phát hiện, kể cả bên kia. “Em tìm ra lúc bảy giờ. Hai tiếng vừa rồi em ngồi nghĩ xem có nên cho đồng chí biết là em biết không.”",
+  choices: [
+    { text: "Báo cho bên kia, xin ký phụ lục sửa lại.", style: "thanhliem", exp: { dinhLuc: 1 }, crew: { loyal: 18 }, fx: { toan: 6, kte: -4, quyen: -2 }, result: "Bên kia đọc ba lần rồi gọi sang, hỏi có phải bẫy không. Sa Rinh trả lời hộ: “Dạ không. Chúng tôi viết sai.” Đầu dây bên kia im một lúc, rồi cười." },
+    { text: "Giao Sa Rinh rà lại toàn bộ hợp đồng cũ, bắt đầu từ của đồng chí.", style: "kytri", exp: { butLuc: 1 }, crew: { loyal: 12 }, fx: { toan: 4, kte: 3, quyen: -4 }, result: "Ba trăm mười hợp đồng, bảy chỗ viết ngược. Năm chỗ là của đồng chí. Sa Rinh xếp riêng năm tờ ấy lên trên, không bình luận." },
+    { text: "Cất lại chỗ cũ. Hai người biết là đủ.", style: "quyenmuu", crew: { loyal: -16 }, fx: { quyen: 3, toan: -4 }, result: "Sa Rinh cất. Hôm sau đồng chí thấy trên bàn cô có tờ giấy ghi số mười bốn, khoanh tròn, và không thấy cô nhắc lại lần nào." },
+  ] },
+{ id: "eg_duy", ranks: [1, 2, 3, 4], lv: [6, 17], cua: "Quan Đức Duy", trigger: { moc: 0.22 }, tags: ["personnel", "budget"],
+  from: { name: "Quan Đức Duy", role: "Người trong ê-kíp", face: "nam" },
+  title: "Hai bảng lương",
+  text: "Duy đặt lên bàn hai tờ giấy. Một tờ là lương hiện nay. Tờ kia là lời mời của một tập đoàn, cao gấp tám, có cả tiền học cho con. “Em chưa trả lời họ. Em chỉ muốn hỏi một câu mà hôm đầu em đã hỏi: việc ở đây, ai là người quyết cuối cùng? Nếu có lúc là em thì em ở lại.”",
+  choices: [
+    { text: "Chia cho Duy một mảng, ký giấy ủy quyền thật.", style: "kytri", exp: { tamNhin: 1 }, crew: { loyal: 22 }, fx: { kte: 6, quyen: -6 }, result: "Duy gấp tờ lương gấp tám lại, kê dưới chân bàn cho khỏi khập khiễng. Từ hôm ấy có những việc đồng chí biết sau, và thường là việc tốt." },
+    { text: "Đi đi. Tám lần thì tôi cũng đi.", style: "thanhliem", exp: { giaoTe: 1 }, crew: { out: true, di: "tot" }, fx: { dan: 2, quyen: 2, kte: -3 }, result: "Duy cười, lần đầu cười không tính toán. Ngày cuối anh để lại một tập bàn giao dày bằng ba người, đúng bằng số việc anh làm." },
+    { text: "Người quyết cuối cùng là tôi. Nhưng lương thì tôi xin thêm được.", style: "cohoi", crew: { loyal: -6 }, fx: { kte: 3, toan: -4 }, result: "Khoản xin thêm lấy từ mục chi khác, mục ấy vốn đã khác lắm rồi. Duy ở lại. Lời mời kia anh cũng giữ lại, trong ví." },
+  ] },
+{ id: "eg_that", ranks: [1, 2, 3, 4], lv: [6, 17], cua: "Lê Văn Thật", trigger: { moc: 0.22 }, tags: ["personnel", "family"],
+  from: { name: "Lê Văn Thật", role: "Người trong ê-kíp", face: "congnhan" },
+  title: "Xe đi chậm lại",
+  text: "Dạo này Thật lái chậm, dừng ở cả những chỗ không có đèn. Hôm nay xe đi qua cổng cơ quan mình hai lần. Tắt máy, Thật nói mà không quay lại: “Mắt tôi kém từ năm ngoái. Tôi thuộc đường nên vẫn đi được. Tôi không khai, vì khai thì không được lái cho đồng chí nữa.” Trong hộp để găng có ba cái kính, cái nào cũng mua ở chợ.",
+  choices: [
+    { text: "Đưa Thật đi mổ mắt. Đồng chí tự lái.", style: "thanhliem", exp: { dinhLuc: 1 }, crew: { loyal: 15 }, fx: { dan: 3, kte: -2, quyen: -1 }, suc: -2, result: "Đồng chí lái hai tháng, quẹt cột cổng một lần. Thật ngồi ghế bên, băng một mắt, và phanh hộ bằng chân phải suốt cả đường." },
+    { text: "Đổi việc cho Thật: từ nay giữ sổ, giữ chìa khóa.", style: "kytri", crew: { loyal: 5 }, fx: { toan: 4, dan: -1 }, result: "Người lái mới đi nhanh, hỏi đi đâu trước khi nổ máy. Thật đứng ở cửa sổ nhìn xe ra cổng, đếm thầm đến lúc nó rẽ." },
+    { text: "Coi như chưa nghe. Bảo Thật đi đường ít xe thôi.", style: "cohoi", crew: { loyal: 3 }, fx: { toan: -7, quyen: 2 }, result: "Đồng chí đi làm sớm hơn nửa tiếng để tránh giờ đông. Cả hai cùng nhìn đường, và cùng không nói gì về việc ấy." },
+  ] },
+{ id: "eg_mo", ranks: [1, 2, 3, 4], lv: [6, 17], cua: "Triệu Thị Mơ", trigger: { moc: 0.22 }, tags: ["personnel", "inspect"],
+  from: { name: "Triệu Thị Mơ", role: "Người trong ê-kíp", face: "nu" },
+  title: "Chiếc chìa khóa thứ hai",
+  text: "Mơ để lên bàn một chiếc chìa khóa đồng, giống hệt chìa két của đồng chí. “Có lần đồng chí để quên chìa trên ghế. Em đánh thêm một cái, phòng khi mất. Em chưa mở lần nào. Em giữ mấy năm nay, đêm nào cũng nghĩ là phải nói.” Theo quy định, chuyện này phải lập biên bản, thay két, và kỷ luật người giữ.",
+  choices: [
+    { text: "Lập biên bản cả hai: Mơ đánh chìa, đồng chí để quên.", style: "thanhliem", crew: { loyal: 12 }, fx: { toan: 5, quyen: -3, dan: 1 }, result: "Biên bản có hai chữ ký, cùng nhận lỗi. Mơ hỏi thế còn cái chìa thì xử lý thế nào. Nó được niêm phong, và giao cho Mơ giữ." },
+    { text: "Đưa lại cho Mơ. Từ nay két này có hai người giữ.", style: "quyenmuu", exp: { giaoTe: 1 }, crew: { loyal: 18 }, fx: { quyen: 2, toan: -3 }, result: "Mơ xỏ chìa vào dây, đeo cổ. Có hôm đồng chí đi công tác xa, cần một tờ giấy lúc nửa đêm, và tờ giấy ấy đến, không bị mở quá một nếp." },
+    { text: "Thay két bằng loại mã số, hai người mới mở được.", style: "kytri", exp: { butLuc: 1 }, crew: { loyal: 4 }, fx: { toan: 6, kte: -3 }, result: "Mỗi người giữ nửa dãy số. Mơ học thuộc nửa của mình bằng cách hát. Cả tầng đều biết bài hát, may mà chỉ có một nửa." },
+  ] },
+{ id: "eg_ben", ranks: [1, 2, 3, 4], lv: [6, 17], cua: "Chu Văn Bền", trigger: { moc: 0.22 }, tags: ["personnel", "family"],
+  from: { name: "Trần Quốc Hưng", role: "Người giúp việc lâu năm", face: "nam" },
+  title: "Suất cơm ăn một nửa",
+  text: "Trưa nay Bền ăn nửa suất rồi gói nửa còn lại. Người ta mới biết vợ anh nằm viện từ tháng trước, và anh đã bán cái xe máy. Bền không nói với ai. Ông Hưng kể lại cho đồng chí, rồi thêm: “Tôi hỏi sao không báo. Nó bảo sợ đồng chí lại phải lo thêm một việc.”",
+  choices: [
+    { text: "Trưa mai mang cơm sang viện, ngồi ăn với hai vợ chồng.", style: "thanhliem", crew: { loyal: 14 }, fx: { dan: 4, kte: -3 }, suc: 1, result: "Đồng chí ăn hết suất rồi mới hỏi có chuyện gì. Bền nhận ra câu ấy, cúi xuống tìm cái thìa không hề rơi." },
+    { text: "Gọi cho giám đốc bệnh viện, xin chuyển phòng tốt.", style: "cohoi", exp: { giaoTe: 1 }, crew: { loyal: 6 }, fx: { quyen: 3, toan: -4 }, result: "Vợ Bền được nằm phòng một người. Bền cảm ơn, rồi hỏi người đang nằm phòng ấy trước đó đi đâu. Đồng chí cũng không biết." },
+    { text: "Lập quỹ ốm đau cho cả cơ quan, trích từ khoản tiếp khách.", style: "kytri", exp: { tamNhin: 1 }, crew: { loyal: 9 }, fx: { dan: 3, kte: 2, quyen: -4 }, result: "Khách đến uống nước lọc. Trong quý đầu có mười một người dùng đến quỹ, và mười một người ấy trước nay cũng chưa từng nói với ai." },
+  ] },
+{ id: "eg_huy", ranks: [1, 2, 3, 4], lv: [6, 17], cua: "Vương Gia Huy", trigger: { moc: 0.22 }, tags: ["personnel", "family"],
+  from: { name: "Vương Gia Huy", role: "Người trong ê-kíp", face: "nam" },
+  title: "Mùi mực",
+  text: "Huy ở lại đến lúc mọi người về hết, rồi khóa cửa phòng lại. “Bằng của em là bác em lo. Em chưa ngồi đó buổi nào. Hôm qua anh Hưng hỏi em một câu mà người học năm thứ nhất cũng biết. Em đi hỏi được một trường, họ nhận em vào học lại buổi tối, từ đầu. Em chưa dám nói với bác.”",
+  choices: [
+    { text: "Nộp lại tấm bằng kia, rồi đi học. Tôi nói với bác cậu.", style: "thanhliem", exp: { dinhLuc: 2 }, crew: { loyal: 22 }, patron: -8, fx: { toan: 6, quyen: -4 }, result: "Bác của Huy nghe xong thì bảo đồng chí dạy cháu mình khéo quá. Không rõ là khen hay không. Bốn năm sau Huy khoe bằng thật, điểm trung bình, và ôm nó về bằng xe buýt." },
+    { text: "Cứ đi học. Chuyện tấm bằng thì để từ từ.", style: "quyenmuu", crew: { loyal: 14 }, fx: { quyen: 2, toan: -3 }, result: "Huy học buổi tối, sáng ngủ gật ở bàn. Người trong cơ quan bảo cậu ấm chơi bời. Huy không cải chính, đồng chí cũng không." },
+    { text: "Bác cậu lo rồi thì thôi. Ai cũng thế cả.", style: "cohoi", crew: { loyal: -10 }, patron: 8, fx: { toan: -5, quyen: 3 }, result: "Huy mở khóa cửa, nói vâng. Hôm sau cậu đi làm lúc mười giờ, như người ta vẫn nghĩ về cậu." },
+  ] },
+{ id: "eg_van", ranks: [1, 2, 3, 4], lv: [6, 17], cua: "Tôn Nữ Khánh Vân", trigger: { moc: 0.22 }, tags: ["personnel", "media"],
+  from: { name: "Tôn Nữ Khánh Vân", role: "Người trong ê-kíp", face: "nu" },
+  title: "Tin đến trước tin",
+  text: "Hôm nay Khánh Vân đi làm lúc bảy giờ. Cô rót trà, đóng cửa, rồi nói bố chồng cô sắp thôi chức, chưa ai biết. “Từ mai người ta sẽ thôi lễ phép với em. Em tính rồi, em có hai cách: xin nghỉ trước khi bị mời nghỉ, hoặc bắt đầu làm việc thật. Em chưa làm việc thật bao giờ, nên em muốn hỏi xem ở đây có việc gì.”",
+  choices: [
+    { text: "Có. Bàn tiếp dân, tám giờ sáng, cả buổi.", style: "thanhliem", exp: { dinhLuc: 1 }, crew: { loyal: 24 }, patron: -5, fx: { dan: 6, quyen: -3 }, result: "Tuần đầu Khánh Vân bị mắng mười bảy lần. Tuần thứ tư có một bà cụ đến, chỉ đòi gặp “cô nói nhẹ”. Cô xin thêm một cái ghế." },
+    { text: "Cô biết nhiều người. Giúp tôi biết ai sắp lên.", style: "quyenmuu", exp: { tamNhin: 1 }, crew: { loyal: 5 }, fx: { quyen: 6, toan: -3, dan: -2 }, result: "Khánh Vân viết ra bảy cái tên, năm cái đúng. Cô vẫn đi làm lúc mười giờ. Chín giờ là lúc cô ngồi nghe điện thoại." },
+    { text: "Khuyên cô nghỉ sớm, giữ cho cả hai bên khỏi khó xử.", style: "cohoi", crew: { out: true, di: "xau" }, fx: { quyen: 2, toan: 2, dan: -1 }, result: "Khánh Vân cảm ơn, rất lễ phép, lễ phép hơn mọi khi một chút. Ấm trà cô rót còn nguyên, và vẫn nóng." },
+  ] },
+{ id: "eg_phuoc", ranks: [1, 2, 3, 4], lv: [6, 17], cua: "Đỗ Hữu Phước", trigger: { moc: 0.22 }, tags: ["personnel", "land"],
+  from: { name: "Đỗ Hữu Phước", role: "Người trong ê-kíp", face: "doanhnhan" },
+  title: "Công ty thứ năm",
+  text: "Phước mang đến một bản vẽ và một hộp bánh. Anh ta muốn mở công ty thứ năm: nhà ăn cho công nhân, trên một lô đất công đang để cỏ mọc. “Bốn cái trước em làm để lấy tiền. Cái này em ăn thử rồi, ngon thật. Vợ em bảo lần đầu thấy em tính tiền gạo.” Trong bản vẽ có bếp, có chỗ rửa tay, và có tên đồng chí ở phần cảm ơn.",
+  choices: [
+    { text: "Đưa ra đấu giá công khai. Anh cũng nộp hồ sơ như mọi người.", style: "thanhliem", crew: { loyal: 6 }, patron: -6, fx: { toan: 6, dan: 3, quyen: -3 }, result: "Phước trượt vì thiếu một chữ ký, và lần đầu biết người ta thường trượt vì cái gì. Năm sau anh ta nộp lại, đủ. Trong thực đơn có món cá kho vợ anh ta nấu." },
+    { text: "Cho thuê ngắn hạn, sáu tháng một lần, dân ăn thấy được thì gia hạn.", style: "kytri", exp: { tamNhin: 1 }, crew: { loyal: 12 }, fx: { kte: 5, toan: -3 }, result: "Cuối kỳ đầu, một trăm hai mươi công nhân ký vào tờ giấy xin cho ở lại. Có người ghi thêm: canh hơi mặn. Kỳ sau canh nhạt đi." },
+    { text: "Ký luôn cho Phước, bỏ phần cảm ơn đi.", style: "cohoi", crew: { loyal: 10 }, patron: 10, fx: { kte: 5, toan: -8, dan: 1 }, result: "Nhà ăn mở, đông thật, ngon thật. Vì thế người ta càng nhớ nó mọc lên không qua một cuộc họp nào." },
+  ] },
+/* ---------- NGƯỜI CŨ CỦA Ê-KÍP: ai đã rời đi thì vài năm sau có thể gặp lại. roi: "tot" hoặc "xau", tùy lúc chia tay ---------- */
+{ id: "rk_ban_dam_phan", ranks: [2, 3, 4], lv: [7, 17], roi: "tot", trigger: { moc: 0.7 }, tags: ["personnel", "budget"],
+  from: { name: "Kiều Anh Tuấn", role: "Người phụ trách tổ chức", face: "nam" },
+  title: "Người ngồi phía bên kia bàn",
+  text: "Đoàn đối tác vào phòng, người dẫn đầu là {dt}. Tóc đã khác, cách xếp giấy thì vẫn thế. Hai bên bắt tay như chưa quen, đúng nghi thức. Đến giờ nghỉ, {dt} đứng cạnh bình nước, nói nhỏ: “Điều khoản số chín, bên em biết là bên này không chịu nổi. Em nói thế thôi.” Rồi {dt} rót nước cho cả hai.",
+  choices: [
+    { text: "Không nhận. Vào họp, tự mình nêu ra điều chín là khó.", style: "thanhliem", exp: { dinhLuc: 1 }, fx: { toan: 4, kte: -2, dan: 1 }, result: "Đồng chí nói thẳng là chịu không nổi. {dt} nhìn xuống giấy, rồi thay mặt bên kia bảo có thể xem lại. Không ai phải giữ hộ ai điều gì." },
+    { text: "Ép đúng điều chín, đến cùng.", style: "quyenmuu", fx: { kte: 8, quyen: 2, toan: -3 }, result: "Ta được một hợp đồng rất tốt. Ba tháng sau {dt} đổi chỗ làm, không ai nói vì sao. Bình nước ở phòng họp vẫn ở chỗ cũ." },
+    { text: "Hỏi {dt} giờ sống thế nào. Chuyện điều chín để đấy.", style: "kytri", exp: { giaoTe: 2 }, fx: { kte: 3, quyen: -1 }, suc: 1, result: "{dt} có hai con, một đứa hay cãi. Hết giờ nghỉ, hai bên vào sửa điều chín cùng nhau, chữ của ai cũng nhận ra được." },
+  ] },
+{ id: "rk_bao_truoc", ranks: [2, 3, 4], lv: [7, 17], roi: "tot", trigger: { moc: 0.7 }, tags: ["inspect", "personnel"],
+  from: { name: "Tạ Hồng Sơn", role: "Thư ký riêng", face: "nam" },
+  title: "Một người đến không hẹn",
+  text: "{dt} đến cơ quan cũ, không hẹn trước, ngồi ở phòng khách đúng cái ghế ngày xưa hay ngồi chờ. Chỗ làm mới của {dt} vừa nhận được một tập hồ sơ về đồng chí, tuần sau sẽ mở. Sơn vào báo: “{dt} bảo chỉ ghé uống nước. Nhưng uống ba cốc rồi mà chưa nói gì.”",
+  choices: [
+    { text: "Ra ngồi uống nước cùng, và bảo {dt} đừng kể.", style: "thanhliem", exp: { dinhLuc: 2 }, fx: { toan: -2, quyen: 3, dan: 2 }, result: "{dt} đứng dậy, nhẹ hẳn người, như vừa đặt được một thứ xuống. Tuần sau hồ sơ mở ra, và người ta thấy đồng chí trả lời mà không cần chuẩn bị." },
+    { text: "Nghe hết, rồi tự nộp bản giải trình trước.", style: "kytri", exp: { butLuc: 1 }, fx: { toan: 6, quyen: -3 }, result: "Bản giải trình đến trước hồ sơ hai ngày. Có người hỏi sao biết mà nộp. Đồng chí bảo dạo này rảnh, ngồi đọc lại chính mình." },
+    { text: "Nhờ {dt} để tập ấy xuống cuối chồng.", style: "cohoi", fx: { toan: 8, quyen: -2, dan: -2 }, result: "{dt} gật, uống nốt cốc thứ tư. Tập hồ sơ xuống cuối chồng thật. Từ đó {dt} không ghé nữa, và Tết thì chỉ nhắn tin." },
+  ] },
+{ id: "rk_xin_ve", ranks: [2, 3, 4], lv: [7, 17], roi: "tot", trigger: { moc: 0.7 }, tags: ["personnel", "service"],
+  from: { name: "Kiều Anh Tuấn", role: "Người phụ trách tổ chức", face: "nam" },
+  title: "Đơn xin về chỗ cũ",
+  text: "Trên bàn có đơn của {dt}, xin về làm việc với đồng chí, chức nào cũng được. Ở chỗ mới {dt} lên được hai bậc, có phòng riêng, có người pha trà. Lý do ghi trong đơn chỉ có một dòng: “Ở đây không ai cãi tôi.” Ông Tuấn hỏi: “Lý do thế này thì xếp vào diện nào?”",
+  choices: [
+    { text: "Về đi. Bàn cũ còn để đấy.", if: "conChoEk", style: "thanhliem", ve: true, fx: { quyen: -2, dan: 1 }, result: "Sáng thứ Hai {dt} đến sớm, lau cái bàn cũ, rồi cãi đồng chí một câu ngay trong giờ giao ban. Cả phòng thấy như có ai vừa mở cửa sổ." },
+    { text: "Khuyên {dt} ở lại đó, và gây dựng lấy người dám cãi mình.", style: "kytri", exp: { tamNhin: 1 }, fx: { quyen: 4, kte: 1 }, result: "Nửa năm sau {dt} gọi về, giọng rất vui, kể là sáng nay vừa bị một cậu mới vào cãi cho không nói được gì." },
+    { text: "Cứ để {dt} ở đó. Có người của mình ở nơi ấy cũng tốt.", style: "quyenmuu", fx: { quyen: 5, toan: -3 }, result: "{dt} hiểu. Từ đó mỗi tháng có một cuộc điện thoại, rất đều. Đơn xin về không được trả lời, và {dt} cũng không hỏi lại." },
+  ] },
+{ id: "rk_quyen_sach", ranks: [2, 3, 4], lv: [7, 17], roi: "xau", trigger: { moc: 0.7 }, tags: ["media", "personnel"],
+  from: { name: "Lê Hà Vy", role: "Nhà báo", face: "nu" },
+  title: "Chương bảy",
+  text: "{dt} vừa viết xong một quyển sách về những năm làm việc trong cơ quan. Chương bảy là về đồng chí. Vy có bản thảo: “Không có chỗ nào bịa cả, tôi kiểm tra rồi. Có đoạn kể hôm {dt} dọn bàn ra về, đồng chí đi ngang mà không dừng lại. Nhà xuất bản hỏi đồng chí có muốn xem trước không.”",
+  choices: [
+    { text: "Không xem. Chỉ nhắn rằng hôm ấy đáng ra tôi phải dừng lại.", style: "thanhliem", exp: { dinhLuc: 1 }, fx: { dan: 5, quyen: -4 }, result: "Sách in, chương bảy thêm một dòng ở cuối: “Sau này có lời nhắn lại.” Người đọc hỏi nhau dòng ấy là thật hay là văn." },
+    { text: "Xem, và đề nghị sửa ba chỗ sai ngày tháng.", style: "kytri", exp: { butLuc: 1 }, fx: { toan: 3, dan: 1, quyen: -1 }, result: "Ba chỗ được sửa. Đoạn đi ngang không dừng thì đúng cả ngày lẫn giờ. Đồng chí đọc đoạn ấy hai lần, và không đề nghị gì." },
+    { text: "Nhờ người mua hết đợt in đầu.", style: "cohoi", fx: { kte: -4, dan: -4, toan: -2, quyen: 5 }, result: "Hai nghìn quyển nằm trong kho. Nhà xuất bản báo tin vui là sách cháy hàng, in tiếp đợt hai, năm nghìn quyển." },
+  ] },
+{ id: "rk_doan_thanh_tra", ranks: [2, 3, 4], lv: [7, 17], roi: "xau", trigger: { moc: 0.7 }, tags: ["inspect", "personnel"],
+  from: { name: "Phạm Thị Nhàn", role: "Cán bộ kiểm tra", face: "nu" },
+  title: "Người thứ ba trong đoàn",
+  text: "Đoàn kiểm tra có ba người. Người thứ ba là {dt}, biết cơ quan này có mấy cái tủ, cái nào khóa hỏng. {dt} chào đồng chí bằng cả họ lẫn chức. Bà Nhàn nói riêng: “Theo quy định, đồng chí có quyền xin đổi người, vì từng có quan hệ công tác. Nhiều người sẽ xin.”",
+  choices: [
+    { text: "Không xin đổi. Người biết rõ nhất thì xem được nhanh nhất.", style: "thanhliem", exp: { dinhLuc: 2 }, fx: { toan: 5, quyen: -2 }, result: "{dt} mở đúng những cái tủ cần mở, ghi đúng những gì có trong tủ, không thêm, không bớt. Lúc về, {dt} dừng ở cửa: “Khóa tủ số bốn vẫn hỏng đấy.”" },
+    { text: "Xin đổi người, đúng quy định.", style: "kytri", fx: { toan: 1, quyen: 1, dan: -1 }, result: "Người thay không biết tủ nào với tủ nào, nên mở tất cả. Đoàn ở lại thêm chín ngày." },
+    { text: "Mời riêng {dt} một bữa cơm trước khi đoàn làm việc.", style: "cohoi", roll: { p: 0.5, win: { fx: { toan: 6, quyen: 1 }, result: "{dt} đến, ăn ít, nghe nhiều. Hôm sau trong biên bản có những chỗ được viết rất ngắn. Đồng chí không chắc như thế là đã tha, hay là để dành." }, lose: { fx: { toan: -9, quyen: -2 }, result: "{dt} không đến. Giấy mời ăn cơm được kẹp vào hồ sơ, đánh số trang, trang đầu tiên." } } },
+  ] },
+{ id: "rk_nho_viec", ranks: [2, 3, 4], lv: [7, 17], roi: "xau", trigger: { moc: 0.7 }, tags: ["service", "personnel"],
+  from: { name: "Trần Quốc Hưng", role: "Người giúp việc lâu năm", face: "nam" },
+  title: "Số thứ tự bốn mươi hai",
+  text: "Ở phòng tiếp dân sáng nay có {dt}, lấy số như mọi người, số bốn mươi hai. Nhà bị giải tỏa, tiền đền tính nhầm sang nhà bên. Ông Hưng nhận ra trước: “Tôi mời vào thẳng đây, thì {dt} bảo không cần, hồi xưa làm ở đây cũng toàn bảo người ta chờ.” Bây giờ mới gọi đến số mười chín.",
+  choices: [
+    { text: "Xuống ngồi tiếp dân, từ số hai mươi.", style: "thanhliem", exp: { dinhLuc: 1 }, fx: { dan: 6, kte: -3 }, suc: -4, result: "Đến số bốn mươi hai thì đã quá trưa. Hai người nhìn nhau qua mặt bàn. {dt} đưa giấy, nói đúng việc, và đồng chí sửa đúng chỗ sai. Lúc đứng dậy, {dt} bảo: “Bàn này kê lại rồi à.”" },
+    { text: "Cho kiểm tra lại cách tính tiền cả khu, không chỉ một nhà.", style: "kytri", exp: { butLuc: 1 }, fx: { dan: 4, kte: -4, toan: 3 }, result: "Mười một nhà bị tính nhầm. {dt} nhận tiền cùng ngày với mười nhà kia, và chỉ mười nhà kia đến cảm ơn." },
+    { text: "Cho người xuống giải quyết luôn, đừng nói là đồng chí biết.", style: "quyenmuu", fx: { quyen: 2, dan: -1 }, result: "Số bốn mươi hai được gọi ngay sau số mười chín. Cả phòng quay lại nhìn. {dt} đứng dậy, và là người biết rõ nhất vì sao." },
   ] },
 
 /* ---------- SỨC KHỎE ---------- */
@@ -5359,6 +5497,7 @@ function openEvent(s, id) {
   s.seen[s.event] = s.turn;
   s.last = null; s.news = []; s.phase = "event";
   s.who = CREW_EVENTS[id] ? (crewFor(s, id) || {}).name : null;
+  if (byId[id].roi) { const x = roiFor(s, byId[id]); if (x) { x.gap = true; s.who = x.name; } }
   s.vote = byId[s.event].vote ? openVote(s) : null;
   const old = { dbTot: "tot", dbDo: "do", dbXau: "xau" }[byId[id].if];
   s.spot = old ? placeFor(s, old) || null : null;
@@ -5441,7 +5580,7 @@ function punish(s) {
   for (const k in D.fx) s.stats[k] = bounded(s.stats[k] + D.fx[k], 1, 100);
   s.stats.toan = Math.max(s.stats.toan, kind === "cachchuc" ? 45 : 38);   // xử lý xong thì sức ép dịu xuống
   s.disc = { kind, until: ageOf(s) + TERM }; s.plan = 0; s.best = 0;
-  if (kind === "cachchuc") { s.demoted = true; s.crew = []; appoint(s, { level: 1, branch: "staff", kind: "" }); }
+  if (kind === "cachchuc") { s.demoted = true; for (const c of [...s.crew]) roiEk(s, c, "tot"); appoint(s, { level: 1, branch: "staff", kind: "" }); }
   else if (kind === "canhcao" && s.post.level >= 2) appoint(s, { level: s.post.level, branch: "staff", kind: "tuyen2" });
   s.phase = "notice";
 }
@@ -5589,12 +5728,12 @@ const COND = {
   noPatron: s => !s.patron || s.patron.fallen || (s.patron.bond < 45 && s.patron.id !== "ngan"), patron: s => s.patron && !s.patron.fallen,
   thuky: s => s.post.kind === "thuky" || /^Trợ lý/.test(titleOf(s.post)), coso: s => s.post.kind === "coso",
   caDoi: s => lifelong(s), yeu: s => lifelong(s) && healthOf(s) < 60,
-  hasCard: s => !!spare(s), chuaCaDoi: s => !lifelong(s), ekCo: s => !!crewFor(s, "ek_loi_keo"),
+  conChoEk: s => s.crew.length < crewSlots(s), hasCard: s => !!spare(s), chuaCaDoi: s => !lifelong(s), ekCo: s => !!crewFor(s, "ek_loi_keo"),
   ekDoDan: s => !!crewFor(s, "ek_do_dan"), ekQuaMat: s => !!crewFor(s, "ek_qua_mat"), ekLoiVun: s => !!crewFor(s, "ek_loi_vun"), ekNguoiNha: s => !!crewFor(s, "ek_nguoi_nha"),
   dbTot: s => !!placeFor(s, "tot"), dbDo: s => !!placeFor(s, "do"), dbXau: s => !!placeFor(s, "xau"),
   bo: s => /^(Bộ trưởng|Thứ trưởng)/.test(titleOf(s.post)),
 };
-const fits = (s, e) => !(e.vang && s.gone[e.vang]) && (!e.nc || ncPick(s, e) >= 0) && (!e.lv || (workLevel(s) >= e.lv[0] && workLevel(s) <= e.lv[1])) && (!e.if || COND[e.if](s));
+const fits = (s, e) => (!e.cua || !!crewFor(s, e.id)) && (!e.roi || !!roiFor(s, e)) && !(e.vang && s.gone[e.vang]) && (!e.nc || ncPick(s, e) >= 0) && (!e.lv || (workLevel(s) >= e.lv[0] && workLevel(s) <= e.lv[1])) && (!e.if || COND[e.if](s));
 
 /* ----- PHẦN 3B. Ơn oán và phe cánh -----
    people[tên] = { v: -4..4, why: [{ when, title, d }] } · fac[cánh] = -6..6
@@ -5927,7 +6066,8 @@ function apply(s, p, label, who) {
   if ((p.flags || []).includes("CA_DOI")) s.health = Math.max(healthOf(s), 85);   // hội đồng y khoa không ký giấy cho người ốm
   if (p.pull) s.pulled = p.pull;
   applyHome(s, p.nha); applyTro(s, p.tro, label); applyTu(s, p.tuo); applyHoa(s, p.hoa);
-  if (p.crew) { const c = s.crew.find(c => c.name === s.who); if (c) { c.loyal = bounded(c.loyal + (p.crew.loyal || 0), 0, 100); if (p.crew.out) s.crew = s.crew.filter(x => x !== c); } }
+  if (p.crew) { const c = s.crew.find(c => c.name === s.who); if (c) { c.loyal = bounded(c.loyal + (p.crew.loyal || 0), 0, 100); if (p.crew.out) roiEk(s, c, p.crew.di); } }
+  if (p.ve) veEk(s);
   for (const l of [].concat(p.later || [])) {
     if (Math.random() >= (l.chance ?? 1) * (s.crew.some(c => c.kind === "trung") ? 0.85 : 1) || s.queue.some(q => q.id === l.id) || l.id in s.seen) continue;
     s.queue.push({ id: l.id, due: s.turn + randInt(...l.after),
@@ -6227,7 +6367,7 @@ function hire(s, i) {
   s.hired = s.career.length;
   if (i == null) return;
   const p = PROTEGE_POOL[i];
-  s.crew.push({ name: p.name, kind: p.kind, face: p.face, loyal: p.loyal, since: String(Math.floor(s.half / 2)) }); s.past.push(p.name);
+  s.crew.push({ name: p.name, kind: p.kind, face: p.face, loyal: p.loyal, since: String(Math.floor(s.half / 2)), tu: s.turn }); s.past.push(p.name);
   if (p.kind === "nha") { bondUp(s, 8); s.stats.quyen = clamp(s.stats.quyen + 3); }
 }
 /* Ai trong ê-kíp hợp với sự kiện nào */
@@ -6236,6 +6376,56 @@ const CREW_EVENTS = {
   ek_loi_vun: (s, c) => c.kind === "trung", ek_nguoi_nha: (s, c) => c.kind === "nha", ek_loi_keo: (s, c) => c.kind !== "nha",
 };
 const crewFor = (s, id) => (s.crew || []).find(c => CREW_EVENTS[id](s, c));
+
+/* =====================================================================
+   PHẦN 3E2. ĐƯỜNG RIÊNG CỦA Ê-KÍP
+   ---------------------------------------------------------------------
+   Trung thành dưới EK.di thì tự bỏ đi; dưới EK.bao thì có một điềm báo. Ai rời ê-kíp cũng vào s.roi:
+   { name, kind, face, since, khi (nửa năm nào), nam, di: "tot" | "xau", gap: đã gặp lại chưa }
+   ===================================================================== */
+const EK = { di: 15, bao: 26, quen: 3, xa: 4 };   // quen: ở cùng mấy lượt thì mới có chuyện riêng · xa: rời đi mấy nửa năm thì mới gặp lại
+for (const e of EVENTS) if (e.cua) CREW_EVENTS[e.id] = (s, c) => c.name === e.cua && s.turn - (c.tu || 0) >= EK.quen;
+const roiFor = (s, e) => (s.roi || []).find(r => r.di === e.roi && !r.gap && s.half - r.khi >= EK.xa);
+function roiEk(s, c, di) {
+  s.crew = s.crew.filter(x => x !== c); s.roi = s.roi || [];
+  s.roi.push({ name: c.name, kind: c.kind, face: c.face, since: c.since, khi: s.half, nam: String(Math.floor(s.half / 2)), di: di || "xau", gap: false });
+}
+const EK_BAO = { gioi: "{dt} dạo này nói ít hơn, và thôi không sửa lỗi của đồng chí nữa.", trung: "{dt} vẫn ở lại muộn, nhưng cửa phòng đã khép.", nha: "{dt} bắt đầu đi ăn trưa với phòng khác." };
+const EK_DI = {
+  gioi: "{dt} nộp đơn xin nghỉ, hai dòng, không sai chính tả. Bàn giao xong trong một buổi sáng, vì đã chuẩn bị từ lâu.",
+  trung: "{dt} xin nghỉ. Người như thế mà đi thì không phải vì có chỗ tốt hơn. {dt} khóa tủ hai lần, đặt chìa lên bàn đồng chí.",
+  nha: "{dt} chuyển sang cơ quan khác, có quyết định đàng hoàng. Quyết định ấy đến trước cả lời chào.",
+};
+function xemEk(s) {   // đầu mỗi lượt
+  for (const c of [...s.crew]) {
+    if (c.loyal < EK.di) { roiEk(s, c, "xau"); s.notes.push({ c: "b", t: EK_DI[c.kind].replaceAll("{dt}", c.name) }); }
+    else if (c.loyal < EK.bao && !c.bao) { c.bao = true; s.notes.push({ c: "k", t: EK_BAO[c.kind].replaceAll("{dt}", c.name) }); }
+    else if (c.loyal >= 40) c.bao = false;
+  }
+}
+function veEk(s) {   // người cũ quay lại
+  const r = s.roi.find(r => r.name === s.who); if (!r || s.crew.length >= crewSlots(s)) return;
+  s.roi = s.roi.filter(x => x !== r); s.crew.push({ name: r.name, kind: r.kind, face: r.face, loyal: 72, since: r.since, tu: s.turn });
+}
+/* Mỗi người một dòng trong hồi ký, khi chuyện riêng của họ đã xảy ra */
+const EK_KY = {
+  eg_nguyen: "Lương Khải Nguyên viết cho tôi một phần mềm biết đếm. Tôi sợ nó mất một tuần, rồi quen. Người ta sợ máy vì máy không biết ai là ai.",
+  eg_rinh: "Thạch Thị Sa Rinh từng tìm ra một điều khoản tôi ký ngược, và ngồi hai tiếng để nghĩ xem có nên nói. Tôi vẫn nghĩ về hai tiếng ấy. Có người làm với tôi mười năm mà chưa mất hai phút.",
+  eg_duy: "Quan Đức Duy là người duy nhất dám hỏi tôi ai quyết cuối cùng. Những người khác chỉ hỏi nhau.",
+  eg_that: "Lê Văn Thật lái xe cho tôi khi mắt đã mờ, theo trí nhớ. Nghĩ lại, có những năm cả cơ quan tôi cũng đi như thế.",
+  eg_mo: "Triệu Thị Mơ giữ chìa két của tôi mấy năm mà không mở, và mất ngủ vì không mở. Tôi không biết gọi đức tính ấy là gì. Trong bản nhận xét cán bộ không có ô nào vừa.",
+  eg_ben: "Chu Văn Bền từng ngồi ăn trưa với tôi hôm không ai ngồi. Tôi mất nhiều năm mới biết anh cũng có những hôm như thế.",
+  eg_huy: "Vương Gia Huy là người nhà của một người rất to, và một tối đã khóa cửa lại để kể cho tôi nghe tấm bằng của mình ở đâu ra. Tôi gặp nhiều người có bằng thật chưa bao giờ dám khóa cửa như thế.",
+  eg_van: "Tôn Nữ Khánh Vân luôn biết tin trước khi có tin. Hôm biết tin của chính nhà mình, cô rót trà cho tôi trước rồi mới nói.",
+  eg_phuoc: "Đỗ Hữu Phước mở bốn công ty để lấy tiền, và cái thứ năm vì thấy cơm ngon. Tôi vẫn không biết nên xếp anh ta vào loại người nào, và tôi từng xếp người cả đời.",
+};
+function ekMemo(s) {
+  const out = [], l = Object.keys(EK_KY).filter(k => k in s.seen).sort((a, b) => s.seen[b] - s.seen[a]); if (l.length) out.push(EK_KY[l[0]]);
+  const x = (s.roi || []).filter(r => r.di === "xau").pop(), t = (s.roi || []).filter(r => r.di === "tot").pop();
+  if (x && !x.gap) out.push(`Năm ${x.nam}, ${x.name} thôi làm với tôi. Tôi có biết trước, và đã định nói một câu. Câu ấy giờ tôi viết ở đây: ở lại thì tốt.`);
+  else if (t && t.gap) out.push(`${t.name} rời tôi năm ${t.nam}, rồi gặp lại. Ra khỏi phòng tôi mà vẫn là người tử tế, thì tôi xin nhận một phần rất nhỏ.`);
+  return out;
+}
 
 /* ----- KPI nhiệm kỳ: lời hứa ở phiên chất vấn hoặc trước hòm phiếu ----- */
 function setKpi(s, k, up, text) { s.kpi = { k, target: Math.min(80, s.stats[k] + up), text, due: s.turn + 6 }; }
@@ -6503,7 +6693,7 @@ function memoryFor(s, own) {
 function deepen(s, mem) {
   const age = s.half / 2 - s.birth, D = {
     skills: Object.fromEntries(Object.keys(SKILL_DEFS).map(k => [k, SKILL_DEFS[k].start[s.path] || 1])), xp: {}, gained: [],
-    health: Math.round(100 - Math.max(0, age - 45) * 1.4), crew: [], past: [], hired: null, picks: null, focus: [], mem: mem || [], marks: 0,
+    health: Math.round(100 - Math.max(0, age - 45) * 1.4), crew: [], past: [], roi: [], hired: null, picks: null, focus: [], mem: mem || [], marks: 0,
     sky: { k: "thuong", until: s.turn + randInt(5, 9), next: null }, notes: [], report: null, probes: PROBES, stays: 0, rested: null, omen: null, insight: false, sick: false,
     kpi: null, ballot: null, voted: false, hear: null, heard: {}, crisis: null, crisisAt: null, crisisLast: null, failed: false, stood: {}, moved: {}, tagLog: [], tense: 0, who: null, mark: { ...s.stats },
   };
@@ -6530,6 +6720,7 @@ function tick(s) {
   if (s.turn >= s.sky.until) { s.sky = { k: s.sky.next, until: s.turn + randInt(5, 9), next: nextSky(s.sky.next) }; s.notes.push({ c: SKY[s.sky.k].c || "k", t: moiNoi(s, [SKY[s.sky.k].text, ...SKY[s.sky.k].them]) }); }
   else if (s.sky.next === "siet" && s.sky.until - s.turn <= 2 && s.mem.includes("linhcam")) s.notes.push({ c: "k", t: `Linh cảm thời cuộc: ${s.sky.until - s.turn === 1 ? "lượt sau" : "hai lượt nữa"} sẽ siết kỷ luật.` });
   for (const c of s.crew) { c.loyal = bounded(c.loyal + { gioi: -1, trung: 0.5, nha: 0 }[c.kind], 0, 100); if (c.kind === "nha") bondUp(s, 1); }
+  xemEk(s);
   // Người nâng đỡ: điềm báo định trước, kỳ xét mới xảy ra
   if (!s.world && s.post.level && s.patron && !s.patron.fallen && !s.omen && CAREER_LADDER[s.post.level].turns - s.term <= 2) s.omen = { doom: Math.random() < patronRisk(s) };
   if (s.omen && s.omen.doom && s.mem.includes("giodoi")) s.notes.push({ c: "b", t: `Gió đổi chiều: ${PATRONS[s.patron.id].name} sắp gặp chuyện, trước kỳ xét tới.` });
@@ -7431,7 +7622,7 @@ function memoir(s) {
   if (n.con) P.push(W(conAge(s) >= 12 ? (n.am >= 50 ? "{con} lớn lên, và cãi tôi rất có lý. Đó là công trình duy nhất của tôi không phải nghiệm thu mà vẫn đứng vững." : "{con} lớn lên trong những năm tôi bận nhất. Tôi biết điểm các môn của nó, và không biết nó thích ăn gì.") : "{con} còn nhỏ. Nó tưởng nghề của tôi là ký tên, và tôi thấy định nghĩa ấy khá đúng."));
   P.push(n.meMat ? (n.goi >= 5 ? `Mẹ tôi mất năm ${n.meMat}. Tôi gọi về không nhiều, nhưng có gọi. Tôi vẫn thuộc giọng mẹ hỏi: “Ăn với gì?”` : `Mẹ tôi mất năm ${n.meMat}. Tôi đếm lại, số cuộc họp nhiều hơn số cuộc gọi về nhà khoảng một nghìn lần. Tôi không làm tròn.`)
     : n.goi >= 5 ? "Mẹ tôi vẫn hỏi tôi ăn cơm chưa. Từ nay tôi trả lời thật." : "Mẹ tôi vẫn ở căn nhà cũ. Việc đầu tiên tôi làm sau khi rời ghế là gọi về, và mẹ hỏi có chuyện gì mà gọi.");
-  const tr = troMemo(s), tu = tuMemo(s), hoa = hoaMemo(s), hien = hienMemo(s); P.push(...tr, ...tu, ...hoa, ...hien, ...crewMemo(s), ...ncMemo(s).slice(0, 1), ...thuMemo(s));
+  const tr = troMemo(s), tu = tuMemo(s), hoa = hoaMemo(s), hien = hienMemo(s); P.push(...tr, ...tu, ...hoa, ...hien, ...crewMemo(s), ...ekMemo(s), ...ncMemo(s).slice(0, 1), ...thuMemo(s));
   const L = Object.keys(s.people).filter(x => Math.abs(s.people[x].v) >= 2 && !(tr.length && x === TRONG) && !(tu.length && x === TUONG) && !(hoa.length && x === HOA) && !(hien.length && x === HIEN)).sort((a, b) => s.people[b].v - s.people[a].v), hi = L[0], lo = L[L.length - 1], bits = [];
   if (hi && s.people[hi].v > 0) bits.push(`Tôi có một người bạn trong nghề là ${hi}. Trong nghề này, một người đã là nhiều.`);
   if (lo && s.people[lo].v < 0) bits.push(`${lo} thì không tha thứ cho tôi. Tôi đọc lại hồ sơ, và thấy ${lo} cũng có lý phần nào.`);
@@ -7765,6 +7956,8 @@ const KET = {
     text: ["Chiều nào đồng chí cũng đi bộ qua cổng cơ quan cũ, đứng nói chuyện với người gác. Đồng chí vẫn thuộc biển số xe.", "Một hôm người gác xin về sớm vì con ốm. Đồng chí ngồi thay đến tối, nâng thanh chắn cho mười một cái xe. Có một xe hạ kính xuống, nhìn, rồi chào."] },
   chongthu: { ten: "Chồng thư", on: YEN, w: 5, ok: s => s.thu.tui.filter(x => x.dap).length >= 4,
     text: s => ["Đồng chí mang về nhà đúng một thứ trong phòng làm việc: một hộp giày đựng thư viết tay. Người kiểm đồ ở cổng mở ra xem, đọc nhầm mất một lá, rồi đóng nắp lại rất nhẹ.", `Mùa hè đầu tiên, có người đứng trước cửa, tự giới thiệu: “${{ v_khaisinh: "Cháu là Nấm", v_ao: "Con là Tẹo ở ao đình", v_dam: "Tôi là cháu cụ Quế", v_xebuyt: "Em là lớp trưởng lớp hàn", v_nuocsong: "Bọn em đo nước sông Vệ" }[[...s.thu.tui].reverse().map(x => x.dap && x.id).find(i => ["v_khaisinh", "v_ao", "v_dam", "v_xebuyt", "v_nuocsong"].includes(i))] || "Tôi là người viết thư"} đây ạ.” Hai bên đứng nói chuyện ở cửa, câu nào cũng như viết tiếp một lá thư đang dở.`] },
+  conguoi: { ten: "Bốn bậc thềm", on: YEN, w: 5, ok: s => s.crew.some(c => c.loyal >= 70 && yearOf(s) - c.since >= 6),
+    text: s => { const c = s.crew.filter(c => c.loyal >= 70 && yearOf(s) - c.since >= 6)[0]; return [`Hôm dọn phòng, ${c.name} đến sớm hơn mọi người, đóng xong thùng cuối cùng rồi ngồi xuống bậc thềm. Không ai giao việc gì nữa, nên cả hai cùng ngồi.`, `Tháng nào ${c.name} cũng ghé, mỗi lần một lý do: khi thì quên cái ô, khi thì đến lấy cái ô. Đồng chí để cái ô ở cạnh cửa, và không bao giờ nhắc mang về.`]; } },
   sang: { ten: "Buổi sáng không có lịch", on: YEN, w: 2, ok: () => true,
     text: ["Năm giờ sáng đồng chí dậy, mặc sơ mi, thắt dây lưng, rồi nhớ ra. Đồng chí ngồi xuống giường một lúc, và cởi cúc cổ.", "Hôm sau vẫn dậy lúc năm giờ, nhưng đi bộ. Ngoài đường có rất nhiều người dậy từ năm giờ. Trước nay đồng chí chưa gặp họ, dù đã nhắc đến họ trong nhiều bài phát biểu."] },
   thamgap: { ten: "Mười lăm phút, một tấm kính", on: ["toan"], w: 6, ok: s => !!s.nha.vc && s.nha.am >= 35,
@@ -8514,15 +8707,16 @@ if (typeof document !== "undefined") {
 
   /* ----- Sổ tay: bản lĩnh và ê-kíp ----- */
   function selfBox() {
-    const loyal = v => v >= 75 ? ["Một lòng", "g"] : v >= 50 ? ["Đáng tin", "g"] : v >= 30 ? ["Có tính toán", "k"] : ["Sắp bỏ đi", "b"], F = focusOf(S);
+    const loyal = v => v >= 75 ? ["Một lòng", "g"] : v >= 50 ? ["Đáng tin", "g"] : v >= EK.bao ? ["Có tính toán", "k"] : ["Sắp bỏ đi", "b"], F = focusOf(S);
     return [h("h3", null, "Bản lĩnh"), ...Object.keys(SKILL_DEFS).map(k => { const D = SKILL_DEFS[k], v = skillOf(S, k);
       return h("div.fac", null, h("b", null, D.name), h("b.pips.gold", { role: "img", "aria-label": `bậc ${v} trên 5` }, Array.from({ length: 5 }, (_, i) => h("i" + (i < v ? ".on" : "")))), h("small", null, D.text + (v < 5 ? ` Kinh nghiệm ${S.xp[k] || 0}/${SKILL_XP[v]}.` : ""))); }),
       h("div.fac", null, h("b", null, "Tiếng tăm: " + (tiengOf(S) ? tiengOf(S).name : "chưa có")), h("span"), h("small", null, tiengOf(S) ? tiengOf(S).text : "Trong mười việc công gần nhất, quá nửa cùng một lối thì người ta mới gọi thành tên.")),
       F && h("div.fac", null, h("b", null, "Trọng tâm: " + F.name), h("span"), h("small", null, F.text)),
       S.kpi && h("div.fac", null, h("b", null, "Lời hứa đang treo"), h("b." + (S.stats[S.kpi.k] >= S.kpi.target ? "g" : "b"), null, `${STATS[S.kpi.k].name} ${S.stats[S.kpi.k]}/${S.kpi.target}`), h("small", null, S.kpi.text)),
       h("h3", null, "Ê-kíp"), ...(S.crew.length ? S.crew.map(c => { const [t, k] = loyal(c.loyal), K = PROTEGE_KINDS[c.kind];
-        return h("div.fac", null, h("b", null, c.name), h("b." + k, null, t), h("small", null, `${K.name}, theo từ năm ${c.since}. ${K.plus} ${K.minus}${c.xong || c.hong ? ` Đi thay đồng chí ${(c.xong || 0) + (c.hong || 0)} lần, ${c.hong ? `hỏng ${c.hong}` : "chưa hỏng lần nào"}.` : ""}`)); })
-        : [h("p.k", null, crewSlots(S) ? "Chưa có ai. Lần nhận chức tới sẽ có người xin theo." : "Từ L6 mới được chọn người giúp việc.")])];
+        return h("div.fac", null, h("b", null, c.name), h("b." + k, null, t), h("small", null, `${K.name}, theo từ năm ${c.since}. ${K.plus} ${K.minus}${c.loyal < 40 ? " Giao việc cho họ đi làm thì họ thấy mình còn được cần đến." : ""}${c.xong || c.hong ? ` Đi thay đồng chí ${(c.xong || 0) + (c.hong || 0)} lần, ${c.hong ? `hỏng ${c.hong}` : "chưa hỏng lần nào"}.` : ""}`)); })
+        : [h("p.k", null, crewSlots(S) ? "Chưa có ai. Lần nhận chức tới sẽ có người xin theo." : "Từ L6 mới được chọn người giúp việc.")]),
+      S.roi.length > 0 && h("h3", null, "Đã rời ê-kíp"), ...S.roi.map(r => h("div.fac", null, h("b", null, r.name), h("b." + (r.di === "tot" ? "g" : "b"), null, r.di === "tot" ? "Chia tay êm" : "Đi trong im lặng"), h("small", null, `Theo từ năm ${r.since}, rời đi năm ${r.nam}.${r.gap ? " Đã gặp lại." : ""}`)))];
   }
 
   /* ----- Mảnh ký ức tiền kiếp ----- */
